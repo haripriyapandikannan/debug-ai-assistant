@@ -1,0 +1,10 @@
+.env
+.secret_key
+debug.db
+*.db
+__pycache__/
+*.pyc
+venv/
+.venv/
+.vscode/
+*.tmp
