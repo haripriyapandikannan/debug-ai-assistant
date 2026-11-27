@@ -1,0 +1,5730 @@
+{
+ "variables": {
+  "easy": [
+   {
+    "title": "Sum of Two Numbers",
+    "statement": "Read two integers and print their sum.",
+    "input_format": "Two integers separated by a space.",
+    "output_format": "The sum of the two integers.",
+    "hint1": "input() gives you text, not numbers.",
+    "hint2": "Split the line, convert each part with int(), then add.",
+    "sample_input": "4 6",
+    "sample_output": "10",
+    "tests": [
+     {
+      "input": "4 6",
+      "output": "10"
+     },
+     {
+      "input": "-3 8",
+      "output": "5"
+     },
+     {
+      "input": "0 0",
+      "output": "0"
+     }
+    ]
+   },
+   {
+    "title": "Swap Two Values",
+    "statement": "Read two words and print them in swapped order.",
+    "input_format": "Two words separated by a space.",
+    "output_format": "The two words swapped, separated by a space.",
+    "hint1": "Store both words in two variables first.",
+    "hint2": "Python lets you write a, b = b, a.",
+    "sample_input": "apple mango",
+    "sample_output": "mango apple",
+    "tests": [
+     {
+      "input": "apple mango",
+      "output": "mango apple"
+     },
+     {
+      "input": "1 2",
+      "output": "2 1"
+     },
+     {
+      "input": "x y",
+      "output": "y x"
+     }
+    ]
+   },
+   {
+    "title": "Area of Rectangle",
+    "statement": "Read the length and width of a rectangle and print its area.",
+    "input_format": "Two integers: length and width.",
+    "output_format": "The area as an integer.",
+    "hint1": "Area = length x width.",
+    "hint2": "Convert both values with int() and multiply them.",
+    "sample_input": "5 3",
+    "sample_output": "15",
+    "tests": [
+     {
+      "input": "5 3",
+      "output": "15"
+     },
+     {
+      "input": "10 10",
+      "output": "100"
+     },
+     {
+      "input": "7 1",
+      "output": "7"
+     }
+    ]
+   },
+   {
+    "title": "Celsius to Fahrenheit",
+    "statement": "Read a temperature in Celsius and print it in Fahrenheit with 1 decimal place. F = C x 9/5 + 32.",
+    "input_format": "One integer (Celsius).",
+    "output_format": "Fahrenheit with 1 decimal place.",
+    "hint1": "Use the formula exactly as given.",
+    "hint2": "Format the result with f'{value:.1f}'.",
+    "sample_input": "0",
+    "sample_output": "32.0",
+    "tests": [
+     {
+      "input": "0",
+      "output": "32.0"
+     },
+     {
+      "input": "100",
+      "output": "212.0"
+     },
+     {
+      "input": "37",
+      "output": "98.6"
+     },
+     {
+      "input": "-40",
+      "output": "-40.0"
+     }
+    ]
+   },
+   {
+    "title": "Full Name Greeting",
+    "statement": "Read a first name and a last name (on separate lines) and print: Hello, <first> <last>!",
+    "input_format": "Two lines: first name, then last name.",
+    "output_format": "Hello, <first> <last>!",
+    "hint1": "Read the two lines with two input() calls.",
+    "hint2": "Use an f-string: f'Hello, {first} {last}!'.",
+    "sample_input": "Asha\nRao",
+    "sample_output": "Hello, Asha Rao!",
+    "tests": [
+     {
+      "input": "Asha\nRao",
+      "output": "Hello, Asha Rao!"
+     },
+     {
+      "input": "John\nSmith",
+      "output": "Hello, John Smith!"
+     },
+     {
+      "input": "Zoe\nLee",
+      "output": "Hello, Zoe Lee!"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Average of Three",
+    "statement": "Read three integers and print their average with 2 decimal places.",
+    "input_format": "Three integers separated by spaces.",
+    "output_format": "The average with 2 decimal places.",
+    "hint1": "Add the three numbers and divide by 3.",
+    "hint2": "Use / for division and format with :.2f.",
+    "sample_input": "1 2 3",
+    "sample_output": "2.00",
+    "tests": [
+     {
+      "input": "1 2 3",
+      "output": "2.00"
+     },
+     {
+      "input": "10 20 25",
+      "output": "18.33"
+     },
+     {
+      "input": "0 0 1",
+      "output": "0.33"
+     }
+    ]
+   },
+   {
+    "title": "Simple Interest",
+    "statement": "Read principal, rate (percent) and time (years) and print the simple interest with 2 decimals. SI = P x R x T / 100.",
+    "input_format": "Three numbers: P R T.",
+    "output_format": "Simple interest with 2 decimal places.",
+    "hint1": "The values can have decimals, so use float().",
+    "hint2": "Compute p * r * t / 100 and format with :.2f.",
+    "sample_input": "1000 5 2",
+    "sample_output": "100.00",
+    "tests": [
+     {
+      "input": "1000 5 2",
+      "output": "100.00"
+     },
+     {
+      "input": "2500 7.5 3",
+      "output": "562.50"
+     },
+     {
+      "input": "100 10 1",
+      "output": "10.00"
+     }
+    ]
+   },
+   {
+    "title": "Seconds to HH:MM:SS",
+    "statement": "Read a number of seconds (less than 86400) and print it as HH:MM:SS with two digits each.",
+    "input_format": "One integer: seconds.",
+    "output_format": "Time in HH:MM:SS format.",
+    "hint1": "1 hour = 3600 seconds, 1 minute = 60 seconds.",
+    "hint2": "Use // and %, and format each part with :02.",
+    "sample_input": "3661",
+    "sample_output": "01:01:01",
+    "tests": [
+     {
+      "input": "3661",
+      "output": "01:01:01"
+     },
+     {
+      "input": "59",
+      "output": "00:00:59"
+     },
+     {
+      "input": "86399",
+      "output": "23:59:59"
+     }
+    ]
+   },
+   {
+    "title": "Age Next Year",
+    "statement": "Read a name and an age. Print: <name> will be <age+1> next year.",
+    "input_format": "A name and an age separated by a space.",
+    "output_format": "<name> will be <age+1> next year.",
+    "hint1": "Split the line into name and age.",
+    "hint2": "Convert the age with int() before adding 1.",
+    "sample_input": "Ravi 20",
+    "sample_output": "Ravi will be 21 next year.",
+    "tests": [
+     {
+      "input": "Ravi 20",
+      "output": "Ravi will be 21 next year."
+     },
+     {
+      "input": "Meena 35",
+      "output": "Meena will be 36 next year."
+     },
+     {
+      "input": "Zoe 9",
+      "output": "Zoe will be 10 next year."
+     }
+    ]
+   },
+   {
+    "title": "Last Two Digits",
+    "statement": "Read a positive integer and print its last two digits (always 2 characters, so 7 becomes 07).",
+    "input_format": "One positive integer.",
+    "output_format": "The last two digits.",
+    "hint1": "The remainder after dividing by 100 gives the last two digits.",
+    "hint2": "Format with :02 so a single digit gets a leading zero.",
+    "sample_input": "12345",
+    "sample_output": "45",
+    "tests": [
+     {
+      "input": "12345",
+      "output": "45"
+     },
+     {
+      "input": "7",
+      "output": "07"
+     },
+     {
+      "input": "100",
+      "output": "00"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Bill with Discount and Tax",
+    "statement": "Read price, quantity, discount percent and tax percent. Apply the discount first, then add tax on the discounted amount. Print the total with 2 decimals.",
+    "input_format": "Four numbers: price quantity discount tax.",
+    "output_format": "Total with 2 decimal places.",
+    "hint1": "Total before discount = price x quantity.",
+    "hint2": "After the discount, tax is added on the new amount (not on the original).",
+    "sample_input": "100 2 10 5",
+    "sample_output": "189.00",
+    "tests": [
+     {
+      "input": "100 2 10 5",
+      "output": "189.00"
+     },
+     {
+      "input": "50 3 0 18",
+      "output": "177.00"
+     },
+     {
+      "input": "19.99 3 5 12",
+      "output": "63.81"
+     }
+    ]
+   },
+   {
+    "title": "Reverse a Two-Digit Number",
+    "statement": "Read a two-digit number and print the number with its digits swapped, as an integer (so 90 becomes 9).",
+    "input_format": "One two-digit integer.",
+    "output_format": "The number with digits swapped.",
+    "hint1": "Tens digit = n // 10, ones digit = n % 10.",
+    "hint2": "New number = ones x 10 + tens. Print it as an int.",
+    "sample_input": "47",
+    "sample_output": "74",
+    "tests": [
+     {
+      "input": "47",
+      "output": "74"
+     },
+     {
+      "input": "90",
+      "output": "9"
+     },
+     {
+      "input": "11",
+      "output": "11"
+     }
+    ]
+   },
+   {
+    "title": "Type of Value",
+    "statement": "Read one value and print int if it is a whole number, float if it has a decimal part, otherwise str.",
+    "input_format": "One line of text.",
+    "output_format": "int, float or str.",
+    "hint1": "Try to convert the text and see if it fails.",
+    "hint2": "Try int() first, then float(), using try / except ValueError.",
+    "sample_input": "42",
+    "sample_output": "int",
+    "tests": [
+     {
+      "input": "42",
+      "output": "int"
+     },
+     {
+      "input": "3.14",
+      "output": "float"
+     },
+     {
+      "input": "hello",
+      "output": "str"
+     },
+     {
+      "input": "-7",
+      "output": "int"
+     }
+    ]
+   },
+   {
+    "title": "Compound Interest",
+    "statement": "Read principal, yearly rate (percent) and years. Print the final amount with 2 decimals. A = P x (1 + R/100)^T.",
+    "input_format": "Three numbers: P R T.",
+    "output_format": "Final amount with 2 decimal places.",
+    "hint1": "Use ** for the power.",
+    "hint2": "p * (1 + r / 100) ** t, then format with :.2f.",
+    "sample_input": "1000 10 2",
+    "sample_output": "1210.00",
+    "tests": [
+     {
+      "input": "1000 10 2",
+      "output": "1210.00"
+     },
+     {
+      "input": "2000 5 1",
+      "output": "2100.00"
+     },
+     {
+      "input": "500 4 2",
+      "output": "540.80"
+     }
+    ]
+   },
+   {
+    "title": "Rotate Three Values",
+    "statement": "Read three words a, b, c. Rotate them so a gets b, b gets c and c gets a. Print the new a, b, c.",
+    "input_format": "Three words separated by spaces.",
+    "output_format": "The three words after rotation.",
+    "hint1": "You can assign three variables in one line.",
+    "hint2": "a, b, c = b, c, a",
+    "sample_input": "1 2 3",
+    "sample_output": "2 3 1",
+    "tests": [
+     {
+      "input": "1 2 3",
+      "output": "2 3 1"
+     },
+     {
+      "input": "x y z",
+      "output": "y z x"
+     },
+     {
+      "input": "red green blue",
+      "output": "green blue red"
+     }
+    ]
+   }
+  ]
+ },
+ "io": {
+  "easy": [
+   {
+    "title": "Greeting",
+    "statement": "Read a name and print: Hello, <name>!",
+    "input_format": "One line: a name.",
+    "output_format": "Hello, <name>!",
+    "hint1": "Use input() to read the name.",
+    "hint2": "print(f'Hello, {name}!')",
+    "sample_input": "Asha",
+    "sample_output": "Hello, Asha!",
+    "tests": [
+     {
+      "input": "Asha",
+      "output": "Hello, Asha!"
+     },
+     {
+      "input": "World",
+      "output": "Hello, World!"
+     },
+     {
+      "input": "Python",
+      "output": "Hello, Python!"
+     }
+    ]
+   },
+   {
+    "title": "Reverse Two Lines",
+    "statement": "Read two lines and print them in reverse order, each on its own line.",
+    "input_format": "Two lines of text.",
+    "output_format": "The second line, then the first line.",
+    "hint1": "Read both lines into variables first.",
+    "hint2": "Print the second variable, then the first.",
+    "sample_input": "first\nsecond",
+    "sample_output": "second\nfirst",
+    "tests": [
+     {
+      "input": "first\nsecond",
+      "output": "second\nfirst"
+     },
+     {
+      "input": "hi\nbye",
+      "output": "bye\nhi"
+     },
+     {
+      "input": "A\nB",
+      "output": "B\nA"
+     }
+    ]
+   },
+   {
+    "title": "Join With Dashes",
+    "statement": "Read words separated by spaces and print them joined by a dash (-).",
+    "input_format": "Words separated by spaces.",
+    "output_format": "The words joined with -.",
+    "hint1": "split() breaks the line into words.",
+    "hint2": "'-'.join(words) joins them back.",
+    "sample_input": "a b c",
+    "sample_output": "a-b-c",
+    "tests": [
+     {
+      "input": "a b c",
+      "output": "a-b-c"
+     },
+     {
+      "input": "red green blue",
+      "output": "red-green-blue"
+     },
+     {
+      "input": "1 2 3",
+      "output": "1-2-3"
+     }
+    ]
+   },
+   {
+    "title": "Echo Twice",
+    "statement": "Read a word and print it twice on the same line, separated by a space.",
+    "input_format": "One word.",
+    "output_format": "The word two times on one line.",
+    "hint1": "print() can take more than one value.",
+    "hint2": "print(w, w)",
+    "sample_input": "hi",
+    "sample_output": "hi hi",
+    "tests": [
+     {
+      "input": "hi",
+      "output": "hi hi"
+     },
+     {
+      "input": "go",
+      "output": "go go"
+     },
+     {
+      "input": "Python",
+      "output": "Python Python"
+     }
+    ]
+   },
+   {
+    "title": "Sum of Three Lines",
+    "statement": "Read three integers (one per line) and print their sum.",
+    "input_format": "Three lines, one integer each.",
+    "output_format": "The sum.",
+    "hint1": "Call input() three times.",
+    "hint2": "Convert each with int() and add.",
+    "sample_input": "1\n2\n3",
+    "sample_output": "6",
+    "tests": [
+     {
+      "input": "1\n2\n3",
+      "output": "6"
+     },
+     {
+      "input": "10\n20\n30",
+      "output": "60"
+     },
+     {
+      "input": "-5\n5\n0",
+      "output": "0"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Price Tag",
+    "statement": "Read an item name and a price. Print: Item: <name> | Price: Rs.<price with 2 decimals>",
+    "input_format": "A name and a price separated by a space.",
+    "output_format": "Item: <name> | Price: Rs.<price>",
+    "hint1": "The price may have decimals, so use float().",
+    "hint2": "Format the price with :.2f inside the f-string.",
+    "sample_input": "Pen 12.5",
+    "sample_output": "Item: Pen | Price: Rs.12.50",
+    "tests": [
+     {
+      "input": "Pen 12.5",
+      "output": "Item: Pen | Price: Rs.12.50"
+     },
+     {
+      "input": "Book 250",
+      "output": "Item: Book | Price: Rs.250.00"
+     },
+     {
+      "input": "Bag 799.999",
+      "output": "Item: Bag | Price: Rs.800.00"
+     }
+    ]
+   },
+   {
+    "title": "Sum of N Numbers",
+    "statement": "The first line has n. The second line has n integers. Print their sum.",
+    "input_format": "Line 1: n. Line 2: n integers.",
+    "output_format": "The sum.",
+    "hint1": "Read the second line and split it.",
+    "hint2": "sum(map(int, line.split()))",
+    "sample_input": "3\n1 2 3",
+    "sample_output": "6",
+    "tests": [
+     {
+      "input": "3\n1 2 3",
+      "output": "6"
+     },
+     {
+      "input": "5\n10 20 30 40 50",
+      "output": "150"
+     },
+     {
+      "input": "1\n7",
+      "output": "7"
+     }
+    ]
+   },
+   {
+    "title": "Mini Table",
+    "statement": "Read an integer n and print its first 5 multiples, one per line, as: n x i = result",
+    "input_format": "One integer n.",
+    "output_format": "5 lines like: 3 x 1 = 3",
+    "hint1": "Use a loop from 1 to 5.",
+    "hint2": "print(f'{n} x {i} = {n * i}')",
+    "sample_input": "3",
+    "sample_output": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15",
+    "tests": [
+     {
+      "input": "3",
+      "output": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15"
+     },
+     {
+      "input": "7",
+      "output": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35"
+     },
+     {
+      "input": "12",
+      "output": "12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60"
+     }
+    ]
+   },
+   {
+    "title": "Aligned Word",
+    "statement": "Read a word. Print it left-aligned in width 10 between | signs on the first line, and right-aligned in width 10 between | signs on the second line.",
+    "input_format": "One word.",
+    "output_format": "Two lines, each in the form |<word padded>|.",
+    "hint1": "f-strings can set a width with :10.",
+    "hint2": "Use :<10 for left and :>10 for right alignment.",
+    "sample_input": "cat",
+    "sample_output": "|cat       |\n|       cat|",
+    "tests": [
+     {
+      "input": "cat",
+      "output": "|cat       |\n|       cat|"
+     },
+     {
+      "input": "python",
+      "output": "|python    |\n|    python|"
+     },
+     {
+      "input": "abcdefghijkl",
+      "output": "|abcdefghijkl|\n|abcdefghijkl|"
+     }
+    ]
+   },
+   {
+    "title": "Greet Many",
+    "statement": "The first line has n. The next n lines each have a name. Print Hello, <name>! for every name.",
+    "input_format": "Line 1: n. Then n names, one per line.",
+    "output_format": "n greeting lines.",
+    "hint1": "Loop n times and call input() inside the loop.",
+    "hint2": "for _ in range(n): name = input()",
+    "sample_input": "2\nAsha\nRavi",
+    "sample_output": "Hello, Asha!\nHello, Ravi!",
+    "tests": [
+     {
+      "input": "2\nAsha\nRavi",
+      "output": "Hello, Asha!\nHello, Ravi!"
+     },
+     {
+      "input": "1\nZoe",
+      "output": "Hello, Zoe!"
+     },
+     {
+      "input": "3\na\nb\nc",
+      "output": "Hello, a!\nHello, b!\nHello, c!"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Name Badge",
+    "statement": "Read a first and last name. Print initials with dots followed by the full name in capital letters. Example: Asha Rao -> A.R. ASHA RAO",
+    "input_format": "First and last name separated by a space.",
+    "output_format": "Initials, then the name in capitals.",
+    "hint1": "Take the first character of each name.",
+    "hint2": "Use .upper() for both the initials and the names.",
+    "sample_input": "Asha Rao",
+    "sample_output": "A.R. ASHA RAO",
+    "tests": [
+     {
+      "input": "Asha Rao",
+      "output": "A.R. ASHA RAO"
+     },
+     {
+      "input": "john smith",
+      "output": "J.S. JOHN SMITH"
+     },
+     {
+      "input": "Mary Ann",
+      "output": "M.A. MARY ANN"
+     }
+    ]
+   },
+   {
+    "title": "Marks Table",
+    "statement": "The first line has n. Then n lines of: name marks. Print each row with the name left-aligned in width 10 and the marks right-aligned in width 5. Then print a Total row the same way.",
+    "input_format": "Line 1: n. Then n lines: name marks.",
+    "output_format": "n rows and a Total row.",
+    "hint1": "Keep a running total while reading.",
+    "hint2": "f'{name:<10}{marks:>5}'",
+    "sample_input": "2\nAsha 80\nRavi 95",
+    "sample_output": "Asha         80\nRavi         95\nTotal       175",
+    "tests": [
+     {
+      "input": "2\nAsha 80\nRavi 95",
+      "output": "Asha         80\nRavi         95\nTotal       175"
+     },
+     {
+      "input": "1\nZoe 50",
+      "output": "Zoe          50\nTotal        50"
+     },
+     {
+      "input": "3\nA 10\nB 20\nC 30",
+      "output": "A            10\nB            20\nC            30\nTotal        60"
+     }
+    ]
+   },
+   {
+    "title": "Money Format",
+    "statement": "Read an amount and print it with thousands separators and 2 decimals.",
+    "input_format": "One number.",
+    "output_format": "The amount like 1,234,567.00",
+    "hint1": "Python can add commas inside a format spec.",
+    "hint2": "f'{x:,.2f}'",
+    "sample_input": "1234567",
+    "sample_output": "1,234,567.00",
+    "tests": [
+     {
+      "input": "1234567",
+      "output": "1,234,567.00"
+     },
+     {
+      "input": "999",
+      "output": "999.00"
+     },
+     {
+      "input": "1000",
+      "output": "1,000.00"
+     },
+     {
+      "input": "1234567.891",
+      "output": "1,234,567.89"
+     }
+    ]
+   },
+   {
+    "title": "Parse Key-Value Line",
+    "statement": "Read a line like name=Asha;age=20;city=Chennai and print each pair on its own line as key: value.",
+    "input_format": "One line of key=value pairs separated by ;",
+    "output_format": "One line per pair: key: value",
+    "hint1": "Split by ; first, then split each part by =.",
+    "hint2": "for part in line.split(';'): k, v = part.split('=')",
+    "sample_input": "name=Asha;age=20;city=Chennai",
+    "sample_output": "name: Asha\nage: 20\ncity: Chennai",
+    "tests": [
+     {
+      "input": "name=Asha;age=20;city=Chennai",
+      "output": "name: Asha\nage: 20\ncity: Chennai"
+     },
+     {
+      "input": "a=1;b=2",
+      "output": "a: 1\nb: 2"
+     },
+     {
+      "input": "x=hello",
+      "output": "x: hello"
+     }
+    ]
+   },
+   {
+    "title": "Count Line",
+    "statement": "Read n and print the numbers 1 to n on one line separated by commas, with no comma at the end.",
+    "input_format": "One integer n.",
+    "output_format": "1,2,3,...,n",
+    "hint1": "Build the text with join().",
+    "hint2": "','.join(str(i) for i in range(1, n + 1))",
+    "sample_input": "5",
+    "sample_output": "1,2,3,4,5",
+    "tests": [
+     {
+      "input": "5",
+      "output": "1,2,3,4,5"
+     },
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "8",
+      "output": "1,2,3,4,5,6,7,8"
+     }
+    ]
+   }
+  ]
+ },
+ "operators": {
+  "easy": [
+   {
+    "title": "Even or Odd",
+    "statement": "Read an integer and print Even if it is even, otherwise print Odd.",
+    "input_format": "One integer.",
+    "output_format": "Even or Odd.",
+    "hint1": "What is left over when you divide by 2?",
+    "hint2": "Use the % operator and compare the result with 0.",
+    "sample_input": "7",
+    "sample_output": "Odd",
+    "tests": [
+     {
+      "input": "7",
+      "output": "Odd"
+     },
+     {
+      "input": "10",
+      "output": "Even"
+     },
+     {
+      "input": "0",
+      "output": "Even"
+     }
+    ]
+   },
+   {
+    "title": "Three Operations",
+    "statement": "Read two integers. Print their sum, difference (first minus second) and product on three separate lines.",
+    "input_format": "Two integers.",
+    "output_format": "Three lines: sum, difference, product.",
+    "hint1": "Use +, - and *.",
+    "hint2": "Print each result with its own print().",
+    "sample_input": "6 3",
+    "sample_output": "9\n3\n18",
+    "tests": [
+     {
+      "input": "6 3",
+      "output": "9\n3\n18"
+     },
+     {
+      "input": "10 4",
+      "output": "14\n6\n40"
+     },
+     {
+      "input": "0 5",
+      "output": "5\n-5\n0"
+     }
+    ]
+   },
+   {
+    "title": "Quotient and Remainder",
+    "statement": "Read two integers a and b. Print the quotient and the remainder of a divided by b, separated by a space.",
+    "input_format": "Two integers a b (b is not 0).",
+    "output_format": "quotient remainder",
+    "hint1": "// gives the whole-number quotient.",
+    "hint2": "% gives the remainder.",
+    "sample_input": "17 5",
+    "sample_output": "3 2",
+    "tests": [
+     {
+      "input": "17 5",
+      "output": "3 2"
+     },
+     {
+      "input": "20 4",
+      "output": "5 0"
+     },
+     {
+      "input": "7 10",
+      "output": "0 7"
+     }
+    ]
+   },
+   {
+    "title": "Is Positive",
+    "statement": "Read an integer. Print True if it is greater than 0, otherwise False.",
+    "input_format": "One integer.",
+    "output_format": "True or False.",
+    "hint1": "A comparison gives a True or False value.",
+    "hint2": "print(n > 0)",
+    "sample_input": "5",
+    "sample_output": "True",
+    "tests": [
+     {
+      "input": "5",
+      "output": "True"
+     },
+     {
+      "input": "-2",
+      "output": "False"
+     },
+     {
+      "input": "0",
+      "output": "False"
+     }
+    ]
+   },
+   {
+    "title": "Power",
+    "statement": "Read a base and an exponent and print base raised to the exponent.",
+    "input_format": "Two integers: base exponent.",
+    "output_format": "The result.",
+    "hint1": "Python has a power operator.",
+    "hint2": "Use ** between the two numbers.",
+    "sample_input": "2 10",
+    "sample_output": "1024",
+    "tests": [
+     {
+      "input": "2 10",
+      "output": "1024"
+     },
+     {
+      "input": "5 3",
+      "output": "125"
+     },
+     {
+      "input": "7 0",
+      "output": "1"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Leap Year",
+    "statement": "Read a year. Print Leap Year if it is a leap year, otherwise Not a Leap Year.",
+    "input_format": "One integer year.",
+    "output_format": "Leap Year or Not a Leap Year.",
+    "hint1": "Divisible by 4, but century years must be divisible by 400.",
+    "hint2": "(y % 4 == 0 and y % 100 != 0) or y % 400 == 0",
+    "sample_input": "2024",
+    "sample_output": "Leap Year",
+    "tests": [
+     {
+      "input": "2024",
+      "output": "Leap Year"
+     },
+     {
+      "input": "1900",
+      "output": "Not a Leap Year"
+     },
+     {
+      "input": "2000",
+      "output": "Leap Year"
+     },
+     {
+      "input": "2023",
+      "output": "Not a Leap Year"
+     }
+    ]
+   },
+   {
+    "title": "Divisible by 3 and 5",
+    "statement": "Read an integer. Print Yes if it is divisible by both 3 and 5, otherwise No.",
+    "input_format": "One integer.",
+    "output_format": "Yes or No.",
+    "hint1": "Both conditions must be true.",
+    "hint2": "n % 3 == 0 and n % 5 == 0",
+    "sample_input": "15",
+    "sample_output": "Yes",
+    "tests": [
+     {
+      "input": "15",
+      "output": "Yes"
+     },
+     {
+      "input": "10",
+      "output": "No"
+     },
+     {
+      "input": "30",
+      "output": "Yes"
+     },
+     {
+      "input": "7",
+      "output": "No"
+     }
+    ]
+   },
+   {
+    "title": "Largest of Three",
+    "statement": "Read three integers and print the largest.",
+    "input_format": "Three integers.",
+    "output_format": "The largest integer.",
+    "hint1": "Compare them with > and and.",
+    "hint2": "You may also use max().",
+    "sample_input": "3 9 5",
+    "sample_output": "9",
+    "tests": [
+     {
+      "input": "3 9 5",
+      "output": "9"
+     },
+     {
+      "input": "10 2 2",
+      "output": "10"
+     },
+     {
+      "input": "-1 -5 -3",
+      "output": "-1"
+     }
+    ]
+   },
+   {
+    "title": "Same Last Digit",
+    "statement": "Read two integers. Print Same if their last digits are equal, otherwise Different.",
+    "input_format": "Two positive integers.",
+    "output_format": "Same or Different.",
+    "hint1": "The last digit is n % 10.",
+    "hint2": "Compare a % 10 with b % 10.",
+    "sample_input": "123 453",
+    "sample_output": "Same",
+    "tests": [
+     {
+      "input": "123 453",
+      "output": "Same"
+     },
+     {
+      "input": "10 11",
+      "output": "Different"
+     },
+     {
+      "input": "7 7",
+      "output": "Same"
+     }
+    ]
+   },
+   {
+    "title": "Power of Two",
+    "statement": "Read an integer. Print Yes if it is a power of two (1, 2, 4, 8, ...), otherwise No.",
+    "input_format": "One integer.",
+    "output_format": "Yes or No.",
+    "hint1": "A power of two has exactly one 1 in binary.",
+    "hint2": "n > 0 and n & (n - 1) == 0",
+    "sample_input": "16",
+    "sample_output": "Yes",
+    "tests": [
+     {
+      "input": "16",
+      "output": "Yes"
+     },
+     {
+      "input": "18",
+      "output": "No"
+     },
+     {
+      "input": "1",
+      "output": "Yes"
+     },
+     {
+      "input": "0",
+      "output": "No"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Swap Using XOR",
+    "statement": "Read two integers and swap them using only the XOR (^) operator, without a temporary variable. Print the swapped values.",
+    "input_format": "Two integers.",
+    "output_format": "The swapped values separated by a space.",
+    "hint1": "a ^= b, then b ^= a, then a ^= b.",
+    "hint2": "XOR three times swaps the values.",
+    "sample_input": "5 9",
+    "sample_output": "9 5",
+    "tests": [
+     {
+      "input": "5 9",
+      "output": "9 5"
+     },
+     {
+      "input": "1 1",
+      "output": "1 1"
+     },
+     {
+      "input": "100 7",
+      "output": "7 100"
+     }
+    ]
+   },
+   {
+    "title": "Count Set Bits",
+    "statement": "Read a non-negative integer and print how many 1 bits it has in binary.",
+    "input_format": "One non-negative integer.",
+    "output_format": "The number of 1 bits.",
+    "hint1": "bin(n) gives the binary text of n.",
+    "hint2": "Count the '1' characters in bin(n).",
+    "sample_input": "13",
+    "sample_output": "3",
+    "tests": [
+     {
+      "input": "13",
+      "output": "3"
+     },
+     {
+      "input": "255",
+      "output": "8"
+     },
+     {
+      "input": "0",
+      "output": "0"
+     },
+     {
+      "input": "1024",
+      "output": "1"
+     }
+    ]
+   },
+   {
+    "title": "Absolute Difference",
+    "statement": "Read two integers and print the absolute difference between them, without using abs().",
+    "input_format": "Two integers.",
+    "output_format": "The positive difference.",
+    "hint1": "The difference is positive when you subtract the smaller from the larger.",
+    "hint2": "Compare a and b first, then subtract.",
+    "sample_input": "10 3",
+    "sample_output": "7",
+    "tests": [
+     {
+      "input": "10 3",
+      "output": "7"
+     },
+     {
+      "input": "3 10",
+      "output": "7"
+     },
+     {
+      "input": "-4 6",
+      "output": "10"
+     },
+     {
+      "input": "5 5",
+      "output": "0"
+     }
+    ]
+   },
+   {
+    "title": "Triangle Validity",
+    "statement": "Read three side lengths. Print Valid if they can form a triangle (the sum of any two sides is greater than the third), otherwise Invalid.",
+    "input_format": "Three positive integers.",
+    "output_format": "Valid or Invalid.",
+    "hint1": "Check all three pairs.",
+    "hint2": "a + b > c and a + c > b and b + c > a",
+    "sample_input": "3 4 5",
+    "sample_output": "Valid",
+    "tests": [
+     {
+      "input": "3 4 5",
+      "output": "Valid"
+     },
+     {
+      "input": "1 2 3",
+      "output": "Invalid"
+     },
+     {
+      "input": "5 5 5",
+      "output": "Valid"
+     },
+     {
+      "input": "2 2 10",
+      "output": "Invalid"
+     }
+    ]
+   },
+   {
+    "title": "Operator Precedence",
+    "statement": "Read integers a, b and c and print the value of the Python expression: a + b * c ** 2 // 3 % 5",
+    "input_format": "Three integers.",
+    "output_format": "The value of the expression.",
+    "hint1": "Python has a fixed order: ** first, then * // % (left to right), then +.",
+    "hint2": "Just write the expression exactly as given.",
+    "sample_input": "2 3 4",
+    "sample_output": "3",
+    "tests": [
+     {
+      "input": "2 3 4",
+      "output": "3"
+     },
+     {
+      "input": "7 4 5",
+      "output": "10"
+     },
+     {
+      "input": "0 9 2",
+      "output": "2"
+     },
+     {
+      "input": "10 2 3",
+      "output": "11"
+     }
+    ]
+   }
+  ]
+ },
+ "conditions": {
+  "easy": [
+   {
+    "title": "Positive, Negative or Zero",
+    "statement": "Read an integer and print Positive, Negative or Zero.",
+    "input_format": "One integer.",
+    "output_format": "Positive, Negative or Zero.",
+    "hint1": "There are three cases, so use if / elif / else.",
+    "hint2": "Check n > 0, then n < 0, otherwise it is zero.",
+    "sample_input": "5",
+    "sample_output": "Positive",
+    "tests": [
+     {
+      "input": "5",
+      "output": "Positive"
+     },
+     {
+      "input": "-3",
+      "output": "Negative"
+     },
+     {
+      "input": "0",
+      "output": "Zero"
+     }
+    ]
+   },
+   {
+    "title": "Voting Eligibility",
+    "statement": "Read an age. Print Eligible if the age is 18 or more, otherwise Not Eligible.",
+    "input_format": "One integer age.",
+    "output_format": "Eligible or Not Eligible.",
+    "hint1": "18 itself is eligible.",
+    "hint2": "Use age >= 18.",
+    "sample_input": "18",
+    "sample_output": "Eligible",
+    "tests": [
+     {
+      "input": "18",
+      "output": "Eligible"
+     },
+     {
+      "input": "17",
+      "output": "Not Eligible"
+     },
+     {
+      "input": "45",
+      "output": "Eligible"
+     }
+    ]
+   },
+   {
+    "title": "Larger of Two",
+    "statement": "Read two integers. Print the larger one. If they are equal, print Equal.",
+    "input_format": "Two integers.",
+    "output_format": "The larger number, or Equal.",
+    "hint1": "Check equality first.",
+    "hint2": "Use if a == b, elif a > b, else.",
+    "sample_input": "5 9",
+    "sample_output": "9",
+    "tests": [
+     {
+      "input": "5 9",
+      "output": "9"
+     },
+     {
+      "input": "9 5",
+      "output": "9"
+     },
+     {
+      "input": "4 4",
+      "output": "Equal"
+     }
+    ]
+   },
+   {
+    "title": "Pass or Fail",
+    "statement": "Read a mark out of 100. Print Pass if it is 40 or more, otherwise Fail.",
+    "input_format": "One integer mark.",
+    "output_format": "Pass or Fail.",
+    "hint1": "40 is a pass.",
+    "hint2": "mark >= 40",
+    "sample_input": "40",
+    "sample_output": "Pass",
+    "tests": [
+     {
+      "input": "40",
+      "output": "Pass"
+     },
+     {
+      "input": "39",
+      "output": "Fail"
+     },
+     {
+      "input": "100",
+      "output": "Pass"
+     }
+    ]
+   },
+   {
+    "title": "Weekend or Weekday",
+    "statement": "Read a day number from 1 (Monday) to 7 (Sunday). Print Weekend for 6 or 7, otherwise Weekday.",
+    "input_format": "One integer from 1 to 7.",
+    "output_format": "Weekend or Weekday.",
+    "hint1": "Two days are weekend days.",
+    "hint2": "d == 6 or d == 7, or d >= 6.",
+    "sample_input": "1",
+    "sample_output": "Weekday",
+    "tests": [
+     {
+      "input": "1",
+      "output": "Weekday"
+     },
+     {
+      "input": "6",
+      "output": "Weekend"
+     },
+     {
+      "input": "7",
+      "output": "Weekend"
+     },
+     {
+      "input": "4",
+      "output": "Weekday"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Grade Calculator",
+    "statement": "Read a mark. Print A for 90 and above, B for 75 to 89, C for 50 to 74, otherwise D.",
+    "input_format": "One integer mark.",
+    "output_format": "A, B, C or D.",
+    "hint1": "Check the highest range first.",
+    "hint2": "Use if / elif / elif / else from the top down.",
+    "sample_input": "95",
+    "sample_output": "A",
+    "tests": [
+     {
+      "input": "95",
+      "output": "A"
+     },
+     {
+      "input": "80",
+      "output": "B"
+     },
+     {
+      "input": "60",
+      "output": "C"
+     },
+     {
+      "input": "30",
+      "output": "D"
+     },
+     {
+      "input": "90",
+      "output": "A"
+     },
+     {
+      "input": "75",
+      "output": "B"
+     }
+    ]
+   },
+   {
+    "title": "Triangle Type",
+    "statement": "Read three sides of a valid triangle. Print Equilateral, Isosceles or Scalene.",
+    "input_format": "Three integers.",
+    "output_format": "Equilateral, Isosceles or Scalene.",
+    "hint1": "Count how many sides are equal.",
+    "hint2": "All equal = Equilateral, any two equal = Isosceles, none = Scalene.",
+    "sample_input": "3 3 3",
+    "sample_output": "Equilateral",
+    "tests": [
+     {
+      "input": "3 3 3",
+      "output": "Equilateral"
+     },
+     {
+      "input": "3 3 5",
+      "output": "Isosceles"
+     },
+     {
+      "input": "3 4 5",
+      "output": "Scalene"
+     },
+     {
+      "input": "5 3 5",
+      "output": "Isosceles"
+     }
+    ]
+   },
+   {
+    "title": "Quadrant",
+    "statement": "Read the coordinates x and y of a point. Print Quadrant 1, 2, 3 or 4, or Origin, X-axis or Y-axis.",
+    "input_format": "Two integers: x y.",
+    "output_format": "Quadrant 1 to 4, Origin, X-axis or Y-axis.",
+    "hint1": "Handle the points on the axes before the quadrants.",
+    "hint2": "x > 0 and y > 0 is Quadrant 1; x < 0 and y > 0 is Quadrant 2; and so on.",
+    "sample_input": "3 4",
+    "sample_output": "Quadrant 1",
+    "tests": [
+     {
+      "input": "3 4",
+      "output": "Quadrant 1"
+     },
+     {
+      "input": "-3 4",
+      "output": "Quadrant 2"
+     },
+     {
+      "input": "-3 -4",
+      "output": "Quadrant 3"
+     },
+     {
+      "input": "3 -4",
+      "output": "Quadrant 4"
+     },
+     {
+      "input": "0 0",
+      "output": "Origin"
+     },
+     {
+      "input": "5 0",
+      "output": "X-axis"
+     },
+     {
+      "input": "0 -2",
+      "output": "Y-axis"
+     }
+    ]
+   },
+   {
+    "title": "Electricity Bill",
+    "statement": "Read the units used. Charges: first 100 units Rs.5 each, next 100 units (101 to 200) Rs.7 each, above 200 units Rs.10 each. Print the total bill.",
+    "input_format": "One integer: units.",
+    "output_format": "The total bill as an integer.",
+    "hint1": "Charge each slab separately.",
+    "hint2": "For 250 units: 100 x 5 + 100 x 7 + 50 x 10.",
+    "sample_input": "50",
+    "sample_output": "250",
+    "tests": [
+     {
+      "input": "50",
+      "output": "250"
+     },
+     {
+      "input": "150",
+      "output": "850"
+     },
+     {
+      "input": "250",
+      "output": "1700"
+     },
+     {
+      "input": "100",
+      "output": "500"
+     },
+     {
+      "input": "200",
+      "output": "1200"
+     }
+    ]
+   },
+   {
+    "title": "Day Name",
+    "statement": "Read a number from 1 to 7 and print the day name (1 = Monday ... 7 = Sunday). For any other number print Invalid.",
+    "input_format": "One integer.",
+    "output_format": "The day name or Invalid.",
+    "hint1": "A list of day names can help.",
+    "hint2": "Check 1 <= n <= 7 first, then use days[n - 1].",
+    "sample_input": "1",
+    "sample_output": "Monday",
+    "tests": [
+     {
+      "input": "1",
+      "output": "Monday"
+     },
+     {
+      "input": "7",
+      "output": "Sunday"
+     },
+     {
+      "input": "0",
+      "output": "Invalid"
+     },
+     {
+      "input": "8",
+      "output": "Invalid"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Valid Date",
+    "statement": "Read day, month and year. Print Valid if it is a real calendar date (consider leap years), otherwise Invalid.",
+    "input_format": "Three integers: day month year.",
+    "output_format": "Valid or Invalid.",
+    "hint1": "Months have different numbers of days.",
+    "hint2": "February has 29 days only in a leap year.",
+    "sample_input": "29 2 2024",
+    "sample_output": "Valid",
+    "tests": [
+     {
+      "input": "29 2 2024",
+      "output": "Valid"
+     },
+     {
+      "input": "29 2 2023",
+      "output": "Invalid"
+     },
+     {
+      "input": "31 4 2022",
+      "output": "Invalid"
+     },
+     {
+      "input": "31 12 2022",
+      "output": "Valid"
+     },
+     {
+      "input": "15 13 2020",
+      "output": "Invalid"
+     }
+    ]
+   },
+   {
+    "title": "Simple Calculator",
+    "statement": "Read a line like: 10 / 4 (number, operator, number). Operators are + - * /. Print the result. For division print the normal division result. Division by zero prints Cannot divide by zero. Any other operator prints Invalid operator.",
+    "input_format": "One line: a op b.",
+    "output_format": "The result or an error message.",
+    "hint1": "Split the line into three parts.",
+    "hint2": "Convert the numbers to int and check the operator with if / elif.",
+    "sample_input": "10 + 5",
+    "sample_output": "15",
+    "tests": [
+     {
+      "input": "10 + 5",
+      "output": "15"
+     },
+     {
+      "input": "10 / 4",
+      "output": "2.5"
+     },
+     {
+      "input": "7 / 0",
+      "output": "Cannot divide by zero"
+     },
+     {
+      "input": "3 ^ 2",
+      "output": "Invalid operator"
+     },
+     {
+      "input": "6 * 7",
+      "output": "42"
+     }
+    ]
+   },
+   {
+    "title": "Taxi Fare",
+    "statement": "Read the distance in km and the waiting minutes. Fare: Rs.50 for the first 5 km, Rs.12 per km from 6 to 20 km, Rs.10 per km above 20 km, plus Rs.2 per waiting minute. Print the total.",
+    "input_format": "Two integers: km minutes.",
+    "output_format": "Total fare as an integer.",
+    "hint1": "Split the distance into slabs.",
+    "hint2": "For 25 km: 50 + 15 x 12 + 5 x 10, then add waiting charges.",
+    "sample_input": "3 0",
+    "sample_output": "50",
+    "tests": [
+     {
+      "input": "3 0",
+      "output": "50"
+     },
+     {
+      "input": "10 5",
+      "output": "120"
+     },
+     {
+      "input": "25 10",
+      "output": "300"
+     }
+    ]
+   },
+   {
+    "title": "Character Type",
+    "statement": "Read a single character. Print Vowel, Consonant, Digit or Special.",
+    "input_format": "One character.",
+    "output_format": "Vowel, Consonant, Digit or Special.",
+    "hint1": "Methods like isalpha() and isdigit() help.",
+    "hint2": "Check vowels in 'aeiouAEIOU' first among letters.",
+    "sample_input": "a",
+    "sample_output": "Vowel",
+    "tests": [
+     {
+      "input": "a",
+      "output": "Vowel"
+     },
+     {
+      "input": "Z",
+      "output": "Consonant"
+     },
+     {
+      "input": "5",
+      "output": "Digit"
+     },
+     {
+      "input": "@",
+      "output": "Special"
+     },
+     {
+      "input": "E",
+      "output": "Vowel"
+     }
+    ]
+   },
+   {
+    "title": "Rock Paper Scissors",
+    "statement": "Read the choices of Player 1 and Player 2 (rock, paper or scissors). Rock beats scissors, scissors beats paper, paper beats rock. Print Player 1 wins, Player 2 wins or Draw.",
+    "input_format": "Two words: choice of player 1, choice of player 2.",
+    "output_format": "Player 1 wins, Player 2 wins or Draw.",
+    "hint1": "Draw is the easiest case: both are the same.",
+    "hint2": "Store the winning pairs (rock, scissors), (scissors, paper), (paper, rock).",
+    "sample_input": "rock scissors",
+    "sample_output": "Player 1 wins",
+    "tests": [
+     {
+      "input": "rock scissors",
+      "output": "Player 1 wins"
+     },
+     {
+      "input": "paper scissors",
+      "output": "Player 2 wins"
+     },
+     {
+      "input": "rock rock",
+      "output": "Draw"
+     },
+     {
+      "input": "paper rock",
+      "output": "Player 1 wins"
+     }
+    ]
+   }
+  ]
+ },
+ "loops": {
+  "easy": [
+   {
+    "title": "Print 1 to N",
+    "statement": "Read n and print the numbers from 1 to n on one line separated by spaces.",
+    "input_format": "One integer n.",
+    "output_format": "1 2 3 ... n",
+    "hint1": "range(1, n + 1) gives 1 to n.",
+    "hint2": "Use a for loop and print(i, end=' '), or join the numbers.",
+    "sample_input": "5",
+    "sample_output": "1 2 3 4 5",
+    "tests": [
+     {
+      "input": "5",
+      "output": "1 2 3 4 5"
+     },
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "10",
+      "output": "1 2 3 4 5 6 7 8 9 10"
+     }
+    ]
+   },
+   {
+    "title": "Sum of 1 to N",
+    "statement": "Read n and print the sum of the numbers from 1 to n.",
+    "input_format": "One integer n.",
+    "output_format": "The sum.",
+    "hint1": "Keep a total and add each number to it.",
+    "hint2": "total += i inside a for loop.",
+    "sample_input": "10",
+    "sample_output": "55",
+    "tests": [
+     {
+      "input": "10",
+      "output": "55"
+     },
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "100",
+      "output": "5050"
+     }
+    ]
+   },
+   {
+    "title": "Multiplication Table",
+    "statement": "Read n and print its table from 1 to 10, one line each, as: n x i = result",
+    "input_format": "One integer n.",
+    "output_format": "10 lines like: 5 x 1 = 5",
+    "hint1": "Loop i from 1 to 10.",
+    "hint2": "print(f'{n} x {i} = {n * i}')",
+    "sample_input": "5",
+    "sample_output": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50",
+    "tests": [
+     {
+      "input": "5",
+      "output": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50"
+     },
+     {
+      "input": "12",
+      "output": "12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60\n12 x 6 = 72\n12 x 7 = 84\n12 x 8 = 96\n12 x 9 = 108\n12 x 10 = 120"
+     },
+     {
+      "input": "1",
+      "output": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10"
+     }
+    ]
+   },
+   {
+    "title": "Count Digits",
+    "statement": "Read a positive integer and print how many digits it has (use a loop).",
+    "input_format": "One positive integer.",
+    "output_format": "The number of digits.",
+    "hint1": "Dividing by 10 removes the last digit.",
+    "hint2": "Count how many times you can divide by 10 before reaching 0.",
+    "sample_input": "12345",
+    "sample_output": "5",
+    "tests": [
+     {
+      "input": "12345",
+      "output": "5"
+     },
+     {
+      "input": "7",
+      "output": "1"
+     },
+     {
+      "input": "1000000",
+      "output": "7"
+     }
+    ]
+   },
+   {
+    "title": "Factorial",
+    "statement": "Read n and print n! (n factorial) using a loop.",
+    "input_format": "One integer n (0 or more).",
+    "output_format": "The factorial.",
+    "hint1": "Start with 1 and multiply.",
+    "hint2": "0! is 1.",
+    "sample_input": "5",
+    "sample_output": "120",
+    "tests": [
+     {
+      "input": "5",
+      "output": "120"
+     },
+     {
+      "input": "0",
+      "output": "1"
+     },
+     {
+      "input": "10",
+      "output": "3628800"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Sum of Digits",
+    "statement": "Read a positive integer and print the sum of its digits.",
+    "input_format": "One positive integer.",
+    "output_format": "The digit sum.",
+    "hint1": "n % 10 is the last digit.",
+    "hint2": "Add n % 10 to a total, then do n //= 10, until n is 0.",
+    "sample_input": "1234",
+    "sample_output": "10",
+    "tests": [
+     {
+      "input": "1234",
+      "output": "10"
+     },
+     {
+      "input": "999",
+      "output": "27"
+     },
+     {
+      "input": "5",
+      "output": "5"
+     }
+    ]
+   },
+   {
+    "title": "Reverse a Number",
+    "statement": "Read a positive integer and print the number with its digits reversed, as an integer (120 becomes 21).",
+    "input_format": "One positive integer.",
+    "output_format": "The reversed number.",
+    "hint1": "Build the new number digit by digit.",
+    "hint2": "rev = rev * 10 + n % 10",
+    "sample_input": "1234",
+    "sample_output": "4321",
+    "tests": [
+     {
+      "input": "1234",
+      "output": "4321"
+     },
+     {
+      "input": "120",
+      "output": "21"
+     },
+     {
+      "input": "7",
+      "output": "7"
+     }
+    ]
+   },
+   {
+    "title": "Prime Check",
+    "statement": "Read an integer n and print Prime or Not Prime.",
+    "input_format": "One integer n (1 or more).",
+    "output_format": "Prime or Not Prime.",
+    "hint1": "1 is not prime.",
+    "hint2": "Test divisors from 2 up to the square root of n.",
+    "sample_input": "7",
+    "sample_output": "Prime",
+    "tests": [
+     {
+      "input": "7",
+      "output": "Prime"
+     },
+     {
+      "input": "1",
+      "output": "Not Prime"
+     },
+     {
+      "input": "2",
+      "output": "Prime"
+     },
+     {
+      "input": "15",
+      "output": "Not Prime"
+     },
+     {
+      "input": "97",
+      "output": "Prime"
+     }
+    ]
+   },
+   {
+    "title": "Fibonacci Series",
+    "statement": "Read n and print the first n Fibonacci numbers (0, 1, 1, 2, 3, ...) on one line separated by spaces.",
+    "input_format": "One integer n (1 or more).",
+    "output_format": "n Fibonacci numbers.",
+    "hint1": "Each number is the sum of the previous two.",
+    "hint2": "Keep two variables a, b and update a, b = b, a + b.",
+    "sample_input": "7",
+    "sample_output": "0 1 1 2 3 5 8",
+    "tests": [
+     {
+      "input": "7",
+      "output": "0 1 1 2 3 5 8"
+     },
+     {
+      "input": "1",
+      "output": "0"
+     },
+     {
+      "input": "2",
+      "output": "0 1"
+     },
+     {
+      "input": "10",
+      "output": "0 1 1 2 3 5 8 13 21 34"
+     }
+    ]
+   },
+   {
+    "title": "Armstrong Number",
+    "statement": "Read a positive integer. It is an Armstrong number if the sum of each digit raised to the number of digits equals the number. Print Armstrong or Not Armstrong.",
+    "input_format": "One positive integer.",
+    "output_format": "Armstrong or Not Armstrong.",
+    "hint1": "Count the digits first.",
+    "hint2": "Convert to a string to loop over the digits easily.",
+    "sample_input": "153",
+    "sample_output": "Armstrong",
+    "tests": [
+     {
+      "input": "153",
+      "output": "Armstrong"
+     },
+     {
+      "input": "154",
+      "output": "Not Armstrong"
+     },
+     {
+      "input": "9474",
+      "output": "Armstrong"
+     },
+     {
+      "input": "9",
+      "output": "Armstrong"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Star Pyramid",
+    "statement": "Read n and print a pyramid of stars with n rows. Row i has 2i-1 stars, centered with spaces on the left.",
+    "input_format": "One integer n.",
+    "output_format": "n lines forming a pyramid.",
+    "hint1": "Row i needs n - i spaces before the stars.",
+    "hint2": "print(' ' * (n - i) + '*' * (2 * i - 1))",
+    "sample_input": "3",
+    "sample_output": "  *\n ***\n*****",
+    "tests": [
+     {
+      "input": "3",
+      "output": "  *\n ***\n*****"
+     },
+     {
+      "input": "1",
+      "output": "*"
+     },
+     {
+      "input": "5",
+      "output": "    *\n   ***\n  *****\n *******\n*********"
+     }
+    ]
+   },
+   {
+    "title": "Collatz Steps",
+    "statement": "Start with n. If it is even, divide it by 2; if odd, multiply by 3 and add 1. Repeat until you reach 1. Print how many steps it took.",
+    "input_format": "One positive integer n.",
+    "output_format": "The number of steps.",
+    "hint1": "Use a while loop that runs until n is 1.",
+    "hint2": "Count each step inside the loop.",
+    "sample_input": "6",
+    "sample_output": "8",
+    "tests": [
+     {
+      "input": "6",
+      "output": "8"
+     },
+     {
+      "input": "1",
+      "output": "0"
+     },
+     {
+      "input": "27",
+      "output": "111"
+     },
+     {
+      "input": "7",
+      "output": "16"
+     }
+    ]
+   },
+   {
+    "title": "Perfect Numbers",
+    "statement": "A perfect number equals the sum of its proper divisors (6 = 1 + 2 + 3). Read N (at least 6) and print all perfect numbers up to N on one line separated by spaces.",
+    "input_format": "One integer N (6 or more).",
+    "output_format": "Perfect numbers up to N.",
+    "hint1": "Check every number from 2 to N.",
+    "hint2": "Add up the divisors from 1 to i - 1 that divide i.",
+    "sample_input": "30",
+    "sample_output": "6 28",
+    "tests": [
+     {
+      "input": "30",
+      "output": "6 28"
+     },
+     {
+      "input": "10",
+      "output": "6"
+     },
+     {
+      "input": "500",
+      "output": "6 28 496"
+     }
+    ]
+   },
+   {
+    "title": "GCD and LCM",
+    "statement": "Read two positive integers and print their GCD and LCM separated by a space. Use a loop (Euclid method).",
+    "input_format": "Two positive integers.",
+    "output_format": "gcd lcm",
+    "hint1": "While b is not 0, replace (a, b) with (b, a % b).",
+    "hint2": "LCM = a x b / GCD.",
+    "sample_input": "12 18",
+    "sample_output": "6 36",
+    "tests": [
+     {
+      "input": "12 18",
+      "output": "6 36"
+     },
+     {
+      "input": "7 5",
+      "output": "1 35"
+     },
+     {
+      "input": "100 25",
+      "output": "25 100"
+     }
+    ]
+   },
+   {
+    "title": "Prime Factors",
+    "statement": "Read an integer n (2 or more) and print its prime factors in increasing order on one line, repeating factors as needed.",
+    "input_format": "One integer n.",
+    "output_format": "Prime factors separated by spaces.",
+    "hint1": "Divide out the smallest factor again and again.",
+    "hint2": "Start with d = 2; while n % d == 0 record d and divide n; then increase d.",
+    "sample_input": "12",
+    "sample_output": "2 2 3",
+    "tests": [
+     {
+      "input": "12",
+      "output": "2 2 3"
+     },
+     {
+      "input": "97",
+      "output": "97"
+     },
+     {
+      "input": "360",
+      "output": "2 2 2 3 3 5"
+     }
+    ]
+   }
+  ]
+ },
+ "strings": {
+  "easy": [
+   {
+    "title": "String Length",
+    "statement": "Read a line of text and print its length (spaces count).",
+    "input_format": "One line of text.",
+    "output_format": "The length.",
+    "hint1": "There is a built-in function for length.",
+    "hint2": "len(text)",
+    "sample_input": "hello",
+    "sample_output": "5",
+    "tests": [
+     {
+      "input": "hello",
+      "output": "5"
+     },
+     {
+      "input": "Python is fun",
+      "output": "13"
+     },
+     {
+      "input": "a",
+      "output": "1"
+     }
+    ]
+   },
+   {
+    "title": "Upper and Lower",
+    "statement": "Read a word and print it in uppercase on the first line and in lowercase on the second line.",
+    "input_format": "One word.",
+    "output_format": "Two lines: uppercase, then lowercase.",
+    "hint1": "Strings have .upper() and .lower().",
+    "hint2": "print(w.upper()) and print(w.lower())",
+    "sample_input": "Hello",
+    "sample_output": "HELLO\nhello",
+    "tests": [
+     {
+      "input": "Hello",
+      "output": "HELLO\nhello"
+     },
+     {
+      "input": "PyThon",
+      "output": "PYTHON\npython"
+     },
+     {
+      "input": "abc",
+      "output": "ABC\nabc"
+     }
+    ]
+   },
+   {
+    "title": "First and Last Character",
+    "statement": "Read a word and print its first and last characters separated by a space.",
+    "input_format": "One word.",
+    "output_format": "first last",
+    "hint1": "Index 0 is the first character.",
+    "hint2": "Index -1 is the last character.",
+    "sample_input": "hello",
+    "sample_output": "h o",
+    "tests": [
+     {
+      "input": "hello",
+      "output": "h o"
+     },
+     {
+      "input": "Python",
+      "output": "P n"
+     },
+     {
+      "input": "a",
+      "output": "a a"
+     }
+    ]
+   },
+   {
+    "title": "Reverse a String",
+    "statement": "Read a word and print it reversed.",
+    "input_format": "One word.",
+    "output_format": "The reversed word.",
+    "hint1": "Slicing can use a step.",
+    "hint2": "w[::-1]",
+    "sample_input": "hello",
+    "sample_output": "olleh",
+    "tests": [
+     {
+      "input": "hello",
+      "output": "olleh"
+     },
+     {
+      "input": "Python",
+      "output": "nohtyP"
+     },
+     {
+      "input": "racecar",
+      "output": "racecar"
+     }
+    ]
+   },
+   {
+    "title": "Count a Character",
+    "statement": "Read a string on the first line and a single character on the second line. Print how many times the character appears.",
+    "input_format": "Line 1: text. Line 2: one character.",
+    "output_format": "The count.",
+    "hint1": "Strings have a counting method.",
+    "hint2": "s.count(ch)",
+    "sample_input": "banana\na",
+    "sample_output": "3",
+    "tests": [
+     {
+      "input": "banana\na",
+      "output": "3"
+     },
+     {
+      "input": "hello\nz",
+      "output": "0"
+     },
+     {
+      "input": "Mississippi\ns",
+      "output": "4"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Palindrome Check",
+    "statement": "Read a word. Print Palindrome if it reads the same forwards and backwards (ignore case), otherwise Not Palindrome.",
+    "input_format": "One word.",
+    "output_format": "Palindrome or Not Palindrome.",
+    "hint1": "Compare the word with its reverse.",
+    "hint2": "Convert to lowercase first.",
+    "sample_input": "Madam",
+    "sample_output": "Palindrome",
+    "tests": [
+     {
+      "input": "Madam",
+      "output": "Palindrome"
+     },
+     {
+      "input": "hello",
+      "output": "Not Palindrome"
+     },
+     {
+      "input": "Racecar",
+      "output": "Palindrome"
+     },
+     {
+      "input": "a",
+      "output": "Palindrome"
+     }
+    ]
+   },
+   {
+    "title": "Vowels and Consonants",
+    "statement": "Read a line of text. Print the number of vowels and the number of consonants (letters only), separated by a space.",
+    "input_format": "One line of text.",
+    "output_format": "vowels consonants",
+    "hint1": "Only count characters that are letters.",
+    "hint2": "isalpha() tells you if a character is a letter.",
+    "sample_input": "Hello World",
+    "sample_output": "3 7",
+    "tests": [
+     {
+      "input": "Hello World",
+      "output": "3 7"
+     },
+     {
+      "input": "AEIOU",
+      "output": "5 0"
+     },
+     {
+      "input": "rhythm",
+      "output": "0 6"
+     },
+     {
+      "input": "Python 3",
+      "output": "1 5"
+     }
+    ]
+   },
+   {
+    "title": "Capitalize Each Word",
+    "statement": "Read a sentence and print it with the first letter of every word in capitals and the rest in lowercase.",
+    "input_format": "One line of text.",
+    "output_format": "The converted sentence.",
+    "hint1": "Handle one word at a time.",
+    "hint2": "' '.join(w.capitalize() for w in s.split())",
+    "sample_input": "hello world",
+    "sample_output": "Hello World",
+    "tests": [
+     {
+      "input": "hello world",
+      "output": "Hello World"
+     },
+     {
+      "input": "python is fun",
+      "output": "Python Is Fun"
+     },
+     {
+      "input": "aLL cAPS wORDS",
+      "output": "All Caps Words"
+     }
+    ]
+   },
+   {
+    "title": "Remove Spaces",
+    "statement": "Read a line of text and print it with all spaces removed.",
+    "input_format": "One line of text.",
+    "output_format": "The text without spaces.",
+    "hint1": "Replace each space with nothing.",
+    "hint2": "s.replace(' ', '')",
+    "sample_input": "a b c",
+    "sample_output": "abc",
+    "tests": [
+     {
+      "input": "a b c",
+      "output": "abc"
+     },
+     {
+      "input": "  hello  world ",
+      "output": "helloworld"
+     },
+     {
+      "input": "nospace",
+      "output": "nospace"
+     }
+    ]
+   },
+   {
+    "title": "Word Count",
+    "statement": "Read a line of text and print how many words it has.",
+    "input_format": "One line of text.",
+    "output_format": "The number of words.",
+    "hint1": "split() with no argument ignores extra spaces.",
+    "hint2": "len(s.split())",
+    "sample_input": "hello world",
+    "sample_output": "2",
+    "tests": [
+     {
+      "input": "hello world",
+      "output": "2"
+     },
+     {
+      "input": "one",
+      "output": "1"
+     },
+     {
+      "input": "  many   spaces here ",
+      "output": "3"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Anagram Check",
+    "statement": "Read two lines. Print Anagram if they use exactly the same letters (ignore case and spaces), otherwise Not Anagram.",
+    "input_format": "Two lines of text.",
+    "output_format": "Anagram or Not Anagram.",
+    "hint1": "Remove spaces and lowercase both strings first.",
+    "hint2": "Compare sorted(a) with sorted(b).",
+    "sample_input": "listen\nsilent",
+    "sample_output": "Anagram",
+    "tests": [
+     {
+      "input": "listen\nsilent",
+      "output": "Anagram"
+     },
+     {
+      "input": "Dormitory\ndirty room",
+      "output": "Anagram"
+     },
+     {
+      "input": "hello\nworld",
+      "output": "Not Anagram"
+     },
+     {
+      "input": "a gentleman\nelegant man",
+      "output": "Anagram"
+     }
+    ]
+   },
+   {
+    "title": "Caesar Cipher",
+    "statement": "Line 1 is a text, line 2 is a shift k. Shift every letter forward by k places in the alphabet (wrap around, keep upper/lower case). Other characters stay the same.",
+    "input_format": "Line 1: text. Line 2: integer k.",
+    "output_format": "The encrypted text.",
+    "hint1": "ord() and chr() convert between letters and numbers.",
+    "hint2": "(ord(c) - ord('a') + k) % 26 + ord('a') for lowercase; similar for uppercase.",
+    "sample_input": "abc\n3",
+    "sample_output": "def",
+    "tests": [
+     {
+      "input": "abc\n3",
+      "output": "def"
+     },
+     {
+      "input": "Hello, World!\n5",
+      "output": "Mjqqt, Btwqi!"
+     },
+     {
+      "input": "xyz\n3",
+      "output": "abc"
+     },
+     {
+      "input": "Python\n26",
+      "output": "Python"
+     }
+    ]
+   },
+   {
+    "title": "Longest Word",
+    "statement": "Read a sentence and print the longest word. If two words tie, print the first one.",
+    "input_format": "One line of text.",
+    "output_format": "The longest word.",
+    "hint1": "Split the sentence into words.",
+    "hint2": "max(words, key=len) returns the first longest.",
+    "sample_input": "I love programming in Python",
+    "sample_output": "programming",
+    "tests": [
+     {
+      "input": "I love programming in Python",
+      "output": "programming"
+     },
+     {
+      "input": "a bb cc",
+      "output": "bb"
+     },
+     {
+      "input": "one two three",
+      "output": "three"
+     }
+    ]
+   },
+   {
+    "title": "Compress String",
+    "statement": "Read a string and compress runs of the same character: aaabbc becomes a3b2c1.",
+    "input_format": "One string.",
+    "output_format": "The compressed string.",
+    "hint1": "Count how many times the same character repeats in a row.",
+    "hint2": "Compare each character with the previous one.",
+    "sample_input": "aaabbc",
+    "sample_output": "a3b2c1",
+    "tests": [
+     {
+      "input": "aaabbc",
+      "output": "a3b2c1"
+     },
+     {
+      "input": "abc",
+      "output": "a1b1c1"
+     },
+     {
+      "input": "zzzzzzzzzz",
+      "output": "z10"
+     }
+    ]
+   },
+   {
+    "title": "First Non-Repeating Character",
+    "statement": "Read a string and print the first character that appears only once. If there is none, print None.",
+    "input_format": "One string.",
+    "output_format": "The character or None.",
+    "hint1": "Count each character first.",
+    "hint2": "Then scan the string again and return the first one with count 1.",
+    "sample_input": "swiss",
+    "sample_output": "w",
+    "tests": [
+     {
+      "input": "swiss",
+      "output": "w"
+     },
+     {
+      "input": "aabb",
+      "output": "None"
+     },
+     {
+      "input": "programming",
+      "output": "p"
+     },
+     {
+      "input": "leetcode",
+      "output": "l"
+     }
+    ]
+   }
+  ]
+ },
+ "lists": {
+  "easy": [
+   {
+    "title": "Sum of a List",
+    "statement": "Read integers on one line and print their sum.",
+    "input_format": "One line of integers separated by spaces.",
+    "output_format": "The sum.",
+    "hint1": "Convert every item with int().",
+    "hint2": "sum(list(map(int, line.split())))",
+    "sample_input": "1 2 3 4",
+    "sample_output": "10",
+    "tests": [
+     {
+      "input": "1 2 3 4",
+      "output": "10"
+     },
+     {
+      "input": "10 20 30",
+      "output": "60"
+     },
+     {
+      "input": "-5 5",
+      "output": "0"
+     }
+    ]
+   },
+   {
+    "title": "Largest in a List",
+    "statement": "Read integers on one line and print the largest.",
+    "input_format": "One line of integers.",
+    "output_format": "The largest integer.",
+    "hint1": "Python has a built-in for the maximum.",
+    "hint2": "max(numbers)",
+    "sample_input": "3 9 2 7",
+    "sample_output": "9",
+    "tests": [
+     {
+      "input": "3 9 2 7",
+      "output": "9"
+     },
+     {
+      "input": "-5 -1 -9",
+      "output": "-1"
+     },
+     {
+      "input": "42",
+      "output": "42"
+     }
+    ]
+   },
+   {
+    "title": "Second and Last Element",
+    "statement": "Read at least two integers on one line. Print the second element and the last element separated by a space.",
+    "input_format": "One line of at least 2 integers.",
+    "output_format": "second last",
+    "hint1": "The second element has index 1.",
+    "hint2": "The last element has index -1.",
+    "sample_input": "10 20 30 40",
+    "sample_output": "20 40",
+    "tests": [
+     {
+      "input": "10 20 30 40",
+      "output": "20 40"
+     },
+     {
+      "input": "5 6",
+      "output": "6 6"
+     },
+     {
+      "input": "1 2 3",
+      "output": "2 3"
+     }
+    ]
+   },
+   {
+    "title": "Count Occurrences",
+    "statement": "Line 1 has integers, line 2 has one integer x. Print how many times x appears in the list.",
+    "input_format": "Line 1: integers. Line 2: x.",
+    "output_format": "The count.",
+    "hint1": "Lists have a counting method.",
+    "hint2": "numbers.count(x)",
+    "sample_input": "1 2 2 3 2\n2",
+    "sample_output": "3",
+    "tests": [
+     {
+      "input": "1 2 2 3 2\n2",
+      "output": "3"
+     },
+     {
+      "input": "5 5 5\n1",
+      "output": "0"
+     },
+     {
+      "input": "7 8 9\n9",
+      "output": "1"
+     }
+    ]
+   },
+   {
+    "title": "Reverse a List",
+    "statement": "Read integers on one line and print them in reverse order separated by spaces.",
+    "input_format": "One line of integers.",
+    "output_format": "The numbers in reverse order.",
+    "hint1": "Slicing with a negative step reverses a list.",
+    "hint2": "a[::-1]",
+    "sample_input": "1 2 3 4",
+    "sample_output": "4 3 2 1",
+    "tests": [
+     {
+      "input": "1 2 3 4",
+      "output": "4 3 2 1"
+     },
+     {
+      "input": "10 20",
+      "output": "20 10"
+     },
+     {
+      "input": "7",
+      "output": "7"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Remove Duplicates",
+    "statement": "Read integers on one line and print them with duplicates removed, keeping the first occurrence of each.",
+    "input_format": "One line of integers.",
+    "output_format": "Unique numbers in original order.",
+    "hint1": "Build a new list and only add items not already in it.",
+    "hint2": "if x not in result: result.append(x)",
+    "sample_input": "1 2 2 3 1 4",
+    "sample_output": "1 2 3 4",
+    "tests": [
+     {
+      "input": "1 2 2 3 1 4",
+      "output": "1 2 3 4"
+     },
+     {
+      "input": "5 5 5",
+      "output": "5"
+     },
+     {
+      "input": "1 2 3",
+      "output": "1 2 3"
+     }
+    ]
+   },
+   {
+    "title": "Sort Both Ways",
+    "statement": "Read integers on one line. Print them sorted ascending on the first line and descending on the second line.",
+    "input_format": "One line of integers.",
+    "output_format": "Two lines.",
+    "hint1": "Convert to int before sorting, or 10 will sort before 2.",
+    "hint2": "sorted(a) and sorted(a, reverse=True)",
+    "sample_input": "5 3 8 1",
+    "sample_output": "1 3 5 8\n8 5 3 1",
+    "tests": [
+     {
+      "input": "5 3 8 1",
+      "output": "1 3 5 8\n8 5 3 1"
+     },
+     {
+      "input": "10 -2 7",
+      "output": "-2 7 10\n10 7 -2"
+     },
+     {
+      "input": "4",
+      "output": "4\n4"
+     }
+    ]
+   },
+   {
+    "title": "Second Largest",
+    "statement": "Read integers on one line (at least two different values). Print the second largest distinct value.",
+    "input_format": "One line of integers.",
+    "output_format": "The second largest distinct value.",
+    "hint1": "Duplicates should not count twice.",
+    "hint2": "Use set() to remove duplicates, then sort.",
+    "sample_input": "10 20 4 45 99",
+    "sample_output": "45",
+    "tests": [
+     {
+      "input": "10 20 4 45 99",
+      "output": "45"
+     },
+     {
+      "input": "5 5 3",
+      "output": "3"
+     },
+     {
+      "input": "1 2",
+      "output": "1"
+     }
+    ]
+   },
+   {
+    "title": "Rotate Left",
+    "statement": "Line 1 has integers, line 2 has k. Rotate the list left by k positions and print it.",
+    "input_format": "Line 1: integers. Line 2: k.",
+    "output_format": "The rotated list.",
+    "hint1": "k can be bigger than the list length.",
+    "hint2": "Use k % len(a), then a[k:] + a[:k].",
+    "sample_input": "1 2 3 4 5\n2",
+    "sample_output": "3 4 5 1 2",
+    "tests": [
+     {
+      "input": "1 2 3 4 5\n2",
+      "output": "3 4 5 1 2"
+     },
+     {
+      "input": "1 2 3\n0",
+      "output": "1 2 3"
+     },
+     {
+      "input": "1 2 3 4\n5",
+      "output": "2 3 4 1"
+     }
+    ]
+   },
+   {
+    "title": "Even and Odd Split",
+    "statement": "Read integers on one line (with at least one even and one odd). Print all even numbers on the first line and all odd numbers on the second line, in original order.",
+    "input_format": "One line of integers.",
+    "output_format": "Two lines: evens, then odds.",
+    "hint1": "Use a loop and two lists.",
+    "hint2": "x % 2 == 0 decides the list.",
+    "sample_input": "1 2 3 4 5 6",
+    "sample_output": "2 4 6\n1 3 5",
+    "tests": [
+     {
+      "input": "1 2 3 4 5 6",
+      "output": "2 4 6\n1 3 5"
+     },
+     {
+      "input": "7 10 9 2",
+      "output": "10 2\n7 9"
+     },
+     {
+      "input": "11 4",
+      "output": "4\n11"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Merge Sorted Lists",
+    "statement": "Two lines each contain a sorted list of integers. Print the merged sorted list.",
+    "input_format": "Two lines of sorted integers.",
+    "output_format": "The merged sorted list.",
+    "hint1": "Combine both lists and sort.",
+    "hint2": "Convert to int so the order is numeric.",
+    "sample_input": "1 3 5\n2 4 6",
+    "sample_output": "1 2 3 4 5 6",
+    "tests": [
+     {
+      "input": "1 3 5\n2 4 6",
+      "output": "1 2 3 4 5 6"
+     },
+     {
+      "input": "1 2\n3 4",
+      "output": "1 2 3 4"
+     },
+     {
+      "input": "5\n1 9",
+      "output": "1 5 9"
+     }
+    ]
+   },
+   {
+    "title": "Pair Sum Count",
+    "statement": "Line 1 has integers, line 2 has a target. Count the pairs of positions i < j whose values add up to the target.",
+    "input_format": "Line 1: integers. Line 2: target.",
+    "output_format": "The number of pairs.",
+    "hint1": "Use two nested loops.",
+    "hint2": "The inner loop starts at i + 1.",
+    "sample_input": "1 2 3 4 5\n6",
+    "sample_output": "2",
+    "tests": [
+     {
+      "input": "1 2 3 4 5\n6",
+      "output": "2"
+     },
+     {
+      "input": "2 2 2\n4",
+      "output": "3"
+     },
+     {
+      "input": "1 2 3\n10",
+      "output": "0"
+     }
+    ]
+   },
+   {
+    "title": "Maximum Subarray Sum",
+    "statement": "Read integers on one line. Print the largest sum of any non-empty run of consecutive elements.",
+    "input_format": "One line of integers.",
+    "output_format": "The maximum sum.",
+    "hint1": "At each position decide: extend the current run or start a new one.",
+    "hint2": "cur = max(x, cur + x); best = max(best, cur)",
+    "sample_input": "-2 1 -3 4 -1 2 1 -5 4",
+    "sample_output": "6",
+    "tests": [
+     {
+      "input": "-2 1 -3 4 -1 2 1 -5 4",
+      "output": "6"
+     },
+     {
+      "input": "1 2 3",
+      "output": "6"
+     },
+     {
+      "input": "-3 -1 -2",
+      "output": "-1"
+     }
+    ]
+   },
+   {
+    "title": "Row Sums",
+    "statement": "The first line has r and c. Then r lines each have c integers. Print the sum of each row on its own line.",
+    "input_format": "Line 1: r c. Then r rows.",
+    "output_format": "r lines, one sum per row.",
+    "hint1": "Read r lines in a loop.",
+    "hint2": "sum(map(int, line.split()))",
+    "sample_input": "2 3\n1 2 3\n4 5 6",
+    "sample_output": "6\n15",
+    "tests": [
+     {
+      "input": "2 3\n1 2 3\n4 5 6",
+      "output": "6\n15"
+     },
+     {
+      "input": "1 1\n5",
+      "output": "5"
+     },
+     {
+      "input": "3 2\n1 1\n2 2\n3 3",
+      "output": "2\n4\n6"
+     }
+    ]
+   },
+   {
+    "title": "Missing Number",
+    "statement": "One line has n distinct integers taken from 1 to n+1. Exactly one number is missing. Print it.",
+    "input_format": "One line of integers.",
+    "output_format": "The missing number.",
+    "hint1": "The sum of 1 to m is m x (m + 1) / 2.",
+    "hint2": "Missing = expected sum - actual sum, where m = n + 1.",
+    "sample_input": "1 2 4 5",
+    "sample_output": "3",
+    "tests": [
+     {
+      "input": "1 2 4 5",
+      "output": "3"
+     },
+     {
+      "input": "2 3 1 5",
+      "output": "4"
+     },
+     {
+      "input": "2",
+      "output": "1"
+     }
+    ]
+   }
+  ]
+ },
+ "tuples_sets": {
+  "easy": [
+   {
+    "title": "Tuple Info",
+    "statement": "Read words on one line, make a tuple and print its length, first item and last item separated by spaces.",
+    "input_format": "One line of words.",
+    "output_format": "length first last",
+    "hint1": "tuple(list) makes a tuple.",
+    "hint2": "t[0] and t[-1]",
+    "sample_input": "a b c d",
+    "sample_output": "4 a d",
+    "tests": [
+     {
+      "input": "a b c d",
+      "output": "4 a d"
+     },
+     {
+      "input": "x y",
+      "output": "2 x y"
+     },
+     {
+      "input": "solo",
+      "output": "1 solo solo"
+     }
+    ]
+   },
+   {
+    "title": "Unique Count",
+    "statement": "Read integers on one line and print how many different values there are.",
+    "input_format": "One line of integers.",
+    "output_format": "The number of unique values.",
+    "hint1": "A set keeps only unique items.",
+    "hint2": "len(set(a))",
+    "sample_input": "1 2 2 3 3 3",
+    "sample_output": "3",
+    "tests": [
+     {
+      "input": "1 2 2 3 3 3",
+      "output": "3"
+     },
+     {
+      "input": "5 5 5",
+      "output": "1"
+     },
+     {
+      "input": "1 2 3 4",
+      "output": "4"
+     }
+    ]
+   },
+   {
+    "title": "Membership Check",
+    "statement": "Line 1 has words, line 2 has one word. Print Yes if the word is in line 1, otherwise No.",
+    "input_format": "Line 1: words. Line 2: a word.",
+    "output_format": "Yes or No.",
+    "hint1": "Use the in operator.",
+    "hint2": "w in words",
+    "sample_input": "red green blue\ngreen",
+    "sample_output": "Yes",
+    "tests": [
+     {
+      "input": "red green blue\ngreen",
+      "output": "Yes"
+     },
+     {
+      "input": "a b c\nz",
+      "output": "No"
+     },
+     {
+      "input": "1 2 3\n3",
+      "output": "Yes"
+     }
+    ]
+   },
+   {
+    "title": "Union of Two Sets",
+    "statement": "Two lines each contain integers. Print the sorted union (all different values from both).",
+    "input_format": "Two lines of integers.",
+    "output_format": "The sorted union.",
+    "hint1": "Use set(a) | set(b).",
+    "hint2": "Sort numerically with key int or convert first.",
+    "sample_input": "1 2 3\n3 4 5",
+    "sample_output": "1 2 3 4 5",
+    "tests": [
+     {
+      "input": "1 2 3\n3 4 5",
+      "output": "1 2 3 4 5"
+     },
+     {
+      "input": "7 8\n7 8",
+      "output": "7 8"
+     },
+     {
+      "input": "1\n2",
+      "output": "1 2"
+     }
+    ]
+   },
+   {
+    "title": "Min and Max",
+    "statement": "Read integers on one line and print the minimum and maximum separated by a space.",
+    "input_format": "One line of integers.",
+    "output_format": "min max",
+    "hint1": "Python has min() and max().",
+    "hint2": "Convert to int first.",
+    "sample_input": "4 9 1 7",
+    "sample_output": "1 9",
+    "tests": [
+     {
+      "input": "4 9 1 7",
+      "output": "1 9"
+     },
+     {
+      "input": "5",
+      "output": "5 5"
+     },
+     {
+      "input": "-3 -8 0",
+      "output": "-8 0"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Common Elements",
+    "statement": "Two lines each contain integers. Print the sorted common values, or None if there are none.",
+    "input_format": "Two lines of integers.",
+    "output_format": "Sorted common values or None.",
+    "hint1": "Use set intersection (&).",
+    "hint2": "If the result is empty, print None.",
+    "sample_input": "1 2 3 4\n3 4 5 6",
+    "sample_output": "3 4",
+    "tests": [
+     {
+      "input": "1 2 3 4\n3 4 5 6",
+      "output": "3 4"
+     },
+     {
+      "input": "1 2\n3 4",
+      "output": "None"
+     },
+     {
+      "input": "5 5 6\n5 7",
+      "output": "5"
+     }
+    ]
+   },
+   {
+    "title": "Symmetric Difference",
+    "statement": "Two lines each contain integers. Print the sorted values that are in exactly one of the two lines, or Empty if there are none.",
+    "input_format": "Two lines of integers.",
+    "output_format": "Sorted values or Empty.",
+    "hint1": "Use the ^ operator on sets.",
+    "hint2": "Print Empty when the result has no items.",
+    "sample_input": "1 2 3\n3 4 5",
+    "sample_output": "1 2 4 5",
+    "tests": [
+     {
+      "input": "1 2 3\n3 4 5",
+      "output": "1 2 4 5"
+     },
+     {
+      "input": "1 2\n1 2",
+      "output": "Empty"
+     },
+     {
+      "input": "9\n8",
+      "output": "8 9"
+     }
+    ]
+   },
+   {
+    "title": "Sort by Score",
+    "statement": "The first line has n. Then n lines of: name score. Print them sorted by score from highest to lowest, as: name score",
+    "input_format": "Line 1: n. Then n lines: name score.",
+    "output_format": "n lines sorted by score (descending).",
+    "hint1": "Store each row as a tuple (name, score).",
+    "hint2": "sorted(rows, key=lambda t: t[1], reverse=True)",
+    "sample_input": "3\nA 50\nB 90\nC 70",
+    "sample_output": "B 90\nC 70\nA 50",
+    "tests": [
+     {
+      "input": "3\nA 50\nB 90\nC 70",
+      "output": "B 90\nC 70\nA 50"
+     },
+     {
+      "input": "2\nx 1\ny 2",
+      "output": "y 2\nx 1"
+     },
+     {
+      "input": "1\nz 5",
+      "output": "z 5"
+     }
+    ]
+   },
+   {
+    "title": "Subset Check",
+    "statement": "Two lines each contain integers. Print Subset if every value of line 1 is also in line 2, otherwise Not Subset.",
+    "input_format": "Two lines of integers.",
+    "output_format": "Subset or Not Subset.",
+    "hint1": "Sets have a subset test.",
+    "hint2": "a <= b or a.issubset(b)",
+    "sample_input": "1 2\n1 2 3",
+    "sample_output": "Subset",
+    "tests": [
+     {
+      "input": "1 2\n1 2 3",
+      "output": "Subset"
+     },
+     {
+      "input": "1 4\n1 2 3",
+      "output": "Not Subset"
+     },
+     {
+      "input": "3\n3",
+      "output": "Subset"
+     }
+    ]
+   },
+   {
+    "title": "Repeated Values",
+    "statement": "Read integers on one line. Print the sorted values that appear more than once, or None.",
+    "input_format": "One line of integers.",
+    "output_format": "Sorted repeated values or None.",
+    "hint1": "Count each value.",
+    "hint2": "Use a set of values whose count is greater than 1.",
+    "sample_input": "1 2 2 3 3 3 4",
+    "sample_output": "2 3",
+    "tests": [
+     {
+      "input": "1 2 2 3 3 3 4",
+      "output": "2 3"
+     },
+     {
+      "input": "1 2 3",
+      "output": "None"
+     },
+     {
+      "input": "5 5",
+      "output": "5"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Set Operations Report",
+    "statement": "Two lines each contain integers (sets A and B). Print three lines: the sorted union, the sorted intersection and the sorted difference A - B. Print a single - for an empty result.",
+    "input_format": "Two lines of integers.",
+    "output_format": "Three lines: union, intersection, A - B.",
+    "hint1": "Use |, & and - on sets.",
+    "hint2": "Print '-' when a result has no items.",
+    "sample_input": "1 2 3\n2 3 4",
+    "sample_output": "1 2 3 4\n2 3\n1",
+    "tests": [
+     {
+      "input": "1 2 3\n2 3 4",
+      "output": "1 2 3 4\n2 3\n1"
+     },
+     {
+      "input": "1 2\n3 4",
+      "output": "1 2 3 4\n-\n1 2"
+     },
+     {
+      "input": "1 2 3\n1 2 3",
+      "output": "1 2 3\n1 2 3\n-"
+     }
+    ]
+   },
+   {
+    "title": "Unique Words Sorted",
+    "statement": "Read a sentence and print its different words in lowercase, sorted alphabetically, separated by spaces.",
+    "input_format": "One line of text.",
+    "output_format": "Sorted unique lowercase words.",
+    "hint1": "Lowercase first, then use a set.",
+    "hint2": "sorted(set(s.lower().split()))",
+    "sample_input": "the cat and The dog",
+    "sample_output": "and cat dog the",
+    "tests": [
+     {
+      "input": "the cat and The dog",
+      "output": "and cat dog the"
+     },
+     {
+      "input": "a A a",
+      "output": "a"
+     },
+     {
+      "input": "Python is fun and python is easy",
+      "output": "and easy fun is python"
+     }
+    ]
+   },
+   {
+    "title": "Top Scorer and Average",
+    "statement": "The first line has n. Then n lines of: name age marks. Print: Top: <name of highest marks> | Average: <average marks with 2 decimals>. If marks tie, the first student wins.",
+    "input_format": "Line 1: n. Then n lines: name age marks.",
+    "output_format": "Top: <name> | Average: <avg>",
+    "hint1": "Keep each student as a tuple.",
+    "hint2": "max(rows, key=lambda t: t[2]) returns the first highest.",
+    "sample_input": "3\nA 20 80\nB 21 90\nC 20 75",
+    "sample_output": "Top: B | Average: 81.67",
+    "tests": [
+     {
+      "input": "3\nA 20 80\nB 21 90\nC 20 75",
+      "output": "Top: B | Average: 81.67"
+     },
+     {
+      "input": "1\nZoe 19 55",
+      "output": "Top: Zoe | Average: 55.00"
+     },
+     {
+      "input": "2\nX 20 70\nY 20 70",
+      "output": "Top: X | Average: 70.00"
+     }
+    ]
+   },
+   {
+    "title": "Longest Consecutive Run",
+    "statement": "Read integers on one line. Print the length of the longest run of consecutive integers (like 1, 2, 3, 4) when the numbers are considered in any order.",
+    "input_format": "One line of integers.",
+    "output_format": "The length of the longest run.",
+    "hint1": "A set lets you check if a number exists quickly.",
+    "hint2": "Only start counting from numbers whose previous number (x - 1) is not in the set.",
+    "sample_input": "100 4 200 1 3 2",
+    "sample_output": "4",
+    "tests": [
+     {
+      "input": "100 4 200 1 3 2",
+      "output": "4"
+     },
+     {
+      "input": "1 2 3 4 5",
+      "output": "5"
+     },
+     {
+      "input": "10 30 20",
+      "output": "1"
+     },
+     {
+      "input": "5 5 5",
+      "output": "1"
+     }
+    ]
+   },
+   {
+    "title": "Sum of Unique Elements",
+    "statement": "Read integers on one line. Print the sum of the values that appear exactly once.",
+    "input_format": "One line of integers.",
+    "output_format": "The sum.",
+    "hint1": "Count how many times each value appears.",
+    "hint2": "Add only the values with a count of 1.",
+    "sample_input": "1 2 3 2",
+    "sample_output": "4",
+    "tests": [
+     {
+      "input": "1 2 3 2",
+      "output": "4"
+     },
+     {
+      "input": "4 4 4",
+      "output": "0"
+     },
+     {
+      "input": "5 6 7",
+      "output": "18"
+     }
+    ]
+   }
+  ]
+ },
+ "dicts": {
+  "easy": [
+   {
+    "title": "Dictionary Lookup",
+    "statement": "Line 1 has pairs like a=1 b=2 c=3. Line 2 has a key. Print the value of the key, or Not found.",
+    "input_format": "Line 1: key=value pairs. Line 2: a key.",
+    "output_format": "The value or Not found.",
+    "hint1": "Split each pair at =.",
+    "hint2": "d.get(key, 'Not found')",
+    "sample_input": "a=1 b=2 c=3\nb",
+    "sample_output": "2",
+    "tests": [
+     {
+      "input": "a=1 b=2 c=3\nb",
+      "output": "2"
+     },
+     {
+      "input": "x=5\ny",
+      "output": "Not found"
+     },
+     {
+      "input": "name=Asha age=20\nage",
+      "output": "20"
+     }
+    ]
+   },
+   {
+    "title": "Count Keys",
+    "statement": "Read pairs like a=1 b=2 c=3 and print how many different keys there are. A repeated key counts once.",
+    "input_format": "One line of key=value pairs.",
+    "output_format": "The number of keys.",
+    "hint1": "A dictionary cannot hold the same key twice.",
+    "hint2": "Build the dictionary, then use len().",
+    "sample_input": "a=1 b=2 c=3",
+    "sample_output": "3",
+    "tests": [
+     {
+      "input": "a=1 b=2 c=3",
+      "output": "3"
+     },
+     {
+      "input": "x=1 x=2 y=3",
+      "output": "2"
+     },
+     {
+      "input": "k=v",
+      "output": "1"
+     }
+    ]
+   },
+   {
+    "title": "Sorted Keys",
+    "statement": "Read pairs like b=1 a=2 c=3 and print the keys in alphabetical order separated by spaces.",
+    "input_format": "One line of key=value pairs.",
+    "output_format": "Sorted keys.",
+    "hint1": "dict keys can be sorted.",
+    "hint2": "sorted(d)",
+    "sample_input": "b=1 a=2 c=3",
+    "sample_output": "a b c",
+    "tests": [
+     {
+      "input": "b=1 a=2 c=3",
+      "output": "a b c"
+     },
+     {
+      "input": "z=1",
+      "output": "z"
+     },
+     {
+      "input": "dog=1 cat=2",
+      "output": "cat dog"
+     }
+    ]
+   },
+   {
+    "title": "Sum of Values",
+    "statement": "Read pairs like a=1 b=2 c=3 (integer values) and print the sum of all values.",
+    "input_format": "One line of key=value pairs.",
+    "output_format": "The sum.",
+    "hint1": "Values are text, so convert them.",
+    "hint2": "sum(int(v) for v in d.values())",
+    "sample_input": "a=1 b=2 c=3",
+    "sample_output": "6",
+    "tests": [
+     {
+      "input": "a=1 b=2 c=3",
+      "output": "6"
+     },
+     {
+      "input": "x=10",
+      "output": "10"
+     },
+     {
+      "input": "p=5 q=-5",
+      "output": "0"
+     }
+    ]
+   },
+   {
+    "title": "Key Exists",
+    "statement": "Line 1 has pairs like a=1 b=2. Line 2 has a key. Print Yes if the key exists, otherwise No.",
+    "input_format": "Line 1: pairs. Line 2: a key.",
+    "output_format": "Yes or No.",
+    "hint1": "Use the in operator on the dictionary.",
+    "hint2": "key in d",
+    "sample_input": "a=1 b=2\na",
+    "sample_output": "Yes",
+    "tests": [
+     {
+      "input": "a=1 b=2\na",
+      "output": "Yes"
+     },
+     {
+      "input": "a=1 b=2\nc",
+      "output": "No"
+     },
+     {
+      "input": "k=1\nk",
+      "output": "Yes"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Word Frequency",
+    "statement": "Read a sentence. Print each word (lowercase) with how many times it appears, as word: count, sorted alphabetically.",
+    "input_format": "One line of text.",
+    "output_format": "One line per word: word: count",
+    "hint1": "Use a dictionary to count.",
+    "hint2": "d[w] = d.get(w, 0) + 1",
+    "sample_input": "the cat the dog",
+    "sample_output": "cat: 1\ndog: 1\nthe: 2",
+    "tests": [
+     {
+      "input": "the cat the dog",
+      "output": "cat: 1\ndog: 1\nthe: 2"
+     },
+     {
+      "input": "a a a",
+      "output": "a: 3"
+     },
+     {
+      "input": "b a b A",
+      "output": "a: 2\nb: 2"
+     }
+    ]
+   },
+   {
+    "title": "Character Count",
+    "statement": "Read a word and print each different character with its count, as char: count, sorted by character.",
+    "input_format": "One word.",
+    "output_format": "One line per character.",
+    "hint1": "Count each character in a dictionary.",
+    "hint2": "Loop over sorted(d) to print.",
+    "sample_input": "hello",
+    "sample_output": "e: 1\nh: 1\nl: 2\no: 1",
+    "tests": [
+     {
+      "input": "hello",
+      "output": "e: 1\nh: 1\nl: 2\no: 1"
+     },
+     {
+      "input": "aab",
+      "output": "a: 2\nb: 1"
+     },
+     {
+      "input": "mississippi",
+      "output": "i: 4\nm: 1\np: 2\ns: 4"
+     }
+    ]
+   },
+   {
+    "title": "Invert Dictionary",
+    "statement": "Read pairs like a=1 b=2 c=3 (values are all different). Print the inverted pairs like 1=a 2=b 3=c in the original order.",
+    "input_format": "One line of key=value pairs.",
+    "output_format": "Inverted pairs separated by spaces.",
+    "hint1": "Swap the key and the value of each pair.",
+    "hint2": "{v: k for k, v in d.items()}",
+    "sample_input": "a=1 b=2 c=3",
+    "sample_output": "1=a 2=b 3=c",
+    "tests": [
+     {
+      "input": "a=1 b=2 c=3",
+      "output": "1=a 2=b 3=c"
+     },
+     {
+      "input": "x=9",
+      "output": "9=x"
+     },
+     {
+      "input": "p=2 q=1",
+      "output": "2=p 1=q"
+     }
+    ]
+   },
+   {
+    "title": "Highest Scorer",
+    "statement": "The first line has n. Then n lines of: name marks. Print the name with the highest marks (the first one if there is a tie).",
+    "input_format": "Line 1: n. Then n lines: name marks.",
+    "output_format": "The top name.",
+    "hint1": "Store marks in a dictionary.",
+    "hint2": "max(d, key=d.get) returns the first maximum.",
+    "sample_input": "3\nAsha 80\nRavi 95\nMeena 90",
+    "sample_output": "Ravi",
+    "tests": [
+     {
+      "input": "3\nAsha 80\nRavi 95\nMeena 90",
+      "output": "Ravi"
+     },
+     {
+      "input": "1\nZoe 10",
+      "output": "Zoe"
+     },
+     {
+      "input": "2\nA 50\nB 50",
+      "output": "A"
+     }
+    ]
+   },
+   {
+    "title": "Group by Length",
+    "statement": "Read words on one line. For each word length (smallest first) print the length, then the words of that length sorted alphabetically, as length: word word",
+    "input_format": "One line of words.",
+    "output_format": "One line per length.",
+    "hint1": "Use the length as the dictionary key.",
+    "hint2": "d.setdefault(len(w), []).append(w)",
+    "sample_input": "cat dog bird fish elephant",
+    "sample_output": "3: cat dog\n4: bird fish\n8: elephant",
+    "tests": [
+     {
+      "input": "cat dog bird fish elephant",
+      "output": "3: cat dog\n4: bird fish\n8: elephant"
+     },
+     {
+      "input": "a bb a",
+      "output": "1: a a\n2: bb"
+     },
+     {
+      "input": "one two six",
+      "output": "3: one six two"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Merge with Sum",
+    "statement": "Two lines each contain pairs like a=1 b=2 (integer values). Merge them, adding the values of keys that appear in both. Print the merged pairs sorted by key, separated by spaces.",
+    "input_format": "Two lines of key=value pairs.",
+    "output_format": "Merged pairs sorted by key.",
+    "hint1": "Loop over both lines and add to the same dictionary.",
+    "hint2": "d[k] = d.get(k, 0) + int(v)",
+    "sample_input": "a=1 b=2\nb=3 c=4",
+    "sample_output": "a=1 b=5 c=4",
+    "tests": [
+     {
+      "input": "a=1 b=2\nb=3 c=4",
+      "output": "a=1 b=5 c=4"
+     },
+     {
+      "input": "x=5\ny=6",
+      "output": "x=5 y=6"
+     },
+     {
+      "input": "k=1\nk=1",
+      "output": "k=2"
+     }
+    ]
+   },
+   {
+    "title": "Top K Words",
+    "statement": "Line 1 is a sentence, line 2 is k. Print the k most frequent words on one line. If two words have the same count, the alphabetically smaller word comes first.",
+    "input_format": "Line 1: text. Line 2: k.",
+    "output_format": "k words separated by spaces.",
+    "hint1": "Count words, then sort by (-count, word).",
+    "hint2": "sorted(d, key=lambda w: (-d[w], w))[:k]",
+    "sample_input": "a b a c b a\n2",
+    "sample_output": "a b",
+    "tests": [
+     {
+      "input": "a b a c b a\n2",
+      "output": "a b"
+     },
+     {
+      "input": "x y z\n3",
+      "output": "x y z"
+     },
+     {
+      "input": "to be or not to be\n2",
+      "output": "be to"
+     }
+    ]
+   },
+   {
+    "title": "Two Sum Indices",
+    "statement": "Line 1 has integers, line 2 has a target. Print the positions (starting at 0) of the first pair i < j whose values add up to the target, as: i j. Exactly one answer exists.",
+    "input_format": "Line 1: integers. Line 2: target.",
+    "output_format": "i j",
+    "hint1": "For each number, check whether target - number was seen before.",
+    "hint2": "Store number -> index in a dictionary while looping.",
+    "sample_input": "2 7 11 15\n9",
+    "sample_output": "0 1",
+    "tests": [
+     {
+      "input": "2 7 11 15\n9",
+      "output": "0 1"
+     },
+     {
+      "input": "3 2 4\n6",
+      "output": "1 2"
+     },
+     {
+      "input": "3 3\n6",
+      "output": "0 1"
+     }
+    ]
+   },
+   {
+    "title": "Student Report",
+    "statement": "The first line has n. Then n lines of: name m1 m2 m3. Print each student as name: average (1 decimal), sorted by average from highest to lowest, then by name.",
+    "input_format": "Line 1: n. Then n lines: name and 3 marks.",
+    "output_format": "One line per student.",
+    "hint1": "Compute each average first.",
+    "hint2": "sorted(rows, key=lambda r: (-r[1], r[0]))",
+    "sample_input": "2\nAsha 80 90 100\nRavi 70 75 80",
+    "sample_output": "Asha: 90.0\nRavi: 75.0",
+    "tests": [
+     {
+      "input": "2\nAsha 80 90 100\nRavi 70 75 80",
+      "output": "Asha: 90.0\nRavi: 75.0"
+     },
+     {
+      "input": "1\nZoe 50 60 70",
+      "output": "Zoe: 60.0"
+     },
+     {
+      "input": "3\nA 90 90 90\nB 80 80 80\nC 90 90 90",
+      "output": "A: 90.0\nC: 90.0\nB: 80.0"
+     }
+    ]
+   },
+   {
+    "title": "Count by First Letter",
+    "statement": "Read words on one line. Group them by their first letter (lowercase) and print letter: count for each letter, sorted by letter.",
+    "input_format": "One line of words.",
+    "output_format": "One line per letter.",
+    "hint1": "The first letter is w[0].",
+    "hint2": "Lowercase it with .lower() before counting.",
+    "sample_input": "apple avocado banana blueberry cherry",
+    "sample_output": "a: 2\nb: 2\nc: 1",
+    "tests": [
+     {
+      "input": "apple avocado banana blueberry cherry",
+      "output": "a: 2\nb: 2\nc: 1"
+     },
+     {
+      "input": "Apple ant Bat",
+      "output": "a: 2\nb: 1"
+     },
+     {
+      "input": "zoo",
+      "output": "z: 1"
+     },
+     {
+      "input": "dog door dig",
+      "output": "d: 3"
+     }
+    ]
+   }
+  ]
+ },
+ "functions": {
+  "easy": [
+   {
+    "title": "Square Function",
+    "statement": "Define a function square(n) that returns n x n. Read n and print square(n).",
+    "input_format": "One integer.",
+    "output_format": "The square.",
+    "hint1": "A function is defined with def and gives a value back with return.",
+    "hint2": "def square(n): return n * n",
+    "sample_input": "5",
+    "sample_output": "25",
+    "tests": [
+     {
+      "input": "5",
+      "output": "25"
+     },
+     {
+      "input": "-4",
+      "output": "16"
+     },
+     {
+      "input": "0",
+      "output": "0"
+     }
+    ]
+   },
+   {
+    "title": "Greet Function",
+    "statement": "Define a function greet(name) that returns Hello, <name>! Read a name and print the result.",
+    "input_format": "One name.",
+    "output_format": "Hello, <name>!",
+    "hint1": "The function should return the text, not print it.",
+    "hint2": "return f'Hello, {name}!'",
+    "sample_input": "Asha",
+    "sample_output": "Hello, Asha!",
+    "tests": [
+     {
+      "input": "Asha",
+      "output": "Hello, Asha!"
+     },
+     {
+      "input": "Bob",
+      "output": "Hello, Bob!"
+     },
+     {
+      "input": "Python",
+      "output": "Hello, Python!"
+     }
+    ]
+   },
+   {
+    "title": "Default Argument",
+    "statement": "Define add(a, b=10) that returns a + b. The input has either one number or two numbers. Call add with what is given and print the result.",
+    "input_format": "One line with 1 or 2 integers.",
+    "output_format": "The sum.",
+    "hint1": "A default value is written as b=10 in the parameter list.",
+    "hint2": "Count the numbers with len(line.split()).",
+    "sample_input": "5",
+    "sample_output": "15",
+    "tests": [
+     {
+      "input": "5",
+      "output": "15"
+     },
+     {
+      "input": "5 3",
+      "output": "8"
+     },
+     {
+      "input": "0",
+      "output": "10"
+     }
+    ]
+   },
+   {
+    "title": "Maximum Function",
+    "statement": "Define a function bigger(a, b) that returns the larger of two numbers. Read two integers and print bigger(a, b).",
+    "input_format": "Two integers.",
+    "output_format": "The larger number.",
+    "hint1": "Use if / else inside the function.",
+    "hint2": "return a if a > b else b",
+    "sample_input": "3 9",
+    "sample_output": "9",
+    "tests": [
+     {
+      "input": "3 9",
+      "output": "9"
+     },
+     {
+      "input": "9 3",
+      "output": "9"
+     },
+     {
+      "input": "4 4",
+      "output": "4"
+     }
+    ]
+   },
+   {
+    "title": "Is Even Function",
+    "statement": "Define is_even(n) that returns True for even numbers and False otherwise. Read n and print is_even(n).",
+    "input_format": "One integer.",
+    "output_format": "True or False.",
+    "hint1": "The function returns a True or False value.",
+    "hint2": "return n % 2 == 0",
+    "sample_input": "4",
+    "sample_output": "True",
+    "tests": [
+     {
+      "input": "4",
+      "output": "True"
+     },
+     {
+      "input": "7",
+      "output": "False"
+     },
+     {
+      "input": "0",
+      "output": "True"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Factorial Function",
+    "statement": "Define factorial(n) that returns n!. Read n and print factorial(n).",
+    "input_format": "One integer n (0 or more).",
+    "output_format": "The factorial.",
+    "hint1": "Multiply the numbers from 1 to n.",
+    "hint2": "Start the result at 1.",
+    "sample_input": "5",
+    "sample_output": "120",
+    "tests": [
+     {
+      "input": "5",
+      "output": "120"
+     },
+     {
+      "input": "0",
+      "output": "1"
+     },
+     {
+      "input": "7",
+      "output": "5040"
+     }
+    ]
+   },
+   {
+    "title": "Primes up to N",
+    "statement": "Define is_prime(n). Read N and print all primes from 2 to N on one line separated by spaces.",
+    "input_format": "One integer N (2 or more).",
+    "output_format": "The primes.",
+    "hint1": "Write is_prime first, then loop over the range.",
+    "hint2": "A number is prime if no number from 2 to its square root divides it.",
+    "sample_input": "10",
+    "sample_output": "2 3 5 7",
+    "tests": [
+     {
+      "input": "10",
+      "output": "2 3 5 7"
+     },
+     {
+      "input": "2",
+      "output": "2"
+     },
+     {
+      "input": "20",
+      "output": "2 3 5 7 11 13 17 19"
+     }
+    ]
+   },
+   {
+    "title": "Return Multiple Values",
+    "statement": "Define stats(nums) that returns the minimum, maximum and average. Read integers and print: min max average (average with 2 decimals).",
+    "input_format": "One line of integers.",
+    "output_format": "min max average",
+    "hint1": "A function can return several values separated by commas.",
+    "hint2": "return min(nums), max(nums), sum(nums) / len(nums)",
+    "sample_input": "4 8 6",
+    "sample_output": "4 8 6.00",
+    "tests": [
+     {
+      "input": "4 8 6",
+      "output": "4 8 6.00"
+     },
+     {
+      "input": "10",
+      "output": "10 10 10.00"
+     },
+     {
+      "input": "1 2 3 4",
+      "output": "1 4 2.50"
+     }
+    ]
+   },
+   {
+    "title": "Variable Arguments",
+    "statement": "Define total(*nums) that returns the sum and the count of the numbers it receives. Read integers and print: total count",
+    "input_format": "One line of integers.",
+    "output_format": "total count",
+    "hint1": "*nums collects any number of arguments in a tuple.",
+    "hint2": "return sum(nums), len(nums)",
+    "sample_input": "1 2 3",
+    "sample_output": "6 3",
+    "tests": [
+     {
+      "input": "1 2 3",
+      "output": "6 3"
+     },
+     {
+      "input": "10",
+      "output": "10 1"
+     },
+     {
+      "input": "5 5 5 5",
+      "output": "20 4"
+     }
+    ]
+   },
+   {
+    "title": "Count Vowels Function",
+    "statement": "Define count_vowels(s) that returns the number of vowels (a, e, i, o, u in any case). Read a line and print the result.",
+    "input_format": "One line of text.",
+    "output_format": "The vowel count.",
+    "hint1": "Check each character with in 'aeiou'.",
+    "hint2": "Lowercase the text first.",
+    "sample_input": "Hello World",
+    "sample_output": "3",
+    "tests": [
+     {
+      "input": "Hello World",
+      "output": "3"
+     },
+     {
+      "input": "rhythm",
+      "output": "0"
+     },
+     {
+      "input": "AEIOU aeiou",
+      "output": "10"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Compose Functions",
+    "statement": "Define add_one(x), double(x) and compose(f, g) that returns a function applying g first and then f. Read x and print compose(double, add_one)(x), which is (x + 1) x 2.",
+    "input_format": "One integer x.",
+    "output_format": "The result.",
+    "hint1": "compose returns another function.",
+    "hint2": "def compose(f, g): return lambda x: f(g(x))",
+    "sample_input": "3",
+    "sample_output": "8",
+    "tests": [
+     {
+      "input": "3",
+      "output": "8"
+     },
+     {
+      "input": "0",
+      "output": "2"
+     },
+     {
+      "input": "-1",
+      "output": "0"
+     }
+    ]
+   },
+   {
+    "title": "Operation Table",
+    "statement": "Read: operation a b, where the operation is add, sub, mul or div. Print the result using a dictionary of functions. For any other operation print Invalid.",
+    "input_format": "One line: operation a b.",
+    "output_format": "The result or Invalid.",
+    "hint1": "Put the functions in a dictionary keyed by the operation name.",
+    "hint2": "ops = {'add': lambda a, b: a + b, ...}",
+    "sample_input": "add 3 4",
+    "sample_output": "7",
+    "tests": [
+     {
+      "input": "add 3 4",
+      "output": "7"
+     },
+     {
+      "input": "mul 6 7",
+      "output": "42"
+     },
+     {
+      "input": "div 7 2",
+      "output": "3.5"
+     },
+     {
+      "input": "sub 3 10",
+      "output": "-7"
+     },
+     {
+      "input": "pow 2 3",
+      "output": "Invalid"
+     }
+    ]
+   },
+   {
+    "title": "Closure Counter",
+    "statement": "Write make_counter() that returns a function. Each call of that function returns the next number starting from 1. Read n, call the counter n times and print the values on one line.",
+    "input_format": "One integer n.",
+    "output_format": "1 2 ... n",
+    "hint1": "The inner function needs to change a variable of the outer function.",
+    "hint2": "Use nonlocal.",
+    "sample_input": "3",
+    "sample_output": "1 2 3",
+    "tests": [
+     {
+      "input": "3",
+      "output": "1 2 3"
+     },
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "6",
+      "output": "1 2 3 4 5 6"
+     }
+    ]
+   },
+   {
+    "title": "Power Maker",
+    "statement": "Write make_power(p) that returns a function computing x ** p. Line 1 is p, line 2 has integers. Print each integer raised to p, on one line.",
+    "input_format": "Line 1: p. Line 2: integers.",
+    "output_format": "The powers separated by spaces.",
+    "hint1": "A function can build and return another function.",
+    "hint2": "def make_power(p): return lambda x: x ** p",
+    "sample_input": "2\n1 2 3",
+    "sample_output": "1 4 9",
+    "tests": [
+     {
+      "input": "2\n1 2 3",
+      "output": "1 4 9"
+     },
+     {
+      "input": "3\n2 3",
+      "output": "8 27"
+     },
+     {
+      "input": "0\n5 6",
+      "output": "1 1"
+     }
+    ]
+   },
+   {
+    "title": "Sort by Length",
+    "statement": "Read words on one line. Print them sorted by length, and alphabetically when the length is the same.",
+    "input_format": "One line of words.",
+    "output_format": "Sorted words.",
+    "hint1": "sorted() accepts a key function.",
+    "hint2": "key=lambda w: (len(w), w)",
+    "sample_input": "banana kiwi apple fig",
+    "sample_output": "fig kiwi apple banana",
+    "tests": [
+     {
+      "input": "banana kiwi apple fig",
+      "output": "fig kiwi apple banana"
+     },
+     {
+      "input": "b a c",
+      "output": "a b c"
+     },
+     {
+      "input": "pear plum peach",
+      "output": "pear plum peach"
+     }
+    ]
+   }
+  ]
+ },
+ "recursion": {
+  "easy": [
+   {
+    "title": "Recursive Factorial",
+    "statement": "Write a recursive function fact(n) and print fact(n) for the input n.",
+    "input_format": "One integer n (0 or more).",
+    "output_format": "The factorial.",
+    "hint1": "Every recursive function needs a base case.",
+    "hint2": "fact(0) = 1 and fact(n) = n * fact(n - 1).",
+    "sample_input": "5",
+    "sample_output": "120",
+    "tests": [
+     {
+      "input": "5",
+      "output": "120"
+     },
+     {
+      "input": "0",
+      "output": "1"
+     },
+     {
+      "input": "8",
+      "output": "40320"
+     }
+    ]
+   },
+   {
+    "title": "Recursive Sum",
+    "statement": "Write a recursive function that returns 1 + 2 + ... + n. Read n and print the result.",
+    "input_format": "One integer n (1 or more).",
+    "output_format": "The sum.",
+    "hint1": "The sum for n is n plus the sum for n - 1.",
+    "hint2": "Base case: n is 1 (or 0).",
+    "sample_input": "10",
+    "sample_output": "55",
+    "tests": [
+     {
+      "input": "10",
+      "output": "55"
+     },
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "100",
+      "output": "5050"
+     }
+    ]
+   },
+   {
+    "title": "Countdown",
+    "statement": "Write a recursive function that prints n, n-1, ..., 1 on one line separated by spaces.",
+    "input_format": "One integer n (1 or more).",
+    "output_format": "n n-1 ... 1",
+    "hint1": "Print the current number, then call the function with n - 1.",
+    "hint2": "Stop when n is 0.",
+    "sample_input": "5",
+    "sample_output": "5 4 3 2 1",
+    "tests": [
+     {
+      "input": "5",
+      "output": "5 4 3 2 1"
+     },
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "8",
+      "output": "8 7 6 5 4 3 2 1"
+     }
+    ]
+   },
+   {
+    "title": "Recursive Power",
+    "statement": "Read a and b. Print a to the power b using a recursive function (do not use **).",
+    "input_format": "Two integers a b (b is 0 or more).",
+    "output_format": "The result.",
+    "hint1": "a to the power b is a times a to the power b - 1.",
+    "hint2": "Base case: b is 0, so the result is 1.",
+    "sample_input": "2 5",
+    "sample_output": "32",
+    "tests": [
+     {
+      "input": "2 5",
+      "output": "32"
+     },
+     {
+      "input": "3 0",
+      "output": "1"
+     },
+     {
+      "input": "5 3",
+      "output": "125"
+     }
+    ]
+   },
+   {
+    "title": "Recursive Digit Count",
+    "statement": "Read a positive integer and print how many digits it has, using recursion.",
+    "input_format": "One positive integer.",
+    "output_format": "The digit count.",
+    "hint1": "Remove the last digit with // 10.",
+    "hint2": "A single digit number has 1 digit.",
+    "sample_input": "12345",
+    "sample_output": "5",
+    "tests": [
+     {
+      "input": "12345",
+      "output": "5"
+     },
+     {
+      "input": "7",
+      "output": "1"
+     },
+     {
+      "input": "1000",
+      "output": "4"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Nth Fibonacci",
+    "statement": "Read n and print the nth Fibonacci number using recursion. F(0) = 0 and F(1) = 1.",
+    "input_format": "One integer n (0 to 25).",
+    "output_format": "F(n).",
+    "hint1": "F(n) = F(n - 1) + F(n - 2).",
+    "hint2": "Two base cases: n = 0 and n = 1.",
+    "sample_input": "0",
+    "sample_output": "0",
+    "tests": [
+     {
+      "input": "0",
+      "output": "0"
+     },
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "10",
+      "output": "55"
+     },
+     {
+      "input": "15",
+      "output": "610"
+     }
+    ]
+   },
+   {
+    "title": "Recursive Digit Sum",
+    "statement": "Read a positive integer and print the sum of its digits using recursion.",
+    "input_format": "One positive integer.",
+    "output_format": "The digit sum.",
+    "hint1": "The last digit is n % 10.",
+    "hint2": "sum(n) = n % 10 + sum(n // 10)",
+    "sample_input": "1234",
+    "sample_output": "10",
+    "tests": [
+     {
+      "input": "1234",
+      "output": "10"
+     },
+     {
+      "input": "999",
+      "output": "27"
+     },
+     {
+      "input": "5",
+      "output": "5"
+     }
+    ]
+   },
+   {
+    "title": "Recursive Reverse",
+    "statement": "Read a word and print it reversed using recursion (do not use slicing with a step).",
+    "input_format": "One word.",
+    "output_format": "The reversed word.",
+    "hint1": "Reverse of a word = reverse of the rest + the first character.",
+    "hint2": "Base case: an empty or one-letter word.",
+    "sample_input": "hello",
+    "sample_output": "olleh",
+    "tests": [
+     {
+      "input": "hello",
+      "output": "olleh"
+     },
+     {
+      "input": "a",
+      "output": "a"
+     },
+     {
+      "input": "Python",
+      "output": "nohtyP"
+     }
+    ]
+   },
+   {
+    "title": "Recursive Palindrome",
+    "statement": "Read a word and print Palindrome or Not Palindrome, using recursion.",
+    "input_format": "One word.",
+    "output_format": "Palindrome or Not Palindrome.",
+    "hint1": "Compare the first and last characters.",
+    "hint2": "If they match, check the middle part recursively.",
+    "sample_input": "madam",
+    "sample_output": "Palindrome",
+    "tests": [
+     {
+      "input": "madam",
+      "output": "Palindrome"
+     },
+     {
+      "input": "hello",
+      "output": "Not Palindrome"
+     },
+     {
+      "input": "a",
+      "output": "Palindrome"
+     },
+     {
+      "input": "abba",
+      "output": "Palindrome"
+     }
+    ]
+   },
+   {
+    "title": "Recursive GCD",
+    "statement": "Read two positive integers and print their GCD using the Euclid method with recursion.",
+    "input_format": "Two positive integers.",
+    "output_format": "The GCD.",
+    "hint1": "gcd(a, b) = gcd(b, a % b).",
+    "hint2": "Base case: b is 0, so the answer is a.",
+    "sample_input": "48 18",
+    "sample_output": "6",
+    "tests": [
+     {
+      "input": "48 18",
+      "output": "6"
+     },
+     {
+      "input": "17 5",
+      "output": "1"
+     },
+     {
+      "input": "100 25",
+      "output": "25"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Tower of Hanoi Moves",
+    "statement": "Read the number of discs n and print the minimum number of moves for the Tower of Hanoi, found using recursion.",
+    "input_format": "One integer n (1 or more).",
+    "output_format": "The number of moves.",
+    "hint1": "Move n - 1 discs, move the biggest one, then move n - 1 discs again.",
+    "hint2": "moves(n) = 2 * moves(n - 1) + 1, with moves(1) = 1.",
+    "sample_input": "1",
+    "sample_output": "1",
+    "tests": [
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "3",
+      "output": "7"
+     },
+     {
+      "input": "10",
+      "output": "1023"
+     }
+    ]
+   },
+   {
+    "title": "Binary Using Recursion",
+    "statement": "Read a non-negative integer and print its binary form using recursion (do not use bin()).",
+    "input_format": "One non-negative integer.",
+    "output_format": "The binary digits.",
+    "hint1": "Binary of n is binary of n // 2 followed by n % 2.",
+    "hint2": "Base case: n is 0 or 1.",
+    "sample_input": "10",
+    "sample_output": "1010",
+    "tests": [
+     {
+      "input": "10",
+      "output": "1010"
+     },
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "255",
+      "output": "11111111"
+     },
+     {
+      "input": "0",
+      "output": "0"
+     }
+    ]
+   },
+   {
+    "title": "Flatten a Nested List",
+    "statement": "Read a nested list written like [1, [2, [3, 4]], 5]. Print all numbers in order on one line separated by spaces.",
+    "input_format": "One line: a Python-style nested list.",
+    "output_format": "The flat list of numbers.",
+    "hint1": "ast.literal_eval(text) turns the text into a real list.",
+    "hint2": "If an item is a list, flatten it recursively.",
+    "sample_input": "[1, [2, [3, 4]], 5]",
+    "sample_output": "1 2 3 4 5",
+    "tests": [
+     {
+      "input": "[1, [2, [3, 4]], 5]",
+      "output": "1 2 3 4 5"
+     },
+     {
+      "input": "[[1, 2], [3], []]",
+      "output": "1 2 3"
+     },
+     {
+      "input": "[7]",
+      "output": "7"
+     }
+    ]
+   },
+   {
+    "title": "Grid Paths",
+    "statement": "A grid has r rows and c columns. Starting at the top-left cell you can move only right or down. Print the number of different paths to the bottom-right cell.",
+    "input_format": "Two integers: r c.",
+    "output_format": "The number of paths.",
+    "hint1": "Paths to a cell = paths from above + paths from the left.",
+    "hint2": "If r is 1 or c is 1 there is only one path.",
+    "sample_input": "2 2",
+    "sample_output": "2",
+    "tests": [
+     {
+      "input": "2 2",
+      "output": "2"
+     },
+     {
+      "input": "3 3",
+      "output": "6"
+     },
+     {
+      "input": "3 7",
+      "output": "28"
+     },
+     {
+      "input": "1 5",
+      "output": "1"
+     }
+    ]
+   },
+   {
+    "title": "All Permutations",
+    "statement": "Read a word with different letters and print all its permutations in alphabetical order, one per line, using recursion.",
+    "input_format": "One word of different letters.",
+    "output_format": "All permutations, one per line.",
+    "hint1": "Pick one letter, then permute the rest.",
+    "hint2": "Collect all results and sort them before printing.",
+    "sample_input": "abc",
+    "sample_output": "abc\nacb\nbac\nbca\ncab\ncba",
+    "tests": [
+     {
+      "input": "abc",
+      "output": "abc\nacb\nbac\nbca\ncab\ncba"
+     },
+     {
+      "input": "ab",
+      "output": "ab\nba"
+     },
+     {
+      "input": "a",
+      "output": "a"
+     }
+    ]
+   }
+  ]
+ },
+ "files": {
+  "easy": [
+   {
+    "title": "Write and Read",
+    "statement": "Read a line of text, write it to a file named data.txt, read it back from the file and print it.",
+    "input_format": "One line of text.",
+    "output_format": "The same text.",
+    "hint1": "Open the file with 'w' to write.",
+    "hint2": "Use a with statement, then open it again with 'r'.",
+    "sample_input": "hello",
+    "sample_output": "hello",
+    "tests": [
+     {
+      "input": "hello",
+      "output": "hello"
+     },
+     {
+      "input": "Python is fun",
+      "output": "Python is fun"
+     },
+     {
+      "input": "12345",
+      "output": "12345"
+     }
+    ]
+   },
+   {
+    "title": "Count Lines",
+    "statement": "The first line has n, then n lines of text. Write the n lines to data.txt, read the file back and print the number of lines in it.",
+    "input_format": "Line 1: n. Then n lines.",
+    "output_format": "The number of lines.",
+    "hint1": "Write each line followed by a newline.",
+    "hint2": "readlines() returns a list of lines.",
+    "sample_input": "3\na\nb\nc",
+    "sample_output": "3",
+    "tests": [
+     {
+      "input": "3\na\nb\nc",
+      "output": "3"
+     },
+     {
+      "input": "1\nonly",
+      "output": "1"
+     },
+     {
+      "input": "2\nx\ny",
+      "output": "2"
+     }
+    ]
+   },
+   {
+    "title": "Append to File",
+    "statement": "Read two lines. Write the first to data.txt, then append the second as a new line (use append mode). Read the file and print its content.",
+    "input_format": "Two lines of text.",
+    "output_format": "Both lines, one per line.",
+    "hint1": "Mode 'a' adds to the end of a file.",
+    "hint2": "Write a newline after the first line.",
+    "sample_input": "A\nB",
+    "sample_output": "A\nB",
+    "tests": [
+     {
+      "input": "A\nB",
+      "output": "A\nB"
+     },
+     {
+      "input": "one\ntwo",
+      "output": "one\ntwo"
+     },
+     {
+      "input": "x\ny",
+      "output": "x\ny"
+     }
+    ]
+   },
+   {
+    "title": "Characters in File",
+    "statement": "Read a line, save it to data.txt, read it back and print the number of characters in the file.",
+    "input_format": "One line of text.",
+    "output_format": "The number of characters.",
+    "hint1": "Read the whole file with read().",
+    "hint2": "len(content)",
+    "sample_input": "hello",
+    "sample_output": "5",
+    "tests": [
+     {
+      "input": "hello",
+      "output": "5"
+     },
+     {
+      "input": "a b c",
+      "output": "5"
+     },
+     {
+      "input": "Python",
+      "output": "6"
+     }
+    ]
+   },
+   {
+    "title": "Uppercase from File",
+    "statement": "Read a line, save it to data.txt, read it back and print it in uppercase.",
+    "input_format": "One line of text.",
+    "output_format": "The text in uppercase.",
+    "hint1": "Read first, then convert.",
+    "hint2": "content.upper()",
+    "sample_input": "hello world",
+    "sample_output": "HELLO WORLD",
+    "tests": [
+     {
+      "input": "hello world",
+      "output": "HELLO WORLD"
+     },
+     {
+      "input": "Mixed Case",
+      "output": "MIXED CASE"
+     },
+     {
+      "input": "abc",
+      "output": "ABC"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Words in File",
+    "statement": "Read a line, write it to data.txt, read the file and print how many words it has.",
+    "input_format": "One line of text.",
+    "output_format": "The number of words.",
+    "hint1": "Read the content back before counting.",
+    "hint2": "len(content.split())",
+    "sample_input": "hello world",
+    "sample_output": "2",
+    "tests": [
+     {
+      "input": "hello world",
+      "output": "2"
+     },
+     {
+      "input": "one",
+      "output": "1"
+     },
+     {
+      "input": "  many   spaces here ",
+      "output": "3"
+     }
+    ]
+   },
+   {
+    "title": "Numbers File Sum",
+    "statement": "Read integers on one line. Write each integer on its own line in data.txt. Read the file line by line and print the sum.",
+    "input_format": "One line of integers.",
+    "output_format": "The sum.",
+    "hint1": "Write one number per line.",
+    "hint2": "Convert each line with int() when reading.",
+    "sample_input": "1 2 3",
+    "sample_output": "6",
+    "tests": [
+     {
+      "input": "1 2 3",
+      "output": "6"
+     },
+     {
+      "input": "10 20",
+      "output": "30"
+     },
+     {
+      "input": "5",
+      "output": "5"
+     }
+    ]
+   },
+   {
+    "title": "Longest Line",
+    "statement": "The first line has n, then n lines of text. Save the lines to data.txt, read them back and print the longest line (the first one if there is a tie).",
+    "input_format": "Line 1: n. Then n lines.",
+    "output_format": "The longest line.",
+    "hint1": "Strip the newline when reading lines.",
+    "hint2": "max(lines, key=len)",
+    "sample_input": "3\nhi\nhello\nhey",
+    "sample_output": "hello",
+    "tests": [
+     {
+      "input": "3\nhi\nhello\nhey",
+      "output": "hello"
+     },
+     {
+      "input": "1\nx",
+      "output": "x"
+     },
+     {
+      "input": "2\nab\ncd",
+      "output": "ab"
+     }
+    ]
+   },
+   {
+    "title": "Number the Lines",
+    "statement": "The first line has n, then n lines of text. Save them to data.txt, then read the file and print each line with its number, like 1: text",
+    "input_format": "Line 1: n. Then n lines.",
+    "output_format": "n numbered lines.",
+    "hint1": "enumerate(lines, 1) numbers from 1.",
+    "hint2": "print(f'{i}: {line}')",
+    "sample_input": "2\nfoo\nbar",
+    "sample_output": "1: foo\n2: bar",
+    "tests": [
+     {
+      "input": "2\nfoo\nbar",
+      "output": "1: foo\n2: bar"
+     },
+     {
+      "input": "1\nsolo",
+      "output": "1: solo"
+     },
+     {
+      "input": "3\na\nb\nc",
+      "output": "1: a\n2: b\n3: c"
+     }
+    ]
+   },
+   {
+    "title": "Copy Reversed",
+    "statement": "Read a line, save it to data.txt, read it, write the reversed text to rev.txt, then read rev.txt and print it.",
+    "input_format": "One line of text.",
+    "output_format": "The reversed text.",
+    "hint1": "Use two files, one after the other.",
+    "hint2": "text[::-1]",
+    "sample_input": "hello",
+    "sample_output": "olleh",
+    "tests": [
+     {
+      "input": "hello",
+      "output": "olleh"
+     },
+     {
+      "input": "abc def",
+      "output": "fed cba"
+     },
+     {
+      "input": "12345",
+      "output": "54321"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Word Frequency from File",
+    "statement": "Read a line, save it to data.txt, read it back and print each word with its count as word count. Sort by count (highest first), then alphabetically.",
+    "input_format": "One line of text.",
+    "output_format": "One line per word: word count",
+    "hint1": "Count words in a dictionary.",
+    "hint2": "sorted(d, key=lambda w: (-d[w], w))",
+    "sample_input": "a b a c b a",
+    "sample_output": "a 3\nb 2\nc 1",
+    "tests": [
+     {
+      "input": "a b a c b a",
+      "output": "a 3\nb 2\nc 1"
+     },
+     {
+      "input": "to be or not to be",
+      "output": "be 2\nto 2\nnot 1\nor 1"
+     },
+     {
+      "input": "x",
+      "output": "x 1"
+     }
+    ]
+   },
+   {
+    "title": "Average from File",
+    "statement": "The first line has n, then n lines of: name marks. Write the lines to data.txt, read them back and print the average marks with 2 decimals.",
+    "input_format": "Line 1: n. Then n lines: name marks.",
+    "output_format": "The average with 2 decimals.",
+    "hint1": "Split each line to get the marks.",
+    "hint2": "Sum the marks and divide by n.",
+    "sample_input": "3\nA 80\nB 90\nC 70",
+    "sample_output": "80.00",
+    "tests": [
+     {
+      "input": "3\nA 80\nB 90\nC 70",
+      "output": "80.00"
+     },
+     {
+      "input": "1\nZ 55",
+      "output": "55.00"
+     },
+     {
+      "input": "2\nA 50\nB 75",
+      "output": "62.50"
+     }
+    ]
+   },
+   {
+    "title": "Replace Word",
+    "statement": "Line 1 is a text, line 2 is an old word, line 3 is a new word. Save the text to data.txt, read it, replace the old word with the new word and print the result.",
+    "input_format": "Three lines: text, old word, new word.",
+    "output_format": "The updated text.",
+    "hint1": "Strings have a replace method.",
+    "hint2": "content.replace(old, new)",
+    "sample_input": "I like cats\ncats\ndogs",
+    "sample_output": "I like dogs",
+    "tests": [
+     {
+      "input": "I like cats\ncats\ndogs",
+      "output": "I like dogs"
+     },
+     {
+      "input": "a b a\na\nz",
+      "output": "z b z"
+     },
+     {
+      "input": "hello\nxyz\nabc",
+      "output": "hello"
+     }
+    ]
+   },
+   {
+    "title": "Skip Blank Lines",
+    "statement": "The first line has n, then n lines (some may be blank). Save all n lines to data.txt. Read the file and print the number of non-blank lines, then those lines.",
+    "input_format": "Line 1: n. Then n lines (some blank).",
+    "output_format": "First the count, then the non-blank lines.",
+    "hint1": "A blank line becomes empty after strip().",
+    "hint2": "Keep only lines where line.strip() is not empty.",
+    "sample_input": "4\na\n\nb\n\n",
+    "sample_output": "2\na\nb",
+    "tests": [
+     {
+      "input": "4\na\n\nb\n\n",
+      "output": "2\na\nb"
+     },
+     {
+      "input": "2\nx\ny",
+      "output": "2\nx\ny"
+     },
+     {
+      "input": "3\n\n\nz",
+      "output": "1\nz"
+     }
+    ]
+   },
+   {
+    "title": "CSV Total",
+    "statement": "The first line has n, then n lines of: item,price,quantity. Save them to data.txt as they are, read the file and print the total cost (sum of price x quantity) with 2 decimals.",
+    "input_format": "Line 1: n. Then n lines: item,price,quantity.",
+    "output_format": "The total with 2 decimals.",
+    "hint1": "Split each line by a comma.",
+    "hint2": "Convert price with float() and quantity with int().",
+    "sample_input": "2\npen,10,3\nbook,50.5,2",
+    "sample_output": "131.00",
+    "tests": [
+     {
+      "input": "2\npen,10,3\nbook,50.5,2",
+      "output": "131.00"
+     },
+     {
+      "input": "1\nbag,799,1",
+      "output": "799.00"
+     },
+     {
+      "input": "3\na,1,1\nb,2,2\nc,3,3",
+      "output": "14.00"
+     }
+    ]
+   }
+  ]
+ },
+ "exceptions": {
+  "easy": [
+   {
+    "title": "Safe Division",
+    "statement": "Read two integers a and b and print a / b. If b is 0, print Cannot divide by zero.",
+    "input_format": "Two integers.",
+    "output_format": "The result or an error message.",
+    "hint1": "Division by zero raises ZeroDivisionError.",
+    "hint2": "Wrap the division in try / except ZeroDivisionError.",
+    "sample_input": "10 2",
+    "sample_output": "5.0",
+    "tests": [
+     {
+      "input": "10 2",
+      "output": "5.0"
+     },
+     {
+      "input": "7 0",
+      "output": "Cannot divide by zero"
+     },
+     {
+      "input": "9 3",
+      "output": "3.0"
+     }
+    ]
+   },
+   {
+    "title": "Safe Integer Input",
+    "statement": "Read a value. If it is a whole number print it, otherwise print Invalid number.",
+    "input_format": "One line of text.",
+    "output_format": "The number or Invalid number.",
+    "hint1": "int() raises ValueError for bad text.",
+    "hint2": "Catch ValueError.",
+    "sample_input": "42",
+    "sample_output": "42",
+    "tests": [
+     {
+      "input": "42",
+      "output": "42"
+     },
+     {
+      "input": "abc",
+      "output": "Invalid number"
+     },
+     {
+      "input": "3.5",
+      "output": "Invalid number"
+     }
+    ]
+   },
+   {
+    "title": "List Index Safety",
+    "statement": "Line 1 has integers, line 2 has an index. Print the item at that index, or Index out of range.",
+    "input_format": "Line 1: integers. Line 2: an index.",
+    "output_format": "The item or Index out of range.",
+    "hint1": "A bad index raises IndexError.",
+    "hint2": "Catch IndexError.",
+    "sample_input": "10 20 30\n1",
+    "sample_output": "20",
+    "tests": [
+     {
+      "input": "10 20 30\n1",
+      "output": "20"
+     },
+     {
+      "input": "10 20 30\n5",
+      "output": "Index out of range"
+     },
+     {
+      "input": "7\n0",
+      "output": "7"
+     }
+    ]
+   },
+   {
+    "title": "Missing Key",
+    "statement": "Line 1 has pairs like a=1 b=2. Line 2 has a key. Print its value, or Key not found.",
+    "input_format": "Line 1: pairs. Line 2: a key.",
+    "output_format": "The value or Key not found.",
+    "hint1": "A missing dictionary key raises KeyError.",
+    "hint2": "Catch KeyError.",
+    "sample_input": "a=1 b=2\nb",
+    "sample_output": "2",
+    "tests": [
+     {
+      "input": "a=1 b=2\nb",
+      "output": "2"
+     },
+     {
+      "input": "a=1 b=2\nz",
+      "output": "Key not found"
+     },
+     {
+      "input": "x=9\nx",
+      "output": "9"
+     }
+    ]
+   },
+   {
+    "title": "Finally Block",
+    "statement": "Read a value. In a try block print Square: <n x n> if it is an integer, otherwise print Invalid. In a finally block always print Done.",
+    "input_format": "One line of text.",
+    "output_format": "Square or Invalid, then Done.",
+    "hint1": "finally runs whether or not there was an error.",
+    "hint2": "try: ... except ValueError: ... finally: print('Done')",
+    "sample_input": "4",
+    "sample_output": "Square: 16\nDone",
+    "tests": [
+     {
+      "input": "4",
+      "output": "Square: 16\nDone"
+     },
+     {
+      "input": "x",
+      "output": "Invalid\nDone"
+     },
+     {
+      "input": "-3",
+      "output": "Square: 9\nDone"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Two Exceptions",
+    "statement": "Read two values a and b. Print a / b rounded to 2 decimals. If a value is not a number print Invalid input. If b is 0 print Division by zero.",
+    "input_format": "One line: a b.",
+    "output_format": "The result or an error message.",
+    "hint1": "Use two except blocks.",
+    "hint2": "except ValueError and except ZeroDivisionError",
+    "sample_input": "10 4",
+    "sample_output": "2.5",
+    "tests": [
+     {
+      "input": "10 4",
+      "output": "2.5"
+     },
+     {
+      "input": "5 0",
+      "output": "Division by zero"
+     },
+     {
+      "input": "x 2",
+      "output": "Invalid input"
+     },
+     {
+      "input": "7 2",
+      "output": "3.5"
+     }
+    ]
+   },
+   {
+    "title": "Retry Until Valid",
+    "statement": "Read lines until one is a valid integer. Print that integer and how many lines were read, as: number attempts",
+    "input_format": "Several lines; the last one is a valid integer.",
+    "output_format": "number attempts",
+    "hint1": "Use a loop and a counter.",
+    "hint2": "Break out of the loop when int() works.",
+    "sample_input": "abc\nxyz\n42",
+    "sample_output": "42 3",
+    "tests": [
+     {
+      "input": "abc\nxyz\n42",
+      "output": "42 3"
+     },
+     {
+      "input": "7",
+      "output": "7 1"
+     },
+     {
+      "input": "a\n9",
+      "output": "9 2"
+     }
+    ]
+   },
+   {
+    "title": "Age Validation",
+    "statement": "Read an age. If it is not a number, or is below 0 or above 120, print Invalid age. Otherwise print Age: <age>. Use raise for the range check.",
+    "input_format": "One line of text.",
+    "output_format": "Age: <age> or Invalid age.",
+    "hint1": "raise ValueError(...) stops the normal flow.",
+    "hint2": "Catch ValueError for both the bad text and the bad range.",
+    "sample_input": "25",
+    "sample_output": "Age: 25",
+    "tests": [
+     {
+      "input": "25",
+      "output": "Age: 25"
+     },
+     {
+      "input": "-5",
+      "output": "Invalid age"
+     },
+     {
+      "input": "150",
+      "output": "Invalid age"
+     },
+     {
+      "input": "abc",
+      "output": "Invalid age"
+     }
+    ]
+   },
+   {
+    "title": "Custom Exception",
+    "statement": "Create an exception class InsufficientFunds. Read balance and amount. If amount is more than balance raise it and print Insufficient funds, otherwise print New balance: <balance - amount>.",
+    "input_format": "One line: balance amount.",
+    "output_format": "New balance: X or Insufficient funds.",
+    "hint1": "A custom exception is a class that inherits from Exception.",
+    "hint2": "class InsufficientFunds(Exception): pass",
+    "sample_input": "1000 400",
+    "sample_output": "New balance: 600",
+    "tests": [
+     {
+      "input": "1000 400",
+      "output": "New balance: 600"
+     },
+     {
+      "input": "500 800",
+      "output": "Insufficient funds"
+     },
+     {
+      "input": "100 100",
+      "output": "New balance: 0"
+     }
+    ]
+   },
+   {
+    "title": "Safe Average",
+    "statement": "Read values on one line. Ignore the ones that are not numbers. Print the average of the valid numbers with 2 decimals, or No valid numbers if there are none.",
+    "input_format": "One line of values.",
+    "output_format": "The average or No valid numbers.",
+    "hint1": "Try to convert each value separately.",
+    "hint2": "Skip a value when int() raises ValueError.",
+    "sample_input": "1 2 x 3",
+    "sample_output": "2.00",
+    "tests": [
+     {
+      "input": "1 2 x 3",
+      "output": "2.00"
+     },
+     {
+      "input": "a b",
+      "output": "No valid numbers"
+     },
+     {
+      "input": "10",
+      "output": "10.00"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Sum and Error Count",
+    "statement": "Read values on one line. Print Sum: <sum of the valid integers> on the first line and Errors: <number of invalid values> on the second line.",
+    "input_format": "One line of values.",
+    "output_format": "Two lines: Sum and Errors.",
+    "hint1": "Count the errors in the except block.",
+    "hint2": "Use two counters: total and errors.",
+    "sample_input": "1 2 3",
+    "sample_output": "Sum: 6\nErrors: 0",
+    "tests": [
+     {
+      "input": "1 2 3",
+      "output": "Sum: 6\nErrors: 0"
+     },
+     {
+      "input": "4 x 5 y z",
+      "output": "Sum: 9\nErrors: 3"
+     },
+     {
+      "input": "a",
+      "output": "Sum: 0\nErrors: 1"
+     }
+    ]
+   },
+   {
+    "title": "Return and Finally",
+    "statement": "Write f(n) that returns 10 // n inside a try block, returns -1 if n is 0, and always prints cleanup in a finally block. Read n and print f(n). The word cleanup must be printed before the result.",
+    "input_format": "One integer n.",
+    "output_format": "cleanup, then the result.",
+    "hint1": "finally runs before the function really returns.",
+    "hint2": "The print inside finally happens first, then print(f(n)) prints the value.",
+    "sample_input": "2",
+    "sample_output": "cleanup\n5",
+    "tests": [
+     {
+      "input": "2",
+      "output": "cleanup\n5"
+     },
+     {
+      "input": "0",
+      "output": "cleanup\n-1"
+     },
+     {
+      "input": "5",
+      "output": "cleanup\n2"
+     }
+    ]
+   },
+   {
+    "title": "Password Validator",
+    "statement": "Read a password. Raise ValueError with a message for the first failing rule and print the message: Too short (less than 8 characters), No digit, No uppercase. If all rules pass print Strong.",
+    "input_format": "One line: a password.",
+    "output_format": "Too short, No digit, No uppercase or Strong.",
+    "hint1": "Check the rules in the given order.",
+    "hint2": "raise ValueError('Too short') and catch it with except ValueError as e, then print(e).",
+    "sample_input": "abc",
+    "sample_output": "Too short",
+    "tests": [
+     {
+      "input": "abc",
+      "output": "Too short"
+     },
+     {
+      "input": "abcdefgh",
+      "output": "No digit"
+     },
+     {
+      "input": "abcdefg1",
+      "output": "No uppercase"
+     },
+     {
+      "input": "Abcdefg1",
+      "output": "Strong"
+     }
+    ]
+   },
+   {
+    "title": "Bank Transactions",
+    "statement": "Line 1 is the starting balance, line 2 is n, then n lines like: deposit 100 or withdraw 50. Invalid lines (unknown action or bad amount) print Invalid transaction. A withdrawal larger than the balance prints Insufficient funds. At the end print Balance: <balance>.",
+    "input_format": "Balance, n, then n transactions.",
+    "output_format": "Messages for errors, then the final balance.",
+    "hint1": "Wrap each transaction in try / except.",
+    "hint2": "int() raises ValueError for a bad amount; raise ValueError yourself for an unknown action.",
+    "sample_input": "100\n3\ndeposit 50\nwithdraw 500\nwithdraw 30",
+    "sample_output": "Insufficient funds\nBalance: 120",
+    "tests": [
+     {
+      "input": "100\n3\ndeposit 50\nwithdraw 500\nwithdraw 30",
+      "output": "Insufficient funds\nBalance: 120"
+     },
+     {
+      "input": "0\n2\ndeposit 10\nfoo 5",
+      "output": "Invalid transaction\nBalance: 10"
+     },
+     {
+      "input": "50\n1\nwithdraw x",
+      "output": "Invalid transaction\nBalance: 50"
+     }
+    ]
+   },
+   {
+    "title": "Missing File",
+    "statement": "Try to open a file named missing.txt. If it does not exist print File not found. Then read a line, write it to data.txt, read it back and print it.",
+    "input_format": "One line of text.",
+    "output_format": "File not found, then the text.",
+    "hint1": "A missing file raises FileNotFoundError.",
+    "hint2": "Catch it, then continue with the normal file steps.",
+    "sample_input": "hello",
+    "sample_output": "File not found\nhello",
+    "tests": [
+     {
+      "input": "hello",
+      "output": "File not found\nhello"
+     },
+     {
+      "input": "abc def",
+      "output": "File not found\nabc def"
+     },
+     {
+      "input": "42",
+      "output": "File not found\n42"
+     }
+    ]
+   }
+  ]
+ },
+ "oop": {
+  "easy": [
+   {
+    "title": "Student Class",
+    "statement": "Create a class Student with name and grade. Read a name and a grade and print: <name> is in grade <grade>",
+    "input_format": "One line: name grade.",
+    "output_format": "<name> is in grade <grade>",
+    "hint1": "Store the values in __init__.",
+    "hint2": "self.name = name",
+    "sample_input": "Asha 10",
+    "sample_output": "Asha is in grade 10",
+    "tests": [
+     {
+      "input": "Asha 10",
+      "output": "Asha is in grade 10"
+     },
+     {
+      "input": "Ravi 8",
+      "output": "Ravi is in grade 8"
+     },
+     {
+      "input": "Zoe 12",
+      "output": "Zoe is in grade 12"
+     }
+    ]
+   },
+   {
+    "title": "Greeting Method",
+    "statement": "Create a class Person with a method greet() that returns Hi, I am <name>. Read a name and print the greeting.",
+    "input_format": "One name.",
+    "output_format": "Hi, I am <name>",
+    "hint1": "Methods take self as the first parameter.",
+    "hint2": "return f'Hi, I am {self.name}'",
+    "sample_input": "Ravi",
+    "sample_output": "Hi, I am Ravi",
+    "tests": [
+     {
+      "input": "Ravi",
+      "output": "Hi, I am Ravi"
+     },
+     {
+      "input": "Meena",
+      "output": "Hi, I am Meena"
+     },
+     {
+      "input": "Zoe",
+      "output": "Hi, I am Zoe"
+     }
+    ]
+   },
+   {
+    "title": "Rectangle Class",
+    "statement": "Create a class Rectangle with length and width and a method area(). Read the two values and print the area.",
+    "input_format": "Two integers: length width.",
+    "output_format": "The area.",
+    "hint1": "Write area() as a method.",
+    "hint2": "return self.length * self.width",
+    "sample_input": "5 3",
+    "sample_output": "15",
+    "tests": [
+     {
+      "input": "5 3",
+      "output": "15"
+     },
+     {
+      "input": "10 10",
+      "output": "100"
+     },
+     {
+      "input": "7 1",
+      "output": "7"
+     }
+    ]
+   },
+   {
+    "title": "Circle Class",
+    "statement": "Create a class Circle with a radius and a method area(). Read the radius and print the area with 2 decimals (use math.pi).",
+    "input_format": "One number: radius.",
+    "output_format": "The area with 2 decimals.",
+    "hint1": "import math at the top.",
+    "hint2": "return math.pi * self.r ** 2",
+    "sample_input": "1",
+    "sample_output": "3.14",
+    "tests": [
+     {
+      "input": "1",
+      "output": "3.14"
+     },
+     {
+      "input": "5",
+      "output": "78.54"
+     },
+     {
+      "input": "2.5",
+      "output": "19.63"
+     }
+    ]
+   },
+   {
+    "title": "Car Info",
+    "statement": "Create a class Car with brand and year and a method info() returning Brand (Year), like Toyota (2020). Read brand and year and print info().",
+    "input_format": "One line: brand year.",
+    "output_format": "Brand (Year)",
+    "hint1": "Return a formatted string from the method.",
+    "hint2": "return f'{self.brand} ({self.year})'",
+    "sample_input": "Toyota 2020",
+    "sample_output": "Toyota (2020)",
+    "tests": [
+     {
+      "input": "Toyota 2020",
+      "output": "Toyota (2020)"
+     },
+     {
+      "input": "Honda 1999",
+      "output": "Honda (1999)"
+     },
+     {
+      "input": "Tata 2024",
+      "output": "Tata (2024)"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Bank Account",
+    "statement": "Create a class Account with deposit(x) and withdraw(x). Line 1 is the starting balance, line 2 is n, then n lines like D 50 or W 30. If a withdrawal is bigger than the balance print Insufficient funds and change nothing. At the end print Balance: <balance>.",
+    "input_format": "Balance, n, then n actions.",
+    "output_format": "Messages, then the final balance.",
+    "hint1": "Keep the balance inside the object.",
+    "hint2": "withdraw checks the balance before subtracting.",
+    "sample_input": "100\n3\nD 50\nW 30\nW 500",
+    "sample_output": "Insufficient funds\nBalance: 120",
+    "tests": [
+     {
+      "input": "100\n3\nD 50\nW 30\nW 500",
+      "output": "Insufficient funds\nBalance: 120"
+     },
+     {
+      "input": "0\n1\nD 10",
+      "output": "Balance: 10"
+     },
+     {
+      "input": "20\n2\nW 20\nW 1",
+      "output": "Insufficient funds\nBalance: 0"
+     }
+    ]
+   },
+   {
+    "title": "Animal Inheritance",
+    "statement": "Create a base class Animal whose speak() returns ... . Create Dog (Woof) and Cat (Meow) that inherit from Animal. Read dog, cat or anything else and print the sound.",
+    "input_format": "One word: dog, cat or other.",
+    "output_format": "Woof, Meow or ...",
+    "hint1": "A subclass overrides the method of the base class.",
+    "hint2": "class Dog(Animal): def speak(self): return 'Woof'",
+    "sample_input": "dog",
+    "sample_output": "Woof",
+    "tests": [
+     {
+      "input": "dog",
+      "output": "Woof"
+     },
+     {
+      "input": "cat",
+      "output": "Meow"
+     },
+     {
+      "input": "cow",
+      "output": "..."
+     }
+    ]
+   },
+   {
+    "title": "Class Variable",
+    "statement": "Create a class Item that counts how many objects were created (a class variable). Line 1 is n, then n names. Create an Item for each name, print each name and then Total items: <count>.",
+    "input_format": "Line 1: n. Then n names.",
+    "output_format": "The names, then the total.",
+    "hint1": "A class variable is shared by all objects.",
+    "hint2": "Increase Item.count inside __init__.",
+    "sample_input": "3\na\nb\nc",
+    "sample_output": "a\nb\nc\nTotal items: 3",
+    "tests": [
+     {
+      "input": "3\na\nb\nc",
+      "output": "a\nb\nc\nTotal items: 3"
+     },
+     {
+      "input": "1\nx",
+      "output": "x\nTotal items: 1"
+     },
+     {
+      "input": "2\npen\nbook",
+      "output": "pen\nbook\nTotal items: 2"
+     }
+    ]
+   },
+   {
+    "title": "String Method",
+    "statement": "Create a class Point with x and y and a __str__ method that returns (x, y). Read x and y, print the point, then print the mirrored point (y, x).",
+    "input_format": "Two integers: x y.",
+    "output_format": "Two lines: (x, y) and (y, x).",
+    "hint1": "__str__ is used by print().",
+    "hint2": "return f'({self.x}, {self.y})'",
+    "sample_input": "3 4",
+    "sample_output": "(3, 4)\n(4, 3)",
+    "tests": [
+     {
+      "input": "3 4",
+      "output": "(3, 4)\n(4, 3)"
+     },
+     {
+      "input": "0 0",
+      "output": "(0, 0)\n(0, 0)"
+     },
+     {
+      "input": "-1 5",
+      "output": "(-1, 5)\n(5, -1)"
+     }
+    ]
+   },
+   {
+    "title": "Student Average",
+    "statement": "Create a class Student with a name and a list of marks and a method average(). Read: name m1 m2 m3 and print: <name>: <average with 2 decimals>",
+    "input_format": "One line: name and three marks.",
+    "output_format": "<name>: <average>",
+    "hint1": "Store the marks in a list.",
+    "hint2": "sum(self.marks) / len(self.marks)",
+    "sample_input": "Asha 80 90 100",
+    "sample_output": "Asha: 90.00",
+    "tests": [
+     {
+      "input": "Asha 80 90 100",
+      "output": "Asha: 90.00"
+     },
+     {
+      "input": "Ravi 70 75 80",
+      "output": "Ravi: 75.00"
+     },
+     {
+      "input": "Zoe 55 60 66",
+      "output": "Zoe: 60.33"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Vector Addition",
+    "statement": "Create a class Vector with x and y, an __add__ method that adds two vectors and a __str__ method returning (x, y). Two lines each contain a vector like 1 2. Print their sum.",
+    "input_format": "Two lines: x y.",
+    "output_format": "(x, y) of the sum.",
+    "hint1": "__add__ lets you use the + operator on objects.",
+    "hint2": "return Vector(self.x + other.x, self.y + other.y)",
+    "sample_input": "1 2\n3 4",
+    "sample_output": "(4, 6)",
+    "tests": [
+     {
+      "input": "1 2\n3 4",
+      "output": "(4, 6)"
+     },
+     {
+      "input": "0 0\n5 5",
+      "output": "(5, 5)"
+     },
+     {
+      "input": "-1 -2\n1 2",
+      "output": "(0, 0)"
+     }
+    ]
+   },
+   {
+    "title": "Shape Areas",
+    "statement": "Line 1 is n, then n lines: circle r, rect w h or square s. Create classes Circle, Rect and Square, each with area(). Print each area with 2 decimals on its own line.",
+    "input_format": "Line 1: n. Then n shapes.",
+    "output_format": "n areas.",
+    "hint1": "Give every class the same method name.",
+    "hint2": "Create the right object depending on the first word.",
+    "sample_input": "3\ncircle 2\nrect 3 4\nsquare 5",
+    "sample_output": "12.57\n12.00\n25.00",
+    "tests": [
+     {
+      "input": "3\ncircle 2\nrect 3 4\nsquare 5",
+      "output": "12.57\n12.00\n25.00"
+     },
+     {
+      "input": "1\nsquare 3",
+      "output": "9.00"
+     },
+     {
+      "input": "2\nrect 1 1\ncircle 1",
+      "output": "1.00\n3.14"
+     }
+    ]
+   },
+   {
+    "title": "Stack Class",
+    "statement": "Create a class Stack with push, pop and peek. Line 1 is n, then n commands: push x, pop or peek. pop prints and removes the top item, peek prints the top item. If the stack is empty, both print Empty.",
+    "input_format": "Line 1: n. Then n commands.",
+    "output_format": "One line for each pop or peek.",
+    "hint1": "Use a list inside the class.",
+    "hint2": "list.append and list.pop work at the end of a list.",
+    "sample_input": "5\npush 1\npush 2\npop\npeek\npop",
+    "sample_output": "2\n1\n1",
+    "tests": [
+     {
+      "input": "5\npush 1\npush 2\npop\npeek\npop",
+      "output": "2\n1\n1"
+     },
+     {
+      "input": "2\npop\npeek",
+      "output": "Empty\nEmpty"
+     },
+     {
+      "input": "3\npush 7\npeek\npop",
+      "output": "7\n7"
+     }
+    ]
+   },
+   {
+    "title": "Library",
+    "statement": "Line 1 has the book names in the library (single words). Line 2 is n, then n commands: borrow name or return name. borrow prints Borrowed <name> if it is available, Not available if it is already borrowed, or Not found if the library does not have it. return prints Returned <name>.",
+    "input_format": "Line 1: books. Line 2: n. Then n commands.",
+    "output_format": "One line per command.",
+    "hint1": "Keep a set of available books.",
+    "hint2": "Remove a book when borrowed and add it back when returned.",
+    "sample_input": "a b\n4\nborrow a\nborrow a\nreturn a\nborrow a",
+    "sample_output": "Borrowed a\nNot available\nReturned a\nBorrowed a",
+    "tests": [
+     {
+      "input": "a b\n4\nborrow a\nborrow a\nreturn a\nborrow a",
+      "output": "Borrowed a\nNot available\nReturned a\nBorrowed a"
+     },
+     {
+      "input": "x\n1\nborrow y",
+      "output": "Not found"
+     },
+     {
+      "input": "p q\n2\nborrow q\nborrow p",
+      "output": "Borrowed q\nBorrowed p"
+     }
+    ]
+   },
+   {
+    "title": "Payroll",
+    "statement": "Create a class Employee (name, salary) and a class Manager that inherits from it and earns a 20 percent bonus. Line 1 is n, then n lines: emp name salary or mgr name salary. Print: <name> earns <pay with 2 decimals>",
+    "input_format": "Line 1: n. Then n lines.",
+    "output_format": "One line per person.",
+    "hint1": "The Manager pay is salary x 1.2.",
+    "hint2": "Override a method in Manager and call it for both types.",
+    "sample_input": "2\nemp Asha 1000\nmgr Ravi 2000",
+    "sample_output": "Asha earns 1000.00\nRavi earns 2400.00",
+    "tests": [
+     {
+      "input": "2\nemp Asha 1000\nmgr Ravi 2000",
+      "output": "Asha earns 1000.00\nRavi earns 2400.00"
+     },
+     {
+      "input": "1\nmgr Zoe 500",
+      "output": "Zoe earns 600.00"
+     },
+     {
+      "input": "1\nemp Bob 1234.5",
+      "output": "Bob earns 1234.50"
+     }
+    ]
+   }
+  ]
+ },
+ "modules": {
+  "easy": [
+   {
+    "title": "Square Root",
+    "statement": "Read a number and print its square root with 3 decimals using the math module.",
+    "input_format": "One non-negative number.",
+    "output_format": "The square root with 3 decimals.",
+    "hint1": "import math first.",
+    "hint2": "math.sqrt(x)",
+    "sample_input": "16",
+    "sample_output": "4.000",
+    "tests": [
+     {
+      "input": "16",
+      "output": "4.000"
+     },
+     {
+      "input": "2",
+      "output": "1.414"
+     },
+     {
+      "input": "81",
+      "output": "9.000"
+     }
+    ]
+   },
+   {
+    "title": "Ceil and Floor",
+    "statement": "Read a number and print its ceiling and floor (as integers) separated by a space, using the math module.",
+    "input_format": "One number.",
+    "output_format": "ceil floor",
+    "hint1": "math has ceil and floor.",
+    "hint2": "math.ceil(x), math.floor(x)",
+    "sample_input": "3.2",
+    "sample_output": "4 3",
+    "tests": [
+     {
+      "input": "3.2",
+      "output": "4 3"
+     },
+     {
+      "input": "-1.5",
+      "output": "-1 -2"
+     },
+     {
+      "input": "5.0",
+      "output": "5 5"
+     }
+    ]
+   },
+   {
+    "title": "Squares with Comprehension",
+    "statement": "Read n and print the squares of 1 to n on one line, using a list comprehension.",
+    "input_format": "One integer n.",
+    "output_format": "The squares separated by spaces.",
+    "hint1": "[expression for item in range(...)]",
+    "hint2": "[i * i for i in range(1, n + 1)]",
+    "sample_input": "5",
+    "sample_output": "1 4 9 16 25",
+    "tests": [
+     {
+      "input": "5",
+      "output": "1 4 9 16 25"
+     },
+     {
+      "input": "1",
+      "output": "1"
+     },
+     {
+      "input": "8",
+      "output": "1 4 9 16 25 36 49 64"
+     }
+    ]
+   },
+   {
+    "title": "Evens with Comprehension",
+    "statement": "Read n (2 or more) and print all even numbers from 2 to n on one line, using a list comprehension with a condition.",
+    "input_format": "One integer n.",
+    "output_format": "The even numbers separated by spaces.",
+    "hint1": "Add if i % 2 == 0 at the end of the comprehension.",
+    "hint2": "[i for i in range(2, n + 1) if i % 2 == 0]",
+    "sample_input": "10",
+    "sample_output": "2 4 6 8 10",
+    "tests": [
+     {
+      "input": "10",
+      "output": "2 4 6 8 10"
+     },
+     {
+      "input": "2",
+      "output": "2"
+     },
+     {
+      "input": "7",
+      "output": "2 4 6"
+     }
+    ]
+   },
+   {
+    "title": "Circle Circumference",
+    "statement": "Read a radius and print the circumference 2 x pi x r with 2 decimals, using math.pi.",
+    "input_format": "One number.",
+    "output_format": "The circumference.",
+    "hint1": "math.pi holds the value of pi.",
+    "hint2": "2 * math.pi * r",
+    "sample_input": "1",
+    "sample_output": "6.28",
+    "tests": [
+     {
+      "input": "1",
+      "output": "6.28"
+     },
+     {
+      "input": "7",
+      "output": "43.98"
+     },
+     {
+      "input": "0.5",
+      "output": "3.14"
+     }
+    ]
+   }
+  ],
+  "medium": [
+   {
+    "title": "Factorial with math",
+    "statement": "Read n and print n! using math.factorial.",
+    "input_format": "One integer n (0 or more).",
+    "output_format": "The factorial.",
+    "hint1": "math has a ready-made factorial.",
+    "hint2": "math.factorial(n)",
+    "sample_input": "5",
+    "sample_output": "120",
+    "tests": [
+     {
+      "input": "5",
+      "output": "120"
+     },
+     {
+      "input": "0",
+      "output": "1"
+     },
+     {
+      "input": "15",
+      "output": "1307674368000"
+     }
+    ]
+   },
+   {
+    "title": "GCD and LCM with math",
+    "statement": "Read two integers and print their GCD and LCM separated by a space, using math.gcd.",
+    "input_format": "Two positive integers.",
+    "output_format": "gcd lcm",
+    "hint1": "LCM = a x b // gcd.",
+    "hint2": "math.gcd(a, b)",
+    "sample_input": "12 18",
+    "sample_output": "6 36",
+    "tests": [
+     {
+      "input": "12 18",
+      "output": "6 36"
+     },
+     {
+      "input": "7 5",
+      "output": "1 35"
+     },
+     {
+      "input": "100 25",
+      "output": "25 100"
+     }
+    ]
+   },
+   {
+    "title": "Long Words",
+    "statement": "Read words on one line. Print the words longer than 3 letters in capitals, using a list comprehension. If there are none, print None.",
+    "input_format": "One line of words.",
+    "output_format": "The long words in capitals, or None.",
+    "hint1": "Filter with if len(w) > 3.",
+    "hint2": "Convert with w.upper() inside the comprehension.",
+    "sample_input": "a bcd efghi jk",
+    "sample_output": "EFGHI",
+    "tests": [
+     {
+      "input": "a bcd efghi jk",
+      "output": "EFGHI"
+     },
+     {
+      "input": "cat dog",
+      "output": "None"
+     },
+     {
+      "input": "python is great",
+      "output": "PYTHON GREAT"
+     }
+    ]
+   },
+   {
+    "title": "Dictionary Comprehension",
+    "statement": "Read n and print the pairs i:square for i from 1 to n on one line, using a dictionary comprehension.",
+    "input_format": "One integer n.",
+    "output_format": "Pairs like 1:1 2:4 3:9",
+    "hint1": "{key: value for item in range(...)}",
+    "hint2": "Print the pairs as f'{k}:{v}'.",
+    "sample_input": "3",
+    "sample_output": "1:1 2:4 3:9",
+    "tests": [
+     {
+      "input": "3",
+      "output": "1:1 2:4 3:9"
+     },
+     {
+      "input": "1",
+      "output": "1:1"
+     },
+     {
+      "input": "5",
+      "output": "1:1 2:4 3:9 4:16 5:25"
+     }
+    ]
+   },
+   {
+    "title": "Most Common Word",
+    "statement": "Read words on one line. Print the most common word and its count separated by a space. If two words have the same count, print the one that appeared first. Use collections.Counter.",
+    "input_format": "One line of words.",
+    "output_format": "word count",
+    "hint1": "Counter counts items for you.",
+    "hint2": "Counter(words).most_common(1)",
+    "sample_input": "a b a c a b",
+    "sample_output": "a 3",
+    "tests": [
+     {
+      "input": "a b a c a b",
+      "output": "a 3"
+     },
+     {
+      "input": "x y z",
+      "output": "x 1"
+     },
+     {
+      "input": "to be or not to be",
+      "output": "to 2"
+     }
+    ]
+   }
+  ],
+  "hard": [
+   {
+    "title": "Even Numbers of a Matrix",
+    "statement": "The first line has r and c. Then r rows of c integers. Print all even numbers in row order on one line, using one list comprehension. If there are none, print None.",
+    "input_format": "Line 1: r c. Then r rows.",
+    "output_format": "Even numbers, or None.",
+    "hint1": "A comprehension can have two for parts.",
+    "hint2": "[x for row in rows for x in row if x % 2 == 0]",
+    "sample_input": "2 3\n1 2 3\n4 5 6",
+    "sample_output": "2 4 6",
+    "tests": [
+     {
+      "input": "2 3\n1 2 3\n4 5 6",
+      "output": "2 4 6"
+     },
+     {
+      "input": "2 2\n1 3\n5 7",
+      "output": "None"
+     },
+     {
+      "input": "1 4\n2 4 6 8",
+      "output": "2 4 6 8"
+     }
+    ]
+   },
+   {
+    "title": "Primes with Comprehension",
+    "statement": "Read n (2 or more) and print all primes from 2 to n on one line using a list comprehension and all().",
+    "input_format": "One integer n.",
+    "output_format": "The primes separated by spaces.",
+    "hint1": "A number is prime if none of the smaller numbers up to its square root divide it.",
+    "hint2": "all(i % d != 0 for d in range(2, int(i ** 0.5) + 1))",
+    "sample_input": "30",
+    "sample_output": "2 3 5 7 11 13 17 19 23 29",
+    "tests": [
+     {
+      "input": "30",
+      "output": "2 3 5 7 11 13 17 19 23 29"
+     },
+     {
+      "input": "2",
+      "output": "2"
+     },
+     {
+      "input": "50",
+      "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47"
+     }
+    ]
+   },
+   {
+    "title": "Days Between Dates",
+    "statement": "Two lines contain dates in the form YYYY-MM-DD. Print the number of days between them (always positive), using the datetime module.",
+    "input_format": "Two lines: dates.",
+    "output_format": "The number of days.",
+    "hint1": "datetime.date can be created from numbers.",
+    "hint2": "Subtracting two dates gives a timedelta with .days.",
+    "sample_input": "2024-01-01\n2024-03-01",
+    "sample_output": "60",
+    "tests": [
+     {
+      "input": "2024-01-01\n2024-03-01",
+      "output": "60"
+     },
+     {
+      "input": "2023-12-25\n2023-12-25",
+      "output": "0"
+     },
+     {
+      "input": "2024-03-01\n2024-01-01",
+      "output": "60"
+     },
+     {
+      "input": "2000-01-01\n2024-01-01",
+      "output": "8766"
+     }
+    ]
+   },
+   {
+    "title": "Weekday Name",
+    "statement": "Read a date in the form YYYY-MM-DD and print the name of the weekday (like Monday), using the datetime module.",
+    "input_format": "One line: a date.",
+    "output_format": "The weekday name.",
+    "hint1": "date objects can be formatted.",
+    "hint2": "d.strftime('%A')",
+    "sample_input": "2024-01-01",
+    "sample_output": "Monday",
+    "tests": [
+     {
+      "input": "2024-01-01",
+      "output": "Monday"
+     },
+     {
+      "input": "2000-02-29",
+      "output": "Tuesday"
+     },
+     {
+      "input": "2026-10-18",
+      "output": "Sunday"
+     },
+     {
+      "input": "1999-12-31",
+      "output": "Friday"
+     }
+    ]
+   },
+   {
+    "title": "Combinations",
+    "statement": "Line 1 has integers, line 2 has k. Print every combination of k numbers (keeping the original order), one combination per line, using itertools.",
+    "input_format": "Line 1: integers. Line 2: k.",
+    "output_format": "One combination per line.",
+    "hint1": "itertools has a function for combinations.",
+    "hint2": "itertools.combinations(numbers, k)",
+    "sample_input": "1 2 3\n2",
+    "sample_output": "1 2\n1 3\n2 3",
+    "tests": [
+     {
+      "input": "1 2 3\n2",
+      "output": "1 2\n1 3\n2 3"
+     },
+     {
+      "input": "1 2 3 4\n3",
+      "output": "1 2 3\n1 2 4\n1 3 4\n2 3 4"
+     },
+     {
+      "input": "5 6\n1",
+      "output": "5\n6"
+     }
+    ]
+   }
+  ]
+ }
+}

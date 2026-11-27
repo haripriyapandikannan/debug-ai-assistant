@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}API Usage | Debug.{% endblock %}
+{% block content %}
+<div class="rowhead">
+  <div><h1>API Usage Overview</h1><p class="muted">Every AI call made by Debug. is recorded here (all users, one shared API key).</p></div>
+  <div class="actions">
+    <button class="btn ghost" onclick="load()">↻ Refresh</button>
+    <a class="btn ghost" href="/usage.csv">↓ Download CSV</a>
+    <button class="btn ghost" onclick="window.print()">↓ Save as PDF</button>
+  </div>
+</div>
+<section class="grid small">
+  <div class="card static"><p>Project budget</p><h2 id="u-budget">-</h2></div>
+  <div class="card static"><p>Total spent</p><h2 id="u-spent">-</h2></div>
+  <div class="card static"><p>Remaining</p><h2 id="u-left" class="green">-</h2></div>
+  <div class="card static"><p>API requests</p><h2 id="u-req">-</h2><p id="u-ok"></p></div>
+</section>
+<section class="panel"><h2>Budget used</h2>
+  <div class="bar big"><i id="u-bar" style="width:0%"></i></div>
+  <p class="muted" id="u-pct"></p></section>
+<section class="two">
+  <div class="panel"><h2>Token usage</h2>
+    <p class="row"><span>Input tokens</span><b id="u-in">0</b></p>
+    <p class="row"><span>Output tokens</span><b id="u-out">0</b></p>
+    <p class="row"><span>Total tokens</span><b id="u-tot">0</b></p></div>
+  <div class="panel"><h2>Request health</h2>
+    <p class="row"><span>Successful</span><b id="u-succ" class="green">0</b></p>
+    <p class="row"><span>Failed</span><b id="u-fail" class="red">0</b></p>
+    <p class="muted">Cost is an estimate from the prices set in .env.</p></div>
+</section>
+<section class="panel"><h2>Usage by feature</h2>
+  <div class="scroll"><table><thead><tr><th>Feature</th><th>Requests</th><th>Failed</th><th>In</th><th>Out</th><th>Cost</th></tr></thead>
+  <tbody id="feat"></tbody></table></div></section>
+<section class="panel"><h2>Recent requests</h2>
+  <div class="scroll"><table><thead><tr><th>Time (UTC)</th><th>Feature</th><th>In</th><th>Out</th><th>Cost</th><th>Status</th></tr></thead>
+  <tbody id="hist"></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const $ = id => document.getElementById(id);
+  async function load() {
+    const d = await api("/api/usage");
+    const money = usd => `$${usd.toFixed(6)} (₹${(usd * d.usd_to_inr).toFixed(4)})`;
+    $("u-budget").textContent = money(d.budget_usd);
+    $("u-spent").textContent = money(d.spent_usd);
+    $("u-left").textContent = money(d.remaining_usd);
+    $("u-req").textContent = d.requests;
+    $("u-ok").textContent = `${d.successful} successful`;
+    $("u-in").textContent = d.input_tokens.toLocaleString();
+    $("u-out").textContent = d.output_tokens.toLocaleString();
+    $("u-tot").textContent = d.total_tokens.toLocaleString();
+    $("u-succ").textContent = d.successful; $("u-fail").textContent = d.failed;
+    const pct = d.budget_usd ? Math.min(100, d.spent_usd * 100 / d.budget_usd) : 0;
+    $("u-bar").style.width = pct + "%";
+    $("u-pct").textContent = `${pct.toFixed(2)}% of the project budget used (estimate).`;
+    const fb = $("feat"); fb.innerHTML = "";
+    for (const f of d.by_feature) {
+      const tr = document.createElement("tr");
+      [f.feature, f.requests, f.failed, f.input_tokens, f.output_tokens, "$" + f.cost_usd.toFixed(6)]
+        .forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      fb.appendChild(tr);
+    }
+    const tb = $("hist"); tb.innerHTML = "";
+    for (const r of d.history) {
+      const tr = document.createElement("tr");
+      [r.created_at, r.endpoint, r.input_tokens, r.output_tokens, "$" + r.cost_usd.toFixed(6), r.success ? "OK" : "Failed"]
+        .forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    }
+  }
+  load();
+</script>
+{% endblock %}

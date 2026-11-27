@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Sign Up' if mode == 'signup' else 'Log In' }} | Debug.{% endblock %}
+{% block content %}
+<div class="authcard">
+  <div class="iconbox">⌘</div>
+  {% if mode == "login" %}
+    <h1>Welcome back!</h1>
+    <p class="muted">Log in to continue your coding journey and sharpen your debugging skills.</p>
+  {% else %}
+    <h1>Create your account</h1>
+    <p class="muted">Sign up to practise Python, track your progress and get AI debugging help.</p>
+  {% endif %}
+  {% if error %}<p class="errbox" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" novalidate>
+    {% if mode == "signup" %}
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+    {% endif %}
+    <label for="email">Email Address</label>
+    <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" placeholder="{{ 'At least 6 characters' if mode == 'signup' else 'Enter your password' }}" autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}" required>
+    <button class="btn wide" type="submit">{{ 'Log In →' if mode == 'login' else 'Sign Up →' }}</button>
+  </form>
+  <p class="center muted">
+    {% if mode == "login" %}Don't have an account? <a class="blue" href="/signup">Sign Up</a>
+    {% else %}Already have an account? <a class="blue" href="/login">Log In</a>{% endif %}
+  </p>
+  <p class="center"><a class="blue small" href="/">← Back to Home</a></p>
+</div>
+{% endblock %}

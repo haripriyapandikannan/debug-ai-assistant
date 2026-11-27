@@ -1,0 +1,347 @@
+{
+ "variables": {
+  "easy": [
+   "a, b = map(int, input().split())\nprint(a + b)\n",
+   "a, b = input().split()\na, b = b, a\nprint(a, b)\n",
+   "l, w = map(int, input().split())\nprint(l * w)\n",
+   "c = int(input())\nf = c * 9 / 5 + 32\nprint(f'{f:.1f}')\n",
+   "first = input()\nlast = input()\nprint(f'Hello, {first} {last}!')\n"
+  ],
+  "medium": [
+   "a, b, c = map(int, input().split())\nprint(f'{(a + b + c) / 3:.2f}')\n",
+   "p, r, t = map(float, input().split())\nprint(f'{p * r * t / 100:.2f}')\n",
+   "s = int(input())\nprint(f'{s // 3600:02}:{s % 3600 // 60:02}:{s % 60:02}')\n",
+   "name, age = input().split()\nprint(f'{name} will be {int(age) + 1} next year.')\n",
+   "n = int(input())\nprint(f'{n % 100:02}')\n"
+  ],
+  "hard": [
+   "p, q_, d, t = map(float, input().split())\ntotal = p * q_\ntotal -= total * d / 100\ntotal += total * t / 100\nprint(f'{total:.2f}')\n",
+   "n = int(input())\nprint(n % 10 * 10 + n // 10)\n",
+   "s = input()\ntry:\n    int(s)\n    print('int')\nexcept ValueError:\n    try:\n        float(s)\n        print('float')\n    except ValueError:\n        print('str')\n",
+   "p, r, t = map(float, input().split())\nprint(f'{p * (1 + r / 100) ** t:.2f}')\n",
+   "a, b, c = input().split()\na, b, c = b, c, a\nprint(a, b, c)\n"
+  ]
+ },
+ "io": {
+  "easy": [
+   "name = input()\nprint(f'Hello, {name}!')\n",
+   "a = input()\nb = input()\nprint(b)\nprint(a)\n",
+   "print('-'.join(input().split()))\n",
+   "w = input()\nprint(w, w)\n",
+   "a = int(input())\nb = int(input())\nc = int(input())\nprint(a + b + c)\n"
+  ],
+  "medium": [
+   "n, p = input().split()\nprint(f'Item: {n} | Price: Rs.{float(p):.2f}')\n",
+   "n = int(input())\nprint(sum(map(int, input().split())))\n",
+   "n = int(input())\nfor i in range(1, 6):\n    print(f'{n} x {i} = {n * i}')\n",
+   "w = input()\nprint(f'|{w:<10}|')\nprint(f'|{w:>10}|')\n",
+   "n = int(input())\nfor _ in range(n):\n    print(f'Hello, {input()}!')\n"
+  ],
+  "hard": [
+   "f, l = input().split()\nprint(f'{f[0].upper()}.{l[0].upper()}. {f.upper()} {l.upper()}')\n",
+   "n = int(input())\ntotal = 0\nfor _ in range(n):\n    name, m = input().split()\n    total += int(m)\n    print(f'{name:<10}{int(m):>5}')\nprint(f'{\"Total\":<10}{total:>5}')\n",
+   "x = float(input())\nprint(f'{x:,.2f}')\n",
+   "for p in input().split(';'):\n    k, v = p.split('=')\n    print(f'{k}: {v}')\n",
+   "n = int(input())\nprint(','.join(str(i) for i in range(1, n + 1)))\n"
+  ]
+ },
+ "operators": {
+  "easy": [
+   "n = int(input())\nprint('Even' if n % 2 == 0 else 'Odd')\n",
+   "a, b = map(int, input().split())\nprint(a + b)\nprint(a - b)\nprint(a * b)\n",
+   "a, b = map(int, input().split())\nprint(a // b, a % b)\n",
+   "n = int(input())\nprint(n > 0)\n",
+   "a, b = map(int, input().split())\nprint(a ** b)\n"
+  ],
+  "medium": [
+   "y = int(input())\nprint('Leap Year' if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0 else 'Not a Leap Year')\n",
+   "n = int(input())\nprint('Yes' if n % 3 == 0 and n % 5 == 0 else 'No')\n",
+   "a, b, c = map(int, input().split())\nprint(max(a, b, c))\n",
+   "a, b = map(int, input().split())\nprint('Same' if a % 10 == b % 10 else 'Different')\n",
+   "n = int(input())\nprint('Yes' if n > 0 and n & (n - 1) == 0 else 'No')\n"
+  ],
+  "hard": [
+   "a, b = map(int, input().split())\na ^= b\nb ^= a\na ^= b\nprint(a, b)\n",
+   "n = int(input())\nprint(bin(n).count('1'))\n",
+   "a, b = map(int, input().split())\nprint(a - b if a > b else b - a)\n",
+   "a, b, c = map(int, input().split())\nprint('Valid' if a + b > c and a + c > b and b + c > a else 'Invalid')\n",
+   "a, b, c = map(int, input().split())\nprint(a + b * c ** 2 // 3 % 5)\n"
+  ]
+ },
+ "conditions": {
+  "easy": [
+   "n = int(input())\nif n > 0:\n    print('Positive')\nelif n < 0:\n    print('Negative')\nelse:\n    print('Zero')\n",
+   "age = int(input())\nprint('Eligible' if age >= 18 else 'Not Eligible')\n",
+   "a, b = map(int, input().split())\nif a == b:\n    print('Equal')\nelif a > b:\n    print(a)\nelse:\n    print(b)\n",
+   "m = int(input())\nprint('Pass' if m >= 40 else 'Fail')\n",
+   "d = int(input())\nprint('Weekend' if d >= 6 else 'Weekday')\n"
+  ],
+  "medium": [
+   "m = int(input())\nif m >= 90:\n    print('A')\nelif m >= 75:\n    print('B')\nelif m >= 50:\n    print('C')\nelse:\n    print('D')\n",
+   "a, b, c = map(int, input().split())\nif a == b == c:\n    print('Equilateral')\nelif a == b or b == c or a == c:\n    print('Isosceles')\nelse:\n    print('Scalene')\n",
+   "x, y = map(int, input().split())\nif x == 0 and y == 0:\n    print('Origin')\nelif y == 0:\n    print('X-axis')\nelif x == 0:\n    print('Y-axis')\nelif x > 0 and y > 0:\n    print('Quadrant 1')\nelif x < 0 and y > 0:\n    print('Quadrant 2')\nelif x < 0 and y < 0:\n    print('Quadrant 3')\nelse:\n    print('Quadrant 4')\n",
+   "u = int(input())\nif u <= 100:\n    bill = u * 5\nelif u <= 200:\n    bill = 500 + (u - 100) * 7\nelse:\n    bill = 500 + 700 + (u - 200) * 10\nprint(bill)\n",
+   "n = int(input())\ndays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']\nprint(days[n - 1] if 1 <= n <= 7 else 'Invalid')\n"
+  ],
+  "hard": [
+   "d, m, y = map(int, input().split())\nleap = (y % 4 == 0 and y % 100 != 0) or y % 400 == 0\ndays = [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\nprint('Valid' if 1 <= m <= 12 and 1 <= d <= days[m - 1] else 'Invalid')\n",
+   "a, op, b = input().split()\na, b = int(a), int(b)\nif op == '+':\n    print(a + b)\nelif op == '-':\n    print(a - b)\nelif op == '*':\n    print(a * b)\nelif op == '/':\n    print('Cannot divide by zero' if b == 0 else a / b)\nelse:\n    print('Invalid operator')\n",
+   "km, w = map(int, input().split())\nfare = 50\nif km > 5:\n    fare += (min(km, 20) - 5) * 12\nif km > 20:\n    fare += (km - 20) * 10\nprint(fare + w * 2)\n",
+   "c = input()\nif c.isalpha():\n    print('Vowel' if c.lower() in 'aeiou' else 'Consonant')\nelif c.isdigit():\n    print('Digit')\nelse:\n    print('Special')\n",
+   "a, b = input().split()\nwins = [('rock', 'scissors'), ('scissors', 'paper'), ('paper', 'rock')]\nif a == b:\n    print('Draw')\nelif (a, b) in wins:\n    print('Player 1 wins')\nelse:\n    print('Player 2 wins')\n"
+  ]
+ },
+ "loops": {
+  "easy": [
+   "n = int(input())\nprint(*range(1, n + 1))\n",
+   "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n",
+   "n = int(input())\nfor i in range(1, 11):\n    print(f'{n} x {i} = {n * i}')\n",
+   "n = int(input())\nc = 0\nwhile n > 0:\n    n //= 10\n    c += 1\nprint(c)\n",
+   "n = int(input())\nf = 1\nfor i in range(2, n + 1):\n    f *= i\nprint(f)\n"
+  ],
+  "medium": [
+   "n = int(input())\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)\n",
+   "n = int(input())\nr = 0\nwhile n > 0:\n    r = r * 10 + n % 10\n    n //= 10\nprint(r)\n",
+   "n = int(input())\np = n > 1\ni = 2\nwhile i * i <= n:\n    if n % i == 0:\n        p = False\n        break\n    i += 1\nprint('Prime' if p else 'Not Prime')\n",
+   "n = int(input())\na, b = 0, 1\nout = []\nfor _ in range(n):\n    out.append(a)\n    a, b = b, a + b\nprint(*out)\n",
+   "s = input()\nn = int(s)\nprint('Armstrong' if sum(int(d) ** len(s) for d in s) == n else 'Not Armstrong')\n"
+  ],
+  "hard": [
+   "n = int(input())\nfor i in range(1, n + 1):\n    print(' ' * (n - i) + '*' * (2 * i - 1))\n",
+   "n = int(input())\nc = 0\nwhile n != 1:\n    n = n // 2 if n % 2 == 0 else 3 * n + 1\n    c += 1\nprint(c)\n",
+   "n = int(input())\nout = []\nfor i in range(2, n + 1):\n    if sum(d for d in range(1, i) if i % d == 0) == i:\n        out.append(i)\nprint(*out)\n",
+   "a, b = map(int, input().split())\nx, y = a, b\nwhile y:\n    x, y = y, x % y\nprint(x, a * b // x)\n",
+   "n = int(input())\nout = []\nd = 2\nwhile n > 1:\n    while n % d == 0:\n        out.append(d)\n        n //= d\n    d += 1\nprint(*out)\n"
+  ]
+ },
+ "strings": {
+  "easy": [
+   "print(len(input()))\n",
+   "w = input()\nprint(w.upper())\nprint(w.lower())\n",
+   "w = input()\nprint(w[0], w[-1])\n",
+   "print(input()[::-1])\n",
+   "s = input()\nc = input()\nprint(s.count(c))\n"
+  ],
+  "medium": [
+   "w = input().lower()\nprint('Palindrome' if w == w[::-1] else 'Not Palindrome')\n",
+   "s = input().lower()\nv = sum(1 for c in s if c in 'aeiou')\nl = sum(1 for c in s if c.isalpha())\nprint(v, l - v)\n",
+   "print(' '.join(w.capitalize() for w in input().split()))\n",
+   "print(input().replace(' ', ''))\n",
+   "print(len(input().split()))\n"
+  ],
+  "hard": [
+   "a = input().replace(' ', '').lower()\nb = input().replace(' ', '').lower()\nprint('Anagram' if sorted(a) == sorted(b) else 'Not Anagram')\n",
+   "s = input()\nk = int(input())\nout = ''\nfor c in s:\n    if c.islower():\n        out += chr((ord(c) - 97 + k) % 26 + 97)\n    elif c.isupper():\n        out += chr((ord(c) - 65 + k) % 26 + 65)\n    else:\n        out += c\nprint(out)\n",
+   "w = input().split()\nprint(max(w, key=len))\n",
+   "s = input()\nout = ''\ni = 0\nwhile i < len(s):\n    j = i\n    while j < len(s) and s[j] == s[i]:\n        j += 1\n    out += s[i] + str(j - i)\n    i = j\nprint(out)\n",
+   "s = input()\nfor c in s:\n    if s.count(c) == 1:\n        print(c)\n        break\nelse:\n    print('None')\n"
+  ]
+ },
+ "lists": {
+  "easy": [
+   "print(sum(map(int, input().split())))\n",
+   "print(max(map(int, input().split())))\n",
+   "a = input().split()\nprint(a[1], a[-1])\n",
+   "a = input().split()\nx = input()\nprint(a.count(x))\n",
+   "a = input().split()\nprint(*a[::-1])\n"
+  ],
+  "medium": [
+   "r = []\nfor x in input().split():\n    if x not in r:\n        r.append(x)\nprint(*r)\n",
+   "a = list(map(int, input().split()))\nprint(*sorted(a))\nprint(*sorted(a, reverse=True))\n",
+   "a = sorted(set(map(int, input().split())))\nprint(a[-2])\n",
+   "a = input().split()\nk = int(input()) % len(a)\nprint(*(a[k:] + a[:k]))\n",
+   "a = list(map(int, input().split()))\nprint(*[x for x in a if x % 2 == 0])\nprint(*[x for x in a if x % 2 != 0])\n"
+  ],
+  "hard": [
+   "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\nprint(*sorted(a + b))\n",
+   "a = list(map(int, input().split()))\nt = int(input())\nc = 0\nfor i in range(len(a)):\n    for j in range(i + 1, len(a)):\n        if a[i] + a[j] == t:\n            c += 1\nprint(c)\n",
+   "a = list(map(int, input().split()))\nbest = cur = a[0]\nfor x in a[1:]:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nprint(best)\n",
+   "r, c = map(int, input().split())\nfor _ in range(r):\n    print(sum(map(int, input().split())))\n",
+   "a = list(map(int, input().split()))\nm = len(a) + 1\nprint(m * (m + 1) // 2 - sum(a))\n"
+  ]
+ },
+ "tuples_sets": {
+  "easy": [
+   "t = tuple(input().split())\nprint(len(t), t[0], t[-1])\n",
+   "print(len(set(input().split())))\n",
+   "a = input().split()\nprint('Yes' if input() in a else 'No')\n",
+   "a = set(map(int, input().split()))\nb = set(map(int, input().split()))\nprint(*sorted(a | b))\n",
+   "a = tuple(map(int, input().split()))\nprint(min(a), max(a))\n"
+  ],
+  "medium": [
+   "a = set(map(int, input().split()))\nb = set(map(int, input().split()))\nc = sorted(a & b)\nprint(*c) if c else print('None')\n",
+   "a = set(map(int, input().split()))\nb = set(map(int, input().split()))\nc = sorted(a ^ b)\nprint(*c) if c else print('Empty')\n",
+   "n = int(input())\nrows = []\nfor _ in range(n):\n    name, s = input().split()\n    rows.append((name, int(s)))\nfor name, s in sorted(rows, key=lambda t: t[1], reverse=True):\n    print(name, s)\n",
+   "a = set(input().split())\nb = set(input().split())\nprint('Subset' if a <= b else 'Not Subset')\n",
+   "a = list(map(int, input().split()))\nr = sorted({x for x in a if a.count(x) > 1})\nprint(*r) if r else print('None')\n"
+  ],
+  "hard": [
+   "a = set(map(int, input().split()))\nb = set(map(int, input().split()))\nfor s in (a | b, a & b, a - b):\n    print(*sorted(s)) if s else print('-')\n",
+   "print(*sorted(set(input().lower().split())))\n",
+   "n = int(input())\nrows = []\nfor _ in range(n):\n    name, age, m = input().split()\n    rows.append((name, int(age), int(m)))\ntop = max(rows, key=lambda t: t[2])\navg = sum(t[2] for t in rows) / n\nprint(f'Top: {top[0]} | Average: {avg:.2f}')\n",
+   "s = set(map(int, input().split()))\nbest = 0\nfor x in s:\n    if x - 1 not in s:\n        y = x\n        while y + 1 in s:\n            y += 1\n        best = max(best, y - x + 1)\nprint(best)\n",
+   "a = list(map(int, input().split()))\nprint(sum(x for x in a if a.count(x) == 1))\n"
+  ]
+ },
+ "dicts": {
+  "easy": [
+   "d = dict(p.split('=') for p in input().split())\nprint(d.get(input(), 'Not found'))\n",
+   "d = dict(p.split('=') for p in input().split())\nprint(len(d))\n",
+   "d = dict(p.split('=') for p in input().split())\nprint(*sorted(d))\n",
+   "d = dict(p.split('=') for p in input().split())\nprint(sum(int(v) for v in d.values()))\n",
+   "d = dict(p.split('=') for p in input().split())\nprint('Yes' if input() in d else 'No')\n"
+  ],
+  "medium": [
+   "d = {}\nfor w in input().lower().split():\n    d[w] = d.get(w, 0) + 1\nfor w in sorted(d):\n    print(f'{w}: {d[w]}')\n",
+   "d = {}\nfor c in input():\n    d[c] = d.get(c, 0) + 1\nfor c in sorted(d):\n    print(f'{c}: {d[c]}')\n",
+   "d = dict(p.split('=') for p in input().split())\nprint(*(f'{v}={k}' for k, v in d.items()))\n",
+   "n = int(input())\nd = {}\nfor _ in range(n):\n    name, m = input().split()\n    d[name] = int(m)\nprint(max(d, key=d.get))\n",
+   "d = {}\nfor w in input().split():\n    d.setdefault(len(w), []).append(w)\nfor k in sorted(d):\n    print(f'{k}: ' + ' '.join(sorted(d[k])))\n"
+  ],
+  "hard": [
+   "d = {}\nfor _ in range(2):\n    for p in input().split():\n        k, v = p.split('=')\n        d[k] = d.get(k, 0) + int(v)\nprint(*(f'{k}={d[k]}' for k in sorted(d)))\n",
+   "words = input().split()\nk = int(input())\nd = {}\nfor w in words:\n    d[w] = d.get(w, 0) + 1\nprint(*sorted(d, key=lambda w: (-d[w], w))[:k])\n",
+   "a = list(map(int, input().split()))\nt = int(input())\nseen = {}\nfor j, x in enumerate(a):\n    if t - x in seen:\n        print(seen[t - x], j)\n        break\n    seen[x] = j\n",
+   "n = int(input())\nrows = []\nfor _ in range(n):\n    p = input().split()\n    rows.append((p[0], sum(map(int, p[1:])) / 3))\nfor name, avg in sorted(rows, key=lambda r: (-r[1], r[0])):\n    print(f'{name}: {avg:.1f}')\n",
+   "d = {}\nfor w in input().split():\n    c = w[0].lower()\n    d[c] = d.get(c, 0) + 1\nfor c in sorted(d):\n    print(f'{c}: {d[c]}')\n"
+  ]
+ },
+ "functions": {
+  "easy": [
+   "def square(n):\n    return n * n\n\nprint(square(int(input())))\n",
+   "def greet(name):\n    return f'Hello, {name}!'\n\nprint(greet(input()))\n",
+   "def add(a, b=10):\n    return a + b\n\nv = list(map(int, input().split()))\nprint(add(*v))\n",
+   "def bigger(a, b):\n    return a if a > b else b\n\na, b = map(int, input().split())\nprint(bigger(a, b))\n",
+   "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(int(input())))\n"
+  ],
+  "medium": [
+   "def factorial(n):\n    r = 1\n    for i in range(2, n + 1):\n        r *= i\n    return r\n\nprint(factorial(int(input())))\n",
+   "def is_prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\n\nn = int(input())\nprint(*[i for i in range(2, n + 1) if is_prime(i)])\n",
+   "def stats(nums):\n    return min(nums), max(nums), sum(nums) / len(nums)\n\nlo, hi, avg = stats(list(map(int, input().split())))\nprint(lo, hi, f'{avg:.2f}')\n",
+   "def total(*nums):\n    return sum(nums), len(nums)\n\ns, c = total(*map(int, input().split()))\nprint(s, c)\n",
+   "def count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')\n\nprint(count_vowels(input()))\n"
+  ],
+  "hard": [
+   "def add_one(x):\n    return x + 1\n\ndef double(x):\n    return x * 2\n\ndef compose(f, g):\n    return lambda x: f(g(x))\n\nprint(compose(double, add_one)(int(input())))\n",
+   "ops = {'add': lambda a, b: a + b, 'sub': lambda a, b: a - b,\n       'mul': lambda a, b: a * b, 'div': lambda a, b: a / b}\nop, a, b = input().split()\na, b = int(a), int(b)\nprint(ops[op](a, b) if op in ops else 'Invalid')\n",
+   "def make_counter():\n    count = 0\n    def inc():\n        nonlocal count\n        count += 1\n        return count\n    return inc\n\nc = make_counter()\nprint(*[c() for _ in range(int(input()))])\n",
+   "def make_power(p):\n    return lambda x: x ** p\n\nf = make_power(int(input()))\nprint(*[f(x) for x in map(int, input().split())])\n",
+   "print(*sorted(input().split(), key=lambda w: (len(w), w)))\n"
+  ]
+ },
+ "recursion": {
+  "easy": [
+   "def fact(n):\n    return 1 if n == 0 else n * fact(n - 1)\n\nprint(fact(int(input())))\n",
+   "def s(n):\n    return 0 if n == 0 else n + s(n - 1)\n\nprint(s(int(input())))\n",
+   "def down(n):\n    if n == 0:\n        return []\n    return [n] + down(n - 1)\n\nprint(*down(int(input())))\n",
+   "def power(a, b):\n    return 1 if b == 0 else a * power(a, b - 1)\n\na, b = map(int, input().split())\nprint(power(a, b))\n",
+   "def digits(n):\n    return 1 if n < 10 else 1 + digits(n // 10)\n\nprint(digits(int(input())))\n"
+  ],
+  "medium": [
+   "def fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(int(input())))\n",
+   "def ds(n):\n    return n if n < 10 else n % 10 + ds(n // 10)\n\nprint(ds(int(input())))\n",
+   "def rev(s):\n    return s if len(s) <= 1 else rev(s[1:]) + s[0]\n\nprint(rev(input()))\n",
+   "def pal(s):\n    if len(s) <= 1:\n        return True\n    return s[0] == s[-1] and pal(s[1:-1])\n\nprint('Palindrome' if pal(input()) else 'Not Palindrome')\n",
+   "def gcd(a, b):\n    return a if b == 0 else gcd(b, a % b)\n\na, b = map(int, input().split())\nprint(gcd(a, b))\n"
+  ],
+  "hard": [
+   "def moves(n):\n    return 1 if n == 1 else 2 * moves(n - 1) + 1\n\nprint(moves(int(input())))\n",
+   "def b(n):\n    return str(n) if n < 2 else b(n // 2) + str(n % 2)\n\nprint(b(int(input())))\n",
+   "import ast\n\ndef flat(x):\n    out = []\n    for i in x:\n        out += flat(i) if isinstance(i, list) else [i]\n    return out\n\nprint(*flat(ast.literal_eval(input())))\n",
+   "from functools import lru_cache\n\n@lru_cache(None)\ndef paths(r, c):\n    if r == 1 or c == 1:\n        return 1\n    return paths(r - 1, c) + paths(r, c - 1)\n\nr, c = map(int, input().split())\nprint(paths(r, c))\n",
+   "def perms(s):\n    if len(s) <= 1:\n        return [s]\n    out = []\n    for i in range(len(s)):\n        for p in perms(s[:i] + s[i + 1:]):\n            out.append(s[i] + p)\n    return out\n\nfor p in sorted(perms(input())):\n    print(p)\n"
+  ]
+ },
+ "files": {
+  "easy": [
+   "t = input()\nwith open('data.txt', 'w') as f:\n    f.write(t)\nwith open('data.txt') as f:\n    print(f.read())\n",
+   "n = int(input())\nwith open('data.txt', 'w') as f:\n    for _ in range(n):\n        f.write(input() + '\\n')\nwith open('data.txt') as f:\n    print(len(f.readlines()))\n",
+   "a = input()\nb = input()\nwith open('data.txt', 'w') as f:\n    f.write(a + '\\n')\nwith open('data.txt', 'a') as f:\n    f.write(b + '\\n')\nwith open('data.txt') as f:\n    print(f.read(), end='')\n",
+   "t = input()\nwith open('data.txt', 'w') as f:\n    f.write(t)\nwith open('data.txt') as f:\n    print(len(f.read()))\n",
+   "t = input()\nwith open('data.txt', 'w') as f:\n    f.write(t)\nwith open('data.txt') as f:\n    print(f.read().upper())\n"
+  ],
+  "medium": [
+   "t = input()\nwith open('data.txt', 'w') as f:\n    f.write(t)\nwith open('data.txt') as f:\n    print(len(f.read().split()))\n",
+   "nums = input().split()\nwith open('data.txt', 'w') as f:\n    for x in nums:\n        f.write(x + '\\n')\ntotal = 0\nwith open('data.txt') as f:\n    for line in f:\n        total += int(line)\nprint(total)\n",
+   "n = int(input())\nwith open('data.txt', 'w') as f:\n    for _ in range(n):\n        f.write(input() + '\\n')\nwith open('data.txt') as f:\n    lines = [l.rstrip('\\n') for l in f]\nprint(max(lines, key=len))\n",
+   "n = int(input())\nwith open('data.txt', 'w') as f:\n    for _ in range(n):\n        f.write(input() + '\\n')\nwith open('data.txt') as f:\n    for i, line in enumerate(f, 1):\n        print(f'{i}: {line.rstrip()}')\n",
+   "t = input()\nwith open('data.txt', 'w') as f:\n    f.write(t)\nwith open('data.txt') as f:\n    c = f.read()\nwith open('rev.txt', 'w') as f:\n    f.write(c[::-1])\nwith open('rev.txt') as f:\n    print(f.read())\n"
+  ],
+  "hard": [
+   "t = input()\nwith open('data.txt', 'w') as f:\n    f.write(t)\nwith open('data.txt') as f:\n    words = f.read().split()\nd = {}\nfor w in words:\n    d[w] = d.get(w, 0) + 1\nfor w in sorted(d, key=lambda w: (-d[w], w)):\n    print(w, d[w])\n",
+   "n = int(input())\nwith open('data.txt', 'w') as f:\n    for _ in range(n):\n        f.write(input() + '\\n')\ntotal = 0\nwith open('data.txt') as f:\n    for line in f:\n        total += int(line.split()[1])\nprint(f'{total / n:.2f}')\n",
+   "t = input()\nold = input()\nnew = input()\nwith open('data.txt', 'w') as f:\n    f.write(t)\nwith open('data.txt') as f:\n    print(f.read().replace(old, new))\n",
+   "n = int(input())\nwith open('data.txt', 'w') as f:\n    for _ in range(n):\n        f.write(input() + '\\n')\nwith open('data.txt') as f:\n    lines = [l.rstrip('\\n') for l in f if l.strip()]\nprint(len(lines))\nfor l in lines:\n    print(l)\n",
+   "n = int(input())\nwith open('data.txt', 'w') as f:\n    for _ in range(n):\n        f.write(input() + '\\n')\ntotal = 0\nwith open('data.txt') as f:\n    for line in f:\n        item, p, qty = line.strip().split(',')\n        total += float(p) * int(qty)\nprint(f'{total:.2f}')\n"
+  ]
+ },
+ "exceptions": {
+  "easy": [
+   "a, b = map(int, input().split())\ntry:\n    print(a / b)\nexcept ZeroDivisionError:\n    print('Cannot divide by zero')\n",
+   "s = input()\ntry:\n    print(int(s))\nexcept ValueError:\n    print('Invalid number')\n",
+   "a = input().split()\ni = int(input())\ntry:\n    print(a[i])\nexcept IndexError:\n    print('Index out of range')\n",
+   "d = dict(p.split('=') for p in input().split())\nk = input()\ntry:\n    print(d[k])\nexcept KeyError:\n    print('Key not found')\n",
+   "s = input()\ntry:\n    n = int(s)\n    print(f'Square: {n * n}')\nexcept ValueError:\n    print('Invalid')\nfinally:\n    print('Done')\n"
+  ],
+  "medium": [
+   "s = input().split()\ntry:\n    a, b = int(s[0]), int(s[1])\n    print(round(a / b, 2))\nexcept ValueError:\n    print('Invalid input')\nexcept ZeroDivisionError:\n    print('Division by zero')\n",
+   "tries = 0\nwhile True:\n    tries += 1\n    try:\n        n = int(input())\n        break\n    except ValueError:\n        pass\nprint(n, tries)\n",
+   "s = input()\ntry:\n    age = int(s)\n    if age < 0 or age > 120:\n        raise ValueError('range')\n    print(f'Age: {age}')\nexcept ValueError:\n    print('Invalid age')\n",
+   "class InsufficientFunds(Exception):\n    pass\n\nb, a = map(int, input().split())\ntry:\n    if a > b:\n        raise InsufficientFunds()\n    print(f'New balance: {b - a}')\nexcept InsufficientFunds:\n    print('Insufficient funds')\n",
+   "vals = []\nfor x in input().split():\n    try:\n        vals.append(int(x))\n    except ValueError:\n        pass\nprint(f'{sum(vals) / len(vals):.2f}' if vals else 'No valid numbers')\n"
+  ],
+  "hard": [
+   "total = errors = 0\nfor x in input().split():\n    try:\n        total += int(x)\n    except ValueError:\n        errors += 1\nprint(f'Sum: {total}')\nprint(f'Errors: {errors}')\n",
+   "def f(n):\n    try:\n        return 10 // n\n    except ZeroDivisionError:\n        return -1\n    finally:\n        print('cleanup')\n\nprint(f(int(input())))\n",
+   "def check(p):\n    if len(p) < 8:\n        raise ValueError('Too short')\n    if not any(c.isdigit() for c in p):\n        raise ValueError('No digit')\n    if not any(c.isupper() for c in p):\n        raise ValueError('No uppercase')\n    return 'Strong'\n\ntry:\n    print(check(input()))\nexcept ValueError as e:\n    print(e)\n",
+   "bal = int(input())\nn = int(input())\nfor _ in range(n):\n    try:\n        act, amt = input().split()\n        amt = int(amt)\n        if act == 'deposit':\n            bal += amt\n        elif act == 'withdraw':\n            if amt > bal:\n                print('Insufficient funds')\n            else:\n                bal -= amt\n        else:\n            raise ValueError()\n    except ValueError:\n        print('Invalid transaction')\nprint(f'Balance: {bal}')\n",
+   "try:\n    open('missing.txt')\nexcept FileNotFoundError:\n    print('File not found')\nt = input()\nwith open('data.txt', 'w') as f:\n    f.write(t)\nwith open('data.txt') as f:\n    print(f.read())\n"
+  ]
+ },
+ "oop": {
+  "easy": [
+   "class Student:\n    def __init__(self, name, grade):\n        self.name = name\n        self.grade = grade\n\nn, g = input().split()\ns = Student(n, g)\nprint(f'{s.name} is in grade {s.grade}')\n",
+   "class Person:\n    def __init__(self, name):\n        self.name = name\n\n    def greet(self):\n        return f'Hi, I am {self.name}'\n\nprint(Person(input()).greet())\n",
+   "class Rectangle:\n    def __init__(self, l, w):\n        self.l = l\n        self.w = w\n\n    def area(self):\n        return self.l * self.w\n\nl, w = map(int, input().split())\nprint(Rectangle(l, w).area())\n",
+   "import math\n\nclass Circle:\n    def __init__(self, r):\n        self.r = r\n\n    def area(self):\n        return math.pi * self.r ** 2\n\nprint(f'{Circle(float(input())).area():.2f}')\n",
+   "class Car:\n    def __init__(self, brand, year):\n        self.brand = brand\n        self.year = year\n\n    def info(self):\n        return f'{self.brand} ({self.year})'\n\nb, y = input().split()\nprint(Car(b, y).info())\n"
+  ],
+  "medium": [
+   "class Account:\n    def __init__(self, b):\n        self.balance = b\n\n    def deposit(self, x):\n        self.balance += x\n\n    def withdraw(self, x):\n        if x > self.balance:\n            print('Insufficient funds')\n        else:\n            self.balance -= x\n\na = Account(int(input()))\nfor _ in range(int(input())):\n    act, x = input().split()\n    a.deposit(int(x)) if act == 'D' else a.withdraw(int(x))\nprint(f'Balance: {a.balance}')\n",
+   "class Animal:\n    def speak(self):\n        return '...'\n\nclass Dog(Animal):\n    def speak(self):\n        return 'Woof'\n\nclass Cat(Animal):\n    def speak(self):\n        return 'Meow'\n\nkinds = {'dog': Dog, 'cat': Cat}\nprint(kinds.get(input(), Animal)().speak())\n",
+   "class Item:\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        Item.count += 1\n\nfor _ in range(int(input())):\n    print(Item(input()).name)\nprint(f'Total items: {Item.count}')\n",
+   "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f'({self.x}, {self.y})'\n\nx, y = map(int, input().split())\nprint(Point(x, y))\nprint(Point(y, x))\n",
+   "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def average(self):\n        return sum(self.marks) / len(self.marks)\n\np = input().split()\ns = Student(p[0], list(map(int, p[1:])))\nprint(f'{s.name}: {s.average():.2f}')\n"
+  ],
+  "hard": [
+   "class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __add__(self, o):\n        return Vector(self.x + o.x, self.y + o.y)\n\n    def __str__(self):\n        return f'({self.x}, {self.y})'\n\na = Vector(*map(int, input().split()))\nb = Vector(*map(int, input().split()))\nprint(a + b)\n",
+   "import math\n\nclass Circle:\n    def __init__(self, r):\n        self.r = r\n\n    def area(self):\n        return math.pi * self.r ** 2\n\nclass Rect:\n    def __init__(self, w, h):\n        self.w, self.h = w, h\n\n    def area(self):\n        return self.w * self.h\n\nclass Square(Rect):\n    def __init__(self, s):\n        super().__init__(s, s)\n\nfor _ in range(int(input())):\n    p = input().split()\n    v = list(map(float, p[1:]))\n    shape = {'circle': Circle, 'rect': Rect, 'square': Square}[p[0]](*v)\n    print(f'{shape.area():.2f}')\n",
+   "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, x):\n        self.items.append(x)\n\n    def pop(self):\n        return self.items.pop() if self.items else 'Empty'\n\n    def peek(self):\n        return self.items[-1] if self.items else 'Empty'\n\ns = Stack()\nfor _ in range(int(input())):\n    c = input().split()\n    if c[0] == 'push':\n        s.push(c[1])\n    elif c[0] == 'pop':\n        print(s.pop())\n    else:\n        print(s.peek())\n",
+   "class Library:\n    def __init__(self, books):\n        self.all = set(books)\n        self.avail = set(books)\n\n    def borrow(self, b):\n        if b not in self.all:\n            return 'Not found'\n        if b not in self.avail:\n            return 'Not available'\n        self.avail.remove(b)\n        return f'Borrowed {b}'\n\n    def give_back(self, b):\n        self.avail.add(b)\n        return f'Returned {b}'\n\nlib = Library(input().split())\nfor _ in range(int(input())):\n    cmd, b = input().split()\n    print(lib.borrow(b) if cmd == 'borrow' else lib.give_back(b))\n",
+   "class Employee:\n    def __init__(self, name, salary):\n        self.name = name\n        self.salary = salary\n\n    def pay(self):\n        return self.salary\n\nclass Manager(Employee):\n    def pay(self):\n        return self.salary * 1.2\n\nfor _ in range(int(input())):\n    kind, name, sal = input().split()\n    p = (Manager if kind == 'mgr' else Employee)(name, float(sal))\n    print(f'{p.name} earns {p.pay():.2f}')\n"
+  ]
+ },
+ "modules": {
+  "easy": [
+   "import math\nprint(f'{math.sqrt(float(input())):.3f}')\n",
+   "import math\nx = float(input())\nprint(math.ceil(x), math.floor(x))\n",
+   "n = int(input())\nprint(*[i * i for i in range(1, n + 1)])\n",
+   "n = int(input())\nprint(*[i for i in range(2, n + 1) if i % 2 == 0])\n",
+   "import math\nprint(f'{2 * math.pi * float(input()):.2f}')\n"
+  ],
+  "medium": [
+   "import math\nprint(math.factorial(int(input())))\n",
+   "import math\na, b = map(int, input().split())\ng = math.gcd(a, b)\nprint(g, a * b // g)\n",
+   "r = [w.upper() for w in input().split() if len(w) > 3]\nprint(*r) if r else print('None')\n",
+   "n = int(input())\nd = {i: i * i for i in range(1, n + 1)}\nprint(*(f'{k}:{v}' for k, v in d.items()))\n",
+   "from collections import Counter\nw, c = Counter(input().split()).most_common(1)[0]\nprint(w, c)\n"
+  ],
+  "hard": [
+   "r, c = map(int, input().split())\nrows = [list(map(int, input().split())) for _ in range(r)]\ne = [x for row in rows for x in row if x % 2 == 0]\nprint(*e) if e else print('None')\n",
+   "n = int(input())\nprint(*[i for i in range(2, n + 1) if all(i % d != 0 for d in range(2, int(i ** 0.5) + 1))])\n",
+   "from datetime import date\na = date.fromisoformat(input())\nb = date.fromisoformat(input())\nprint(abs((a - b).days))\n",
+   "from datetime import date\nprint(date.fromisoformat(input()).strftime('%A'))\n",
+   "import itertools\na = input().split()\nk = int(input())\nfor c in itertools.combinations(a, k):\n    print(*c)\n"
+  ]
+ }
+}

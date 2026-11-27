@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Debug. | AI Code Debugging Assistant{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') if user else url_for('landing') }}">Debug<span class="dot">.</span></a>
+    <nav class="nav">
+      {% if user %}
+        <a href="/dashboard">Home</a><a href="/practice">Practice</a><a href="/tutor">AI Tutor</a><a href="/track">Report</a>
+        <a href="/usage">API Usage</a><a href="/tips">Tips</a>
+      {% else %}
+        <a href="/">Home</a><a href="/#how">Instructions</a><a href="/login">Login</a>
+      {% endif %}
+    </nav>
+    {% if user %}
+    <div class="userbox">
+      <span class="avatar" title="{{ user.name }}">{{ user.name[:1] | upper }}</span>
+      <form method="post" action="/logout"><button class="linkbtn" type="submit">Log out</button></form>
+    </div>
+    {% endif %}
+  </header>
+  <main class="wrap {% block wrapclass %}{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script>
+    function md(text) {
+      if (window.marked && window.DOMPurify) return DOMPurify.sanitize(marked.parse(text));
+      const p = document.createElement("pre"); p.textContent = text; return p.outerHTML;
+    }
+    async function api(url, body) {
+      const opts = body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)};
+      const r = await fetch(url, opts);
+      if (r.status === 401) { location.href = "/login"; throw new Error("Not logged in"); }
+      return r.json();
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

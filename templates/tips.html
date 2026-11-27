@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Tips | Debug.{% endblock %}
+{% block content %}
+<h1>Tips to Solve</h1>
+<section class="panel">
+  <h2>A 6-step way to debug</h2>
+  <ol class="plain">
+    <li>Read the problem again. Check the input and output format.</li>
+    <li>Run the sample input and compare with the sample output, character by character.</li>
+    <li>Read the error message from the last line upwards. It names the error and the line number.</li>
+    <li>Add <code>print()</code> inside your code to see variable values.</li>
+    <li>Test small cases: the smallest input, zero, and a negative number.</li>
+    <li>Still stuck? Open Hint 1, then Hint 2, then use AI Debug.</li>
+  </ol>
+</section>
+<section class="panel">
+  <h2>Common Python errors</h2>
+  <table>
+    <tr><th>Error</th><th>Usually means</th></tr>
+    <tr><td>SyntaxError</td><td>Missing colon, bracket or quote.</td></tr>
+    <tr><td>IndentationError</td><td>Lines inside if / for / def are not aligned (use 4 spaces).</td></tr>
+    <tr><td>NameError</td><td>Variable used before it is created, or a spelling mistake.</td></tr>
+    <tr><td>TypeError</td><td>Mixing types, such as <code>"5" + 3</code>. Convert with <code>int()</code> or <code>str()</code>.</td></tr>
+    <tr><td>ValueError</td><td>Wrong value for a conversion, such as <code>int("abc")</code>.</td></tr>
+    <tr><td>IndexError</td><td>List index is outside the list. Remember indexes start at 0.</td></tr>
+    <tr><td>KeyError</td><td>Dictionary key does not exist. Check with <code>in</code> or use <code>.get()</code>.</td></tr>
+  </table>
+</section>
+<section class="panel">
+  <h2>Tips for input and output</h2>
+  <ul class="plain">
+    <li><code>input()</code> always returns text. Use <code>int(input())</code> for numbers.</li>
+    <li>Two numbers on one line: <code>a, b = map(int, input().split())</code>.</li>
+    <li>Print exactly what is asked. An extra space or a different word fails the test.</li>
+    <li>Wrong answer but no error? That is a logic bug. Trace your code with a small example on paper.</li>
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} guide | Debug.{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/practice">Practice</a> / {{ topic.name }}</p>
+<h1>{{ topic.name }}</h1>
+<p class="muted">{{ topic.subtopics | join(", ") }}</p>
+<section class="panel"><div id="guide" class="md">Loading the guide...</div></section>
+<div class="actions"><a class="btn" href="/practice">Start practising</a><a class="btn ghost" href="/tutor">Ask a doubt</a></div>
+{% endblock %}
+{% block scripts %}
+<script>
+  (async () => {
+    const el = document.getElementById("guide");
+    try {
+      const r = await api("/api/guide?topic=" + encodeURIComponent({{ topic.id | tojson }}));
+      if (r.error) el.textContent = r.error; else el.innerHTML = md(r.guide);
+    } catch (e) { console.error(e); }
+  })();
+</script>
+{% endblock %}

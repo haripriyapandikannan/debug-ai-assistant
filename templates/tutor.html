@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}AI Tutor | Debug.{% endblock %}
+{% block content %}
+<h1>AI Tutor</h1>
+<p class="muted">Ask a doubt about Python in English, Tamil or Tanglish. For practice questions the tutor gives hints and ideas, not the full answer.</p>
+<section class="panel">
+  <label for="topicSel" class="muted">Topic</label>
+  <select id="topicSel">
+    <option value="">Python in general</option>
+    {% for t in topics %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}
+  </select>
+  <div id="chat" class="chat" aria-live="polite"><p class="muted" id="hello">Ask your first doubt below.</p></div>
+  <div class="askrow">
+    <textarea id="msg" rows="2" placeholder="Example: for loop-ku while loop-ku enna difference?" aria-label="Your doubt"></textarea>
+    <button class="btn" id="send">Ask</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const $ = id => document.getElementById(id);
+  let history = [];
+  function bubble(role, html, plain) {
+    const d = document.createElement("div"); d.className = "bubble " + role;
+    if (plain) d.textContent = plain; else d.innerHTML = html;
+    $("chat").appendChild(d); $("chat").scrollTop = $("chat").scrollHeight; return d;
+  }
+  async function send() {
+    const text = $("msg").value.trim(); if (!text) return;
+    $("hello").hidden = true; $("msg").value = ""; $("send").disabled = true;
+    bubble("user", "", text);
+    const wait = bubble("ai", "", "Thinking...");
+    try {
+      const r = await api("/api/doubt", {topic: $("topicSel").value, message: text, history});
+      if (r.error) wait.textContent = r.error;
+      else { wait.innerHTML = md(r.answer); history.push({role: "user", text}, {role: "ai", text: r.answer}); history = history.slice(-6); }
+    } catch (e) { console.error(e); }
+    $("send").disabled = false; $("msg").focus();
+  }
+  $("send").onclick = send;
+  $("msg").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+</script>
+{% endblock %}

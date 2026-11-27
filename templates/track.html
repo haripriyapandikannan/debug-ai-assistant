@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Report | Debug.{% endblock %}
+{% block content %}
+<h1>Track Progress</h1>
+<p class="muted">Your XP, streak and progress live here.</p>
+<section class="panel">
+  <div class="rowhead"><div><h2>🤖 AI Coach</h2><p class="muted">A personal plan from your progress, weak topics and mistakes.</p></div>
+    <button class="btn" id="coachBtn">Get my plan</button></div>
+  <div id="coach" class="md"></div>
+</section>
+<section class="grid small">
+  <div class="card static"><p>Streak</p><h2>🔥 <span id="t-streak">0</span> days</h2></div>
+  <div class="card static"><p>XP</p><h2>⭐ <span id="t-xp">0</span></h2></div>
+  <div class="card static"><p>Level</p><h2 id="t-level">1</h2></div>
+  <div class="card static"><p>Solved</p><h2 id="t-solved">0</h2></div>
+</section>
+<section class="two">
+  <div class="panel"><h2>By level</h2><div id="levels"></div></div>
+  <div class="panel"><h2>Weak topics</h2><div id="weak"></div></div>
+</section>
+<section class="panel"><h2>By topic</h2><div id="topics"></div></section>
+<section class="panel"><h2>🧠 Topic quiz scores</h2><div id="quizzes"></div></section>
+<section class="two">
+  <div class="panel"><h2>Your common mistakes</h2><div id="mtypes"></div></div>
+  <div class="panel"><h2>Recent mistakes</h2><div id="mrecent"></div></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const $ = id => document.getElementById(id);
+  function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  function bar(name, solved, total, cls) {
+    const pct = total ? Math.round(solved * 100 / total) : 0;
+    return `<div class="barrow"><span>${esc(name)}</span><div class="bar ${cls || ""}"><i style="width:${pct}%"></i></div><b>${solved}/${total}</b></div>`;
+  }
+  async function load() {
+    const d = await api("/api/track");
+    $("t-streak").textContent = d.stats.streak; $("t-xp").textContent = d.stats.xp;
+    $("t-level").textContent = d.stats.level; $("t-solved").textContent = d.stats.solved;
+    $("levels").innerHTML = d.levels.map(l => bar(l.name, l.solved, l.total)).join("");
+    $("topics").innerHTML = d.topics.map(t => bar((t.complete ? "✓ " : "") + t.name, t.solved, t.total, t.complete ? "done" : "")).join("");
+    $("weak").innerHTML = d.weak.length ? d.weak.map(w => bar(w.name, w.solved, w.total)).join("")
+      : "<p class='muted'>No weak topics yet. Attempt some questions first.</p>";
+    $("quizzes").innerHTML = d.quizzes.length
+      ? d.quizzes.map(z => `<p class="row"><span>${z.passed ? "🏅 " : ""}${esc(z.name)}</span><span><b>Best ${z.best}/${z.total}</b> <span class="muted">(${z.attempts} ${z.attempts === 1 ? "attempt" : "attempts"})</span></span></p>`).join("")
+      : "<p class='muted'>Finish a topic (all 15 questions) to unlock its quiz.</p>";
+    const max = Math.max(1, ...d.mistakes.by_type.map(m => m.n));
+    $("mtypes").innerHTML = d.mistakes.by_type.length
+      ? d.mistakes.by_type.map(m => `<div class="barrow"><span>${esc(m.bug_type)}</span><div class="bar warn"><i style="width:${m.n * 100 / max}%"></i></div><b>${m.n}</b></div>`).join("")
+      : "<p class='muted'>Use AI Debug on a question and your bug types will show up here.</p>";
+    $("mrecent").innerHTML = d.mistakes.recent.length
+      ? d.mistakes.recent.map(r => `<p class="row"><span><b>${esc(r.bug_type)}</b> in ${esc(r.topic)}</span><span class="muted">${esc(r.note || "")}</span></p>`).join("")
+      : "<p class='muted'>Nothing yet.</p>";
+  }
+  $("coachBtn").onclick = async () => {
+    const b = $("coachBtn"); b.disabled = true; $("coach").textContent = "Your coach is reading your progress...";
+    try { const r = await api("/api/coach", {}); r.error ? ($("coach").textContent = r.error) : ($("coach").innerHTML = md(r.plan)); }
+    catch (e) { console.error(e); }
+    b.disabled = false;
+  };
+  load();
+</script>
+{% endblock %}

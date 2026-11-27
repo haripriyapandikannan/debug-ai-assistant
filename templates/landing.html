@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block wrapclass %}landing{% endblock %}
+{% block content %}
+<section class="hero2">
+  <div>
+    <span class="eyebrow">✦ Your smart coding companion</span>
+    <h1 class="big">AI Code Debugging <span class="blue">Assistant</span></h1>
+    <p class="lead">Write code. Find errors. Learn better. Practice programming, understand your mistakes, and improve your coding skills in one place.</p>
+    <div class="pills"><span>⌘ Coding Practice</span><span>✧ AI Error Help</span><span>↗ Track Progress</span></div>
+    <div class="actions">
+      <a class="btn big-btn" href="{{ '/dashboard' if user else '/signup' }}">Get Started →</a>
+      <a class="btn ghost big-btn" href="#how">How It Works</a>
+    </div>
+  </div>
+  <div class="preview">
+    <div class="rowhead"><b>✧ Your Coding Workspace</b><span class="green small">● Preview</span></div>
+    <pre class="code"><span class="k">numbers</span> = [4, 8, 12]
+<span class="k">largest</span> = numbers[0]
+
+<span class="f">for</span> n <span class="f">in</span> numbers:
+    <span class="f">if</span> n &gt; largest:
+        largest = n
+
+<span class="f">print</span>(largest)</pre>
+    <div class="assistant"><b class="green">✧ AI Assistant</b>
+      <p>Learn to identify errors, understand why they happen, and discover how to correct your code.</p></div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <h2 class="center">How Debug. Works</h2>
+  <p class="center muted">Follow these simple steps to improve your coding skills.</p>
+  <div class="grid">
+    <div class="card static"><span class="blue small">STEP 01</span><h3>Practice Coding</h3><p>Choose a programming problem and write your solution in the coding workspace.</p></div>
+    <div class="card static"><span class="blue small">STEP 02</span><h3>Find &amp; Fix Errors</h3><p>Run your code, check errors, and use AI assistance to understand possible corrections.</p></div>
+    <div class="card static"><span class="blue small">STEP 03</span><h3>Track Your Progress</h3><p>Submit your solutions and review your scores, correct answers, and areas to improve.</p></div>
+  </div>
+</section>
+<p class="center muted foot">Debug. — Write Code. Find Errors. Learn Better.</p>
+{% endblock %}

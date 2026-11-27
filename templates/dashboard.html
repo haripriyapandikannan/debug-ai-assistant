@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Debug.{% endblock %}
+{% block wrapclass %}dash{% endblock %}
+{% block content %}
+<h1 class="big">Hello, {{ user.name }} 👋</h1>
+<p class="muted">Ready to debug, learn and grow?</p>
+<section class="dashgrid">
+  <div class="dcard blue-card"><span class="ico b">&lt;/&gt;</span><h2>Practice Coding</h2><p>Solve curated problems and improve your skills.</p><a class="btn" href="/practice">Go to Practice →</a></div>
+  <div class="dcard teal-card"><span class="ico t">📈</span><h2>Track Progress</h2><p>View your scores, accuracy and history.</p><a class="btn teal" href="/track">View Report →</a></div>
+  <div class="dcard teal-card"><span class="ico t">📊</span><h2>API Usage Dashboard</h2><p>Track API requests, token usage, estimated cost and errors.</p><a class="btn teal" href="/usage">View API Usage →</a></div>
+  <div class="dcard teal-card tipscard"><h2>💡 Quick Tips</h2>
+    <ol class="plain"><li>Read the problem carefully.</li><li>Write clean and simple code.</li><li>Use the Run button to check output.</li><li>Use AI Debugging if you get an error.</li><li>Keep practising to improve!</li></ol>
+    <p><a class="blue small" href="/tips">More tips →</a></p></div>
+</section>
+<div class="quote">“ Small steps every day lead to big progress. ”</div>
+{% endblock %}

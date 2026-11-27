@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} - {{ level_label }} | Debug.{% endblock %}
+{% block wrapclass %}wide{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/practice">Practice</a> / {{ topic.name }} / {{ level_label }}</p>
+<div id="empty" class="panel" hidden><h2>No questions here yet</h2><p class="muted">This level has no questions.</p></div>
+<div class="split" id="main" hidden>
+  <section class="panel">
+    <div class="rowhead">
+      <div><h1 id="q-title"></h1><span class="badge {{ level }}">{{ level_label }}</span>
+        <span class="badge solved" id="q-solved" hidden>✓ Solved</span></div>
+      <span class="muted" id="q-count"></span>
+    </div>
+    <div class="qnav" id="qnav" role="group" aria-label="Questions"></div>
+    <h3>Problem Statement</h3><p id="q-statement"></p>
+    <h3>Input Format</h3><p id="q-in"></p>
+    <h3>Output Format</h3><p id="q-out"></p>
+    <h3>Sample Input</h3><pre id="q-sin"></pre>
+    <h3>Sample Output</h3><pre id="q-sout"></pre>
+    <div class="actions">
+      <button class="btn ghost" id="hint1Btn">💡 Hint 1</button>
+      <button class="btn ghost" id="hint2Btn" disabled>💡 Hint 2</button>
+    </div>
+    <div id="hintBox" class="note" hidden></div>
+    <div class="rowhead nav2">
+      <button class="btn ghost" id="prev">← Previous</button>
+      <button class="btn" id="next">Next Question →</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="rowhead"><h2>Your Code</h2><span class="chip">Python</span></div>
+    <textarea id="editor" spellcheck="false" aria-label="Code editor"></textarea>
+    <details><summary>Custom input for Run</summary><textarea id="stdin" spellcheck="false" rows="3" aria-label="Input"></textarea></details>
+    <div class="actions">
+      <button class="btn" id="runBtn">▶ Run</button>
+      <button class="btn" id="submitBtn">➤ Submit</button>
+      <button class="btn ghost" id="resetBtn">↻ Reset</button>
+      <button class="btn" id="debugBtn">✨ AI Debug</button>
+    </div>
+    <div class="actions" id="postTools" hidden>
+      <button class="btn teal" id="learnBtn">📘 Learn more (notes)</button>
+      <button class="btn teal" id="reviewBtn">✅ Review my solution</button>
+    </div>
+    <div class="panel inner"><h3>Program Output</h3><div id="out" class="muted">Run your code to see the output.</div></div>
+    <div class="panel inner" id="subPanel" hidden><h3>Submit Result</h3><div id="sub"></div></div>
+    <div class="panel inner" id="learnPanel" hidden><h3 id="learnTitle"></h3><div id="learn" class="md"></div></div>
+    <div class="panel inner" id="aiPanel" hidden><h3>✨ AI Debugging Analysis</h3><div id="ai" class="md"></div></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const TOPIC = {{ topic.id | tojson }}, LEVEL = {{ level | tojson }};
+  const USER = {{ (user.name if user else "") | tojson }};
+  const $ = id => document.getElementById(id);
+  let qs = [], solved = [], idx = 0, lastRun = {output: "", error: ""};
+  const base = {topic: TOPIC, level: LEVEL};
+  const draftKey = () => `debug:${USER}:${TOPIC}:${LEVEL}:${idx}`;
+
+  function render() {
+    const q = qs[idx];
+    $("q-title").textContent = q.title;
+    $("q-count").textContent = `Question ${idx + 1} of ${qs.length}`;
+    $("q-statement").textContent = q.statement;
+    $("q-in").textContent = q.input_format;
+    $("q-out").textContent = q.output_format;
+    $("q-sin").textContent = q.sample_input;
+    $("q-sout").textContent = q.sample_output;
+    $("editor").value = localStorage.getItem(draftKey()) || "# Write your code here\n";
+    $("stdin").value = q.sample_input;
+    $("hintBox").hidden = true; $("hintBox").innerHTML = "";
+    $("hint1Btn").disabled = false; $("hint2Btn").disabled = true;
+    $("out").className = "muted"; $("out").textContent = "Run your code to see the output.";
+    $("subPanel").hidden = true; $("aiPanel").hidden = true;
+    $("prev").disabled = idx === 0; $("next").disabled = idx === qs.length - 1;
+    $("q-solved").hidden = !solved[idx];
+    $("postTools").hidden = !solved[idx]; $("learnPanel").hidden = true;
+    drawPills();
+    lastRun = {output: "", error: ""};
+  }
+
+  function drawPills() {
+    const box = $("qnav"); box.innerHTML = "";
+    qs.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (i === idx ? " current" : "") + (solved[i] ? " done" : "");
+      b.textContent = (solved[i] ? "✓ " : "") + (i + 1);
+      b.setAttribute("aria-label", `Question ${i + 1}${solved[i] ? ", solved" : ""}`);
+      b.onclick = () => { idx = i; render(); };
+      box.appendChild(b);
+    });
+  }
+
+  function addHint(text, label) {
+    const p = document.createElement("p");
+    const b = document.createElement("b"); b.textContent = label + ": ";
+    p.appendChild(b); p.appendChild(document.createTextNode(text));
+    $("hintBox").appendChild(p); $("hintBox").hidden = false;
+  }
+
+  $("hint1Btn").onclick = () => {
+    addHint(qs[idx].hint1, "Hint 1"); $("hint1Btn").disabled = true; $("hint2Btn").disabled = false;
+    api("/api/hint", {...base, q: idx, n: 1});
+  };
+  $("hint2Btn").onclick = () => {
+    addHint(qs[idx].hint2, "Hint 2"); $("hint2Btn").disabled = true;
+    api("/api/hint", {...base, q: idx, n: 2});
+  };
+  $("prev").onclick = () => { idx--; render(); };
+  $("next").onclick = () => { idx++; render(); };
+  $("resetBtn").onclick = () => { localStorage.removeItem(draftKey()); $("editor").value = "# Write your code here\n"; };
+  $("editor").addEventListener("input", () => localStorage.setItem(draftKey(), $("editor").value));
+  $("editor").addEventListener("keydown", e => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const el = e.target, s = el.selectionStart;
+      el.value = el.value.slice(0, s) + "    " + el.value.slice(el.selectionEnd);
+      el.selectionStart = el.selectionEnd = s + 4;
+    }
+  });
+
+  async function guarded(btn, fn) {
+    btn.disabled = true;
+    try { await fn(); } catch (e) { console.error(e); }
+    btn.disabled = false;
+  }
+
+  $("runBtn").onclick = () => guarded($("runBtn"), async () => {
+    $("out").className = "muted"; $("out").textContent = "Running...";
+    const r = await api("/api/run", {code: $("editor").value, input: $("stdin").value});
+    lastRun = {output: r.output, error: r.error};
+    const out = $("out"); out.innerHTML = "";
+    const status = document.createElement("p");
+    status.className = r.ok ? "green" : "red";
+    status.textContent = r.ok ? "Code executed successfully." : "Error while running your code.";
+    const pre = document.createElement("pre");
+    pre.textContent = r.ok ? r.output : (r.error || r.output);
+    out.className = ""; out.appendChild(status); out.appendChild(pre);
+  });
+
+  $("submitBtn").onclick = () => guarded($("submitBtn"), async () => {
+    const r = await api("/api/submit", {...base, q: idx, code: $("editor").value});
+    const box = $("sub"); box.innerHTML = "";
+    const head = document.createElement("p");
+    head.className = r.all_passed ? "green" : "red";
+    head.textContent = r.all_passed ? `All ${r.total} test cases passed.` : `${r.passed} of ${r.total} test cases passed.`;
+    box.appendChild(head);
+    r.results.forEach((ok, i) => {
+      const p = document.createElement("p"); p.className = "row";
+      p.textContent = `Test ${i + 1}: ${ok ? "✓ Passed" : "✗ Failed"}`; box.appendChild(p);
+    });
+    if (r.all_passed) {
+      solved[idx] = true; $("q-solved").hidden = false; $("postTools").hidden = false; drawPills();
+      const p = document.createElement("p"); p.className = "green";
+      p.textContent = r.xp ? `Solved and saved. +${r.xp} XP earned (see Report).` : "Solved earlier. No extra XP for the same problem.";
+      box.appendChild(p);
+      if (r.level_complete) {
+        const c = document.createElement("p"); c.className = "green";
+        c.textContent = r.unlocked_next ? `🎉 Level complete! ${r.unlocked_next} is now unlocked.` : "🎉 Level complete!";
+        box.appendChild(c);
+        const a = document.createElement("a"); a.className = "btn"; a.href = "/practice"; a.textContent = "Back to topics";
+        box.appendChild(a);
+      }
+    }
+    if (!r.all_passed) { const p = document.createElement("p"); p.className = "muted"; p.textContent = "Not there yet? Try Hint 1, Hint 2 or AI Debug."; box.appendChild(p); }
+    $("subPanel").hidden = false;
+  });
+
+  $("debugBtn").onclick = () => guarded($("debugBtn"), async () => {
+    $("aiPanel").hidden = false; $("ai").textContent = "Analysing your code...";
+    const r = await api("/api/debug", {...base, q: idx, code: $("editor").value, ...lastRun});
+    if (r.error) { $("ai").textContent = r.error; return; }
+    $("ai").innerHTML = md(r.analysis);
+  });
+
+  async function aiPanel(btn, url, title, key) {
+    $("learnPanel").hidden = false; $("learnTitle").textContent = title; $("learn").textContent = "Please wait...";
+    const r = await api(url, {...base, q: idx, code: $("editor").value});
+    $("learn").innerHTML = r.error ? "" : md(r[key]);
+    if (r.error) $("learn").textContent = r.error;
+  }
+  $("learnBtn").onclick = () => guarded($("learnBtn"), () => aiPanel($("learnBtn"), "/api/notes", "📘 Notes for this question", "notes"));
+  $("reviewBtn").onclick = () => guarded($("reviewBtn"), () => aiPanel($("reviewBtn"), "/api/review", "✅ Review of your solution", "review"));
+
+  async function init() {
+    const r = await api(`/api/questions?topic=${encodeURIComponent(TOPIC)}&level=${encodeURIComponent(LEVEL)}`);
+    if (r.error) { location.href = "/practice"; return; }
+    qs = r.questions; solved = r.solved;
+    $("empty").hidden = qs.length > 0; $("main").hidden = qs.length === 0;
+    if (qs.length) { idx = r.start; render(); }
+  }
+  init();
+</script>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Practice | Debug.{% endblock %}
+{% block content %}
+<h1>Python Practice</h1>
+<p class="muted">Finish Easy to unlock Medium, and Medium to unlock Hard. Each level has 5 questions.</p>
+{% if message %}<p class="banner" role="alert">🔒 {{ message }}</p>{% endif %}
+<section class="grid topics">
+  {% for t in topics %}
+  <div class="card static {{ 'topic-done' if t.complete }}">
+    <h2>{% if t.complete %}<span class="tick" title="Topic completed">✓</span> {% endif %}{{ t.name }}</h2>
+    <p class="subs">{{ t.subtopics | join(", ") }} · <a class="blue" href="/topic/{{ t.id }}">📖 Explain topic</a></p>
+    <div class="levels">
+      {% for lv in t.levels %}
+      <a class="level {{ lv.key }} {{ 'done' if lv.complete }} {{ 'locked' if not lv.unlocked }}" href="/practice/{{ t.id }}/{{ lv.key }}"
+         {% if not lv.unlocked %}title="Locked. Complete the previous level first."{% endif %}>
+        {% if not lv.unlocked %}🔒{% elif lv.complete %}✓{% endif %} {{ lv.label }}
+        <span>{{ lv.solved }}/{{ lv.total }}</span></a>
+      {% endfor %}
+    </div>
+    {% if t.complete %}
+    <p class="quizrow"><a class="btn teal sm" href="/quiz/{{ t.id }}">🧠 {{ "Retake" if t.quiz else "Take" }} Topic Quiz</a>
+      {% if t.quiz %}<span class="muted">Best {{ t.quiz.best }}/{{ t.quiz.total }}</span>{% if t.quiz.passed %} <span class="badge solved">🏅 Passed</span>{% endif %}{% endif %}</p>
+    {% else %}
+    <p class="quizrow muted">🔒 Topic quiz opens when all 15 questions are solved.</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

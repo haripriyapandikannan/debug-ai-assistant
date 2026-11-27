@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} quiz | Debug.{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/practice">Practice</a> / {{ topic.name }} / Topic Quiz</p>
+<h1>🧠 {{ topic.name }}: Topic Quiz</h1>
+<p class="muted">10 questions with options, from all three levels. Score {{ pass_mark }} or more out of 10 to pass and earn a 🏅 badge and {{ bonus }} bonus XP (first pass only). You can retake it with new questions.</p>
+<p id="status" class="banner" role="status">Creating your quiz (about 20 seconds)...</p>
+<div id="score" class="panel" hidden></div>
+<form id="form" onsubmit="return false" hidden></form>
+<div class="actions">
+  <button class="btn" id="submit" hidden>Submit answers</button>
+  <button class="btn" id="retry" hidden>Try again</button>
+  <button class="btn" id="again" hidden>Retake with new questions</button>
+  <a class="btn ghost" href="/practice">Back to topics</a>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const TOPIC = {{ topic.id | tojson }};
+  const $ = id => document.getElementById(id);
+  let quizId = null, items = [];
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  async function start() {
+    $("status").hidden = false; $("status").textContent = "Creating your quiz (about 20 seconds)...";
+    $("retry").hidden = $("again").hidden = $("submit").hidden = true; $("score").hidden = true;
+    try {
+      const r = await api("/api/quiz/start", {topic: TOPIC});
+      if (r.error) { $("status").textContent = r.error; $("retry").hidden = false; return; }
+      quizId = r.quiz_id; items = r.questions; draw();
+    } catch (e) { console.error(e); $("status").textContent = "Something went wrong. Try again."; $("retry").hidden = false; }
+  }
+
+  function draw() {
+    const f = $("form"); f.innerHTML = ""; f.hidden = false; $("status").hidden = true;
+    items.forEach((q, i) => {
+      const box = el("fieldset", "qcard");
+      const lg = el("legend", "", `${q.n}. ${q.question}`);
+      lg.appendChild(el("span", "badge " + q.level, q.level));
+      box.appendChild(lg);
+      if (q.code) box.appendChild(el("pre", "", q.code));
+      q.options.forEach((o, j) => {
+        const lab = el("label", "opt");
+        const inp = document.createElement("input");
+        inp.type = "radio"; inp.name = "q" + i; inp.value = j;
+        lab.appendChild(inp); lab.appendChild(el("span", "", o)); box.appendChild(lab);
+      });
+      box.appendChild(el("p", "why", ""));
+      f.appendChild(box);
+    });
+    $("submit").hidden = false;
+  }
+
+  $("submit").onclick = async () => {
+    const answers = items.map((_, i) => {
+      const c = document.querySelector(`input[name="q${i}"]:checked`);
+      return c ? Number(c.value) : null;
+    });
+    const left = answers.filter(a => a === null).length;
+    if (left) { $("status").hidden = false; $("status").textContent = `Answer every question first (${left} left).`; return; }
+    $("status").hidden = true; $("submit").disabled = true;
+    try {
+      const r = await api("/api/quiz/submit", {quiz_id: quizId, answers});
+      if (r.error) { $("status").hidden = false; $("status").textContent = r.error; $("submit").disabled = false; return; }
+      show(r);
+    } catch (e) { console.error(e); $("submit").disabled = false; }
+  };
+
+  function show(r) {
+    const boxes = document.querySelectorAll("#form fieldset");
+    r.results.forEach((res, i) => {
+      const labs = boxes[i].querySelectorAll("label.opt");
+      labs.forEach((lab, j) => {
+        lab.querySelector("input").disabled = true;
+        if (j === res.correct) lab.classList.add("right");
+        else if (j === res.chosen) lab.classList.add("wrong");
+      });
+      boxes[i].querySelector(".why").textContent = (res.right ? "Correct. " : "Not quite. ") + res.explanation;
+    });
+    const s = $("score"); s.hidden = false; s.innerHTML = "";
+    s.appendChild(el("h2", r.passed ? "green" : "red", `Score: ${r.score} / ${r.total}`));
+    s.appendChild(el("p", "", r.passed ? "🏅 You passed the topic quiz!" : "Not passed yet. Review the explanations and try again."));
+    if (r.xp) s.appendChild(el("p", "green", `+${r.xp} bonus XP (see Report).`));
+    $("submit").hidden = true; $("submit").disabled = false; $("again").hidden = false;
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+  $("again").onclick = start;
+  $("retry").onclick = start;
+  start();
+</script>
+{% endblock %}
