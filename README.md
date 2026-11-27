@@ -14,6 +14,44 @@ Run and Submit, hints, AI help, a progress report and an API usage dashboard.
 - AI Tutor, AI Coach, topic guides, study notes and solution review
 - API usage dashboard with budget, tokens, cost and usage by feature
 
+## Screenshots
+
+### Landing page
+
+![Landing page](screenshots/landing.png)
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Practice: topics, levels, ticks and locks
+
+![Practice page](screenshots/practice.png)
+
+### Question page: code editor, hints, Run and Submit
+
+![Question page](screenshots/question.png)
+
+### AI Debug analysis
+
+![AI Debug](screenshots/ai-debug.png)
+
+### Topic Quiz
+
+![Topic quiz](screenshots/quiz.png)
+
+### Progress report: XP, streak, weak topics and mistakes
+
+![Progress report](screenshots/report.png)
+
+### API usage dashboard
+
+![API usage dashboard](screenshots/api-usage.png)
+
+<!-- Demo video: remove these arrows and put your link below
+[Watch the demo video](PASTE-YOUR-VIDEO-LINK-HERE)
+-->
+
 ## Tech stack
 
 Python, Flask, SQLite, HTML, CSS, JavaScript and the Claude API.
